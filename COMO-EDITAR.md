@@ -58,7 +58,10 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
      PDF, em outras hospedagens e quando o YouTube está fora do ar. Para refazer a cópia
      (com internet): `python3 tools/atualizar-videos.py` (na primeira vez:
      `pip install pillow`; precisa também do Node.js). **Rode sempre antes de publicar o
-     site de novo.**
+     site de novo.** Sem computador preparado, dá para fazer pelo próprio GitHub: aba
+     **Actions** → **Atualizar a cópia dos vídeos** → **Run workflow** — o fluxo baixa a
+     lista e as capas e grava em `assets/videos-data.js` e `assets/videos/` (é o
+     `.github/workflows/atualizar-videos.yml`).
    - O vídeo que entra sozinho aparece **sem a duração** no cartão até a cópia ser refeita
      (a lista pública do YouTube não informa a duração). A capa dele vem pelo serviço de
      imagens da Vercel, liberado em `vercel.json`.
