@@ -1,13 +1,13 @@
 /* =========================================================
-   VÍDEOS DO SITE — cópia gravada em 26/11/2026 por tools/atualizar-videos.py
+   VÍDEOS DO SITE — cópia gravada em 28/11/2026 por tools/atualizar-videos.py
    É o que o site mostra assim que abre. No site publicado na Vercel, os vídeos
    novos entram sozinhos por cima desta cópia (api/videos.js).
    Para refazer a cópia (lista + capas), rode aquele programa de novo.
    (Não adianta corrigir um título aqui à mão: ele volta a ser o do YouTube.)
    ========================================================= */
 window.SITE_VIDEOS = {
-  "atualizadoEm": "2026-11-26",
-  "geradoEm": "2026-11-26T07:24:03.360Z",
+  "atualizadoEm": "2026-11-28",
+  "geradoEm": "2026-11-28T15:09:59.368Z",
   "pastor": {
     "nome": "Pr. Diego Cotrim",
     "canal": "https://www.youtube.com/@PastorDiegoCotrim",
@@ -78,7 +78,45 @@ window.SITE_VIDEOS = {
         "capaPequena": "assets/videos/xVjHQJyIplM-p.jpg"
       }
     ],
-    "shorts": []
+    "shorts": [
+      {
+        "id": "TqdKOy7xV4Y",
+        "titulo": "Deus muda a sua vida!",
+        "tituloOriginal": "Deus muda a sua vida!",
+        "capa": "assets/videos/TqdKOy7xV4Y.jpg",
+        "capaGrande": "assets/videos/TqdKOy7xV4Y-g.jpg"
+      },
+      {
+        "id": "5jhHEGxK9zE",
+        "titulo": "Deus sabe o que você precisa!",
+        "tituloOriginal": "Deus sabe o que você precisa!",
+        "capa": "assets/videos/5jhHEGxK9zE.jpg"
+      },
+      {
+        "id": "Ou7cKCuze4Q",
+        "titulo": "Deus lutar por você.",
+        "tituloOriginal": "Deus lutar por você.",
+        "capa": "assets/videos/Ou7cKCuze4Q.jpg"
+      },
+      {
+        "id": "H5WWBsECEBY",
+        "titulo": "Quebrando as correntes hoje.",
+        "tituloOriginal": "Quebrando as correntes hoje.",
+        "capa": "assets/videos/H5WWBsECEBY.jpg"
+      },
+      {
+        "id": "C_E8PMcWnu4",
+        "titulo": "Deus tem mais para você!",
+        "tituloOriginal": "DEUS TEM MAIS PARA VOCÊ!",
+        "capa": "assets/videos/C_E8PMcWnu4.jpg"
+      },
+      {
+        "id": "Tdt1LTrYvBM",
+        "titulo": "O impossível está nas mãos de Deus!",
+        "tituloOriginal": "O impossível está nas mãos de Deus!",
+        "capa": "assets/videos/Tdt1LTrYvBM.jpg"
+      }
+    ]
   },
   "pastora": {
     "nome": "Pra. Carolina Cotrim",
