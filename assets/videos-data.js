@@ -7,7 +7,7 @@
    ========================================================= */
 window.SITE_VIDEOS = {
   "atualizadoEm": "2026-11-28",
-  "geradoEm": "2026-11-28T15:09:59.368Z",
+  "geradoEm": "2026-11-28T16:05:20.598Z",
   "pastor": {
     "nome": "Pr. Diego Cotrim",
     "canal": "https://www.youtube.com/@PastorDiegoCotrim",
@@ -76,6 +76,33 @@ window.SITE_VIDEOS = {
         "data": "2026-10-12",
         "capa": "assets/videos/xVjHQJyIplM.jpg",
         "capaPequena": "assets/videos/xVjHQJyIplM-p.jpg"
+      },
+      {
+        "id": "TQafByZuy94",
+        "titulo": "Não pare Deus vai te abençoar",
+        "tituloOriginal": "NÃO PARE DEUS VAI TE ABENÇOAR",
+        "duracao": "35:36",
+        "data": "2026-10-05",
+        "capa": "assets/videos/TQafByZuy94.jpg",
+        "capaPequena": "assets/videos/TQafByZuy94-p.jpg"
+      },
+      {
+        "id": "8Le69e1bNjk",
+        "titulo": "Quando você pensa que acabou, Deus surpreende!",
+        "tituloOriginal": "QUANDO VOCÊ PENSA QUE ACABOU, DEUS SURPREENDE!",
+        "duracao": "38:22",
+        "data": "2026-09-28",
+        "capa": "assets/videos/8Le69e1bNjk.jpg",
+        "capaPequena": "assets/videos/8Le69e1bNjk-p.jpg"
+      },
+      {
+        "id": "a-cNUlT9pLc",
+        "titulo": "Deus quer te levar mais longe.",
+        "tituloOriginal": "DEUS QUER TE LEVAR MAIS LONGE.",
+        "duracao": "47:18",
+        "data": "2026-09-21",
+        "capa": "assets/videos/a-cNUlT9pLc.jpg",
+        "capaPequena": "assets/videos/a-cNUlT9pLc-p.jpg"
       }
     ],
     "shorts": [
