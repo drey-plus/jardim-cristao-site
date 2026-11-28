@@ -132,12 +132,18 @@ main:focus{outline:none}
 .proximo .ic{width:28px;height:28px;border-radius:50%;background:var(--folha);color:var(--azul-900)}
 .proximo .ic svg{width:16px;height:16px;stroke-width:2.2}
 .nav-actions{display:flex;align-items:center;gap:10px;flex:none}
-.top-social{display:flex;gap:8px}
-.top-social a,.top-wa{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--safira-clara);color:#fff;transition:background .18s ease, transform .18s ease}
-.top-social a:hover,.top-wa:hover{background:var(--folha);color:var(--azul-900);transform:translateY(-2px)}
-.top-social .ic svg,.top-wa .ic svg{width:18px;height:18px}
+.top-social{display:flex;gap:8px;align-items:center}
+.top-rede,.top-wa{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--safira-clara);color:#fff;border:0;cursor:pointer;padding:0;transition:background .18s ease, transform .18s ease}
+.top-rede:hover,.top-wa:hover,.top-rede[aria-expanded="true"]{background:var(--folha);color:var(--azul-900);transform:translateY(-2px)}
+.top-rede .ic svg,.top-wa .ic svg{width:18px;height:18px}
 .top-wa{display:none}
-.nav-cta{margin-left:6px}
+/* Lista de perfis de cada rede (Igreja, Pr. Diego, Pra. Carolina) */
+.top-rede-menu{position:relative;display:flex}
+.rede-lista{position:absolute;right:0;top:calc(100% + 12px);min-width:236px;background:#fff;border-radius:14px;box-shadow:0 18px 44px rgba(8,32,64,.28);padding:8px;display:flex;flex-direction:column;gap:2px;z-index:6}
+.rede-lista[hidden]{display:none}
+.rede-lista a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:var(--titulo);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.rede-lista a:hover,.rede-lista a:focus-visible{background:var(--azul-50);color:var(--safira)}
+.rede-lista .ic svg{width:17px;height:17px;color:var(--safira)}
 .nav-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;background:transparent;border:0;color:#fff;border-radius:12px;cursor:pointer;margin-left:-8px}
 .nav-toggle .ic svg{width:26px;height:26px;stroke-width:2}
 
@@ -660,7 +666,7 @@ main > .sec:last-child,.pagina > .sec:last-child{padding-bottom:64px} /* página
   :root{--topo-h:62px;--car-h:480px}
   main [id]{scroll-margin-top:calc(var(--topo-h) + 16px)}
   .site-header{top:0;min-height:var(--topo-h)}
-  .nav-links,.proximo,.nav-cta,.top-social{display:none}
+  .nav-links,.proximo,.top-social{display:none}
   .nav-toggle,.top-wa{display:flex}
   .nav-inner{gap:8px}
   .brand{margin-inline:auto}

@@ -40,6 +40,32 @@ for (const page of PAGES) {
   if (!["privacidade.html", "termos.html"].includes(page)) {
     assert(header.querySelectorAll("a.nav-link.is-active").length === 1, "cabeçalho: um (e só um) item ativo");
   }
+  /* Redes no topo: cada ícone abre a lista de perfis, para a pessoa escolher */
+  const topo = header && header.querySelector(".top-social");
+  assert(topo && topo.querySelectorAll(".top-rede").length === 3, "cabeçalho: Instagram, YouTube e WhatsApp no topo (sem o botão “Planeje sua visita”)");
+  assert(header && !header.querySelector(".nav-cta") && !header.querySelector('.nav-actions a[href="contato.html#visita"]'), "cabeçalho: o botão “Planeje sua visita” saiu do topo");
+  assert(topo && topo.querySelector('a[href^="https://wa.me/"]'), "cabeçalho: WhatsApp da igreja vai direto para a conversa");
+  const btnIg = topo && topo.querySelector('[aria-controls="rede-instagram"]');
+  const btnYt = topo && topo.querySelector('[aria-controls="rede-youtube"]');
+  const listaIg = d.getElementById("rede-instagram"), listaYt = d.getElementById("rede-youtube");
+  assert(btnIg && btnYt && listaIg && listaYt && listaIg.hidden && listaYt.hidden, "cabeçalho: as listas de perfis começam fechadas");
+  if (btnIg && listaIg) {
+    btnIg.click();
+    const linksIg = [...listaIg.querySelectorAll("a")];
+    assert(!listaIg.hidden && btnIg.getAttribute("aria-expanded") === "true" && linksIg.length === 3,
+      "Instagram: abre com os 3 perfis (" + linksIg.length + ")");
+    assert(linksIg.every(a => /^https:\/\/www\.instagram\.com\//.test(a.getAttribute("href")) && a.textContent.trim()), "Instagram: cada perfil leva ao endereço certo, com nome");
+    assert(linksIg.some(a => /Igreja Jardim Cristão/.test(a.textContent)), "Instagram: o perfil da igreja está na lista");
+    btnYt.click();
+    assert(listaIg.hidden && btnIg.getAttribute("aria-expanded") === "false" && !listaYt.hidden, "YouTube: abrir uma lista fecha a outra");
+    const linksYt = [...listaYt.querySelectorAll("a")];
+    assert(linksYt.length === 2 && linksYt.every(a => /^https:\/\/www\.youtube\.com\/@/.test(a.getAttribute("href"))),
+      "YouTube: os canais do Pr. Diego e da Pra. Carolina (" + linksYt.length + ")");
+    assert(/Pr\. Diego/.test(listaYt.textContent) && /Pra\. Carolina/.test(listaYt.textContent), "YouTube: os nomes dos pastores aparecem");
+    d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    assert(listaYt.hidden && btnYt.getAttribute("aria-expanded") === "false" && d.activeElement === btnYt, "as listas fecham com Esc e o foco volta para o ícone");
+  }
+
   const frase = header && header.querySelector("[data-proximo-frase]");
   assert(frase && /^Próximo culto: (hoje|amanhã|domingo|quarta-feira|sexta-feira), às \d{1,2}h(\d{2})?$/.test(frase.textContent.trim()), "cabeçalho: próximo culto calculado (“" + (frase ? frase.textContent.trim() : "") + "”)");
 

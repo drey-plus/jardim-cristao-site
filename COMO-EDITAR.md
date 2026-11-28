@@ -149,11 +149,17 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
 
 11. **Menu com ícones** → `assets/site-data.js`, lista `nav` (nome, página e desenho de cada item).
 
-12. **Cores** → topo de `assets/styles.css` (`:root`). Paleta atual: azul-safira do altar
+12. **Redes sociais do topo** → `assets/site-data.js`, lista `redes`. Cada ícone do topo abre a
+    lista dos perfis daquela rede (Instagram: igreja, Pr. Diego e Pra. Carolina; YouTube: os dois
+    canais), para a pessoa escolher; o WhatsApp vai direto para a conversa da igreja. Quem tem um
+    perfil só vai direto, sem lista. O botão “Planeje sua visita” saiu do topo — ele continua no
+    carrossel da home, no menu do celular e no fim das páginas.
+
+13. **Cores** → topo de `assets/styles.css` (`:root`). Paleta atual: azul-safira do altar
     (`--safira` e os tons `--azul-…`), verde-folha do logo (`--folha`, usado nos traços e
     etiquetas) e âmbar das luzes do altar (`--ambar`, usado nos botões sobre o azul).
 
-13. **Ícones nas páginas** → `<span data-ic="pin"></span>` vira um desenho. Os nomes disponíveis
+14. **Ícones nas páginas** → `<span data-ic="pin"></span>` vira um desenho. Os nomes disponíveis
     estão na lista `ICONS`, no começo de `assets/app.js` (pin, calendar, oferta, hands, whatsapp…).
 
 ## 📖 Bíblia: que traduções podem entrar (e quais não podem)
