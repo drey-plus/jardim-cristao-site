@@ -1,0 +1,35 @@
+
+/* =========================================================
+   SÓ NO ARQUIVO ÚNICO (acrescentado por tools/arquivo-unico/gerar.js)
+   ========================================================= */
+main:focus,.pagina:focus{outline:none}
+.so-sem-js{display:none}
+
+/* Com JavaScript (os navegadores comuns): uma página por vez.
+   As regras que mostram a página da vez vêm logo abaixo, uma para cada página. */
+.js .pagina{display:none}
+__PAGINA_DA_VEZ__
+
+/* Trecho aonde um link acabou de levar (ex.: um artigo da Confissão de Fé): no site normal o realce
+   vem de ":target". Aqui o endereço muda sem recarregar e ":target" não acompanha; quem marca o
+   trecho é o script, com a classe "is-alvo". Esta regra tira o realce de um ":target" que ficou para
+   trás, para nunca haver dois trechos realçados ao mesmo tempo. */
+.js .artigo:target:not(.is-alvo){border-color:var(--linha);box-shadow:none}
+
+/* Sem JavaScript (alguns visualizadores de arquivo do celular não rodam scripts):
+   todas as páginas aparecem em sequência, e nada fica escondido. */
+html:not(.js){scroll-behavior:auto}
+html:not(.js) .so-com-js{display:none!important}
+html:not(.js) .so-sem-js{display:block}
+html:not(.js) .player-corpo{display:none}
+@media (max-width:__LARGURA_MENU__px){
+  /* celular: o botão ☰ não funciona sem scripts; o menu vira uma faixa de links que desliza para o lado */
+  html:not(.js) .site-header{min-height:calc(var(--topo-h) + 52px)}
+  html:not(.js) main [id]{scroll-margin-top:calc(var(--topo-h) + 52px + 14px)}
+  html:not(.js) .mobile-menu,
+  html:not(.js) .mobile-menu[hidden]{position:static;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:8px;height:52px;padding:0 16px;overflow-x:auto;white-space:nowrap;background:var(--azul-900);scrollbar-width:none}
+  html:not(.js) .mobile-menu::-webkit-scrollbar{display:none}
+  html:not(.js) .mobile-menu a.m-link{flex:none;gap:0;font-size:13.5px;line-height:1.2;padding:8px 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px}
+  html:not(.js) .mobile-menu a.m-link .ic{display:none}
+  html:not(.js) .mobile-menu .m-foot{display:none}
+}

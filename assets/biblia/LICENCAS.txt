@@ -1,0 +1,18 @@
+BÍBLIA DO SITE — CRÉDITOS E LICENÇAS
+=====================================
+
+O texto bíblico desta pasta vem do eBible.org (https://ebible.org), que distribui
+traduções de uso livre. Cada tradução tem a sua licença:
+
+Nova Bíblia Viva (NBV)
+  Biblica® Open Nova Bíblia Viva™ Copyright © 2007, 2010 by Biblica, Inc. “Biblica” é uma marca registrada na Oficina de Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão. A obra original está disponível gratuitamente em www.biblica.com e open.bible.
+  Licença: Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional — https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+  Origem: https://ebible.org/poronbv/ · https://open.bible/
+
+Bíblia Livre Para Todos (BLT)
+  Bíblia Livre Para Todos, Copyright © 2022 Free Bible Ministry, Inc.
+  Licença: Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional — https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br
+  Origem: https://ebible.org/porblt/ · https://ebible.org/porblt/
+
+O que foi adaptado para o site
+  No site, o texto aparece sem as notas de rodapé e com um versículo por linha, e o título de cada salmo fica acima do versículo 1. As palavras do texto não foram alteradas.

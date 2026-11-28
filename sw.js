@@ -15,6 +15,8 @@ var ESSENCIAIS = [
   "assets/site-data.js",
   "assets/videos-data.js",
   "assets/versiculos-data.js",
+  "assets/biblia.js",
+  "assets/biblia/indice.js",
   "assets/fonts/montserrat.woff2",
   "assets/logo-branco.png",
   "assets/simbolo-claro.png",

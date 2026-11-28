@@ -4,3 +4,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+
+# Arquivos baixados do Drive (material de trabalho, não faz parte do site)
+/google_drive/

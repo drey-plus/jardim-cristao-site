@@ -231,17 +231,24 @@ ambiente igual ao do site publicado — inclusive com os vídeos se atualizando
 sozinhos —, rode na pasta do site:
 `node tools/servidor-local.js` e abra `http://localhost:8080`.
 
-Depois de mexer, rode a conferência (na pasta do site, precisa só do Node.js):
+Depois de mexer, rode as conferencias (na pasta do site). Se aparecer
+"TUDO OK", pode publicar:
 
-```
-node tools/verificar.js
-```
+- `python3 tools/validate.py` — links, âncoras, imagens, estrutura, agenda, Confissão
+  de Fé e as palavras que o site não usa (não precisa instalar nada);
+- `node tools/verificar.js` — todo arquivo chamado pelas páginas, `url()` do CSS,
+  lista do `sw.js`, sintaxe de cada `.js` e os JSON (`manifest`, `vercel.json`);
+  esse roda sozinho no GitHub a cada envio (`.github/workflows/verificar.yml`);
+- `node tools/runtime-test.js` — menu, rodapé, próximo culto, versículo do dia, vídeos,
+  carrossel e formulário, com os scripts rodando de verdade
+  (na primeira vez: `npm install jsdom`);
+- `node tools/testar-videos.js` — o programa que mantém os vídeos em dia
+  (com `--ao-vivo`, consulta também o YouTube de verdade).
 
-Ele avisa, com o nome do arquivo, se alguma imagem, folha de estilo ou script chamado
-pelas páginas não existe, se algum link leva a um trecho que não existe, se algum `.js`
-tem erro de sintaxe e se o `manifest.webmanifest` ou o `vercel.json` estão inválidos.
-Se aparecer "Tudo certo", pode publicar. O mesmo teste roda sozinho no GitHub a cada
-envio (`.github/workflows/verificar.yml`).
+O que sobe para o ar está listado no `.vercelignore`: páginas `.html`, `assets/`
+(inclusive `assets/biblia/`), `api/`, `sw.js`, `manifest.webmanifest`, `robots.txt` e
+`vercel.json`. Ficam fora: `tools/`, `site-em-arquivo-unico/`, `apresentacao/`, os
+`.md`, o zip e as imagens soltas da raiz.
 
 ## 🔎 SEO pós-publicação (1 minutinho)
 

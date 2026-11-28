@@ -507,8 +507,9 @@
       cada(doc.querySelectorAll("[data-versiculo-texto]"), function (el) { el.textContent = doDia[2]; });
       cada(doc.querySelectorAll("[data-versiculo-ref]"), function (el) { el.textContent = doDia[1]; });
       cada(doc.querySelectorAll("[data-versiculo-traducao]"), function (el) { el.textContent = (versiculos.traducao || {}).nome || ""; });
-      /* o botão “Ler a Bíblia” abre a página que mostra este mesmo versículo e os atalhos para o YouVersion */
-      cada(doc.querySelectorAll("[data-versiculo-link]"), function (el) { el.setAttribute("href", "biblia.html"); });
+      cada(doc.querySelectorAll("[data-versiculo-link]"), function (el) {
+        if (/^[1-3A-Z][A-Z0-9]{2}\.\d+\.\d+(-\d+)?$/.test(doDia[0])) el.setAttribute("href", "biblia.html#" + doDia[0]);
+      });
     }
   }
 
@@ -736,6 +737,11 @@
       }
     });
   }
+  /* Página da Bíblia (assets/biblia.js): começa depois que o cabeçalho e o rodapé estão montados */
+  if (window.JC_BIBLIA && window.JC_BIBLIA.iniciar) {
+    window.JC_BIBLIA.iniciar({ estatico: ESTATICO, chaveYouVersion: (D.youversion || {}).chave });
+  }
+
   if (!ESTATICO && "serviceWorker" in navigator && window.location.protocol === "https:") {
     navigator.serviceWorker.register("sw.js").catch(function () {});
   }

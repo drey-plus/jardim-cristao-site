@@ -1,0 +1,306 @@
+/* Teste de funcionamento: roda os scripts do site de verdade em cada página (via jsdom) e confere o resultado.
+   Uso (na pasta do site):  npm install jsdom   (uma vez só)   e depois   node tools/runtime-test.js
+   Funciona em qualquer pasta: o site é procurado ao lado da pasta tools/. */
+let JSDOM;
+try { ({ JSDOM } = require("jsdom")); }
+catch (e) { console.error("Falta o pacote jsdom. Na pasta do site, rode:  npm install jsdom"); process.exit(2); }
+const fs = require("fs");
+const path = require("path");
+const ROOT = path.resolve(__dirname, "..");   // pasta do site (a que contém a pasta tools)
+const PAGES = fs.readdirSync(ROOT).filter(f => f.endsWith(".html")).sort();
+const ler = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
+
+let failures = 0;
+function assert(cond, label) {
+  if (cond) console.log("   ok — " + label);
+  else { console.log("   FALHOU — " + label); failures++; }
+}
+
+for (const page of PAGES) {
+  console.log("▶ " + page);
+  const html = ler(page);
+  const errors = [];
+  const dom = new JSDOM(html, { url: "http://localhost/" + page, runScripts: "outside-only", pretendToBeVisual: true });
+  const w = dom.window;
+  w.addEventListener("error", e => errors.push(e.message));
+  // roda os scripts na ordem em que a página os carrega
+  const scripts = [...w.document.querySelectorAll("script[src]")].map(s => s.getAttribute("src")).filter(src => !/^https?:/.test(src));
+  try { for (const src of scripts) w.eval(ler(src)); } catch (e) { errors.push(String(e)); }
+
+  const d = w.document;
+  const D = w.SITE_DATA || {};
+  const header = d.getElementById("site-header");
+  const footer = d.getElementById("site-footer");
+
+  // cabeçalho
+  assert(header && header.querySelectorAll(".nav-link").length >= 7, "cabeçalho: menu montado (" + (header ? header.querySelectorAll(".nav-link").length : 0) + " links)");
+  assert(header && [...header.querySelectorAll(".nav-link")].every(a => a.querySelector("svg") && a.textContent.trim()), "cabeçalho: cada item do menu tem ícone e nome");
+  assert(header && header.querySelector(".brand-mark"), "cabeçalho: logo presente");
+  /* páginas fora do menu (legais e a Bíblia, aberta pelo botão do versículo) não têm item ativo */
+  if (!["privacidade.html", "termos.html", "biblia.html"].includes(page)) {
+    assert(header.querySelectorAll("a.nav-link.is-active").length === 1, "cabeçalho: um (e só um) item ativo");
+  }
+  const frase = header && header.querySelector("[data-proximo-frase]");
+  assert(frase && /^Próximo culto: (hoje|amanhã|domingo|quarta-feira|sexta-feira), às \d{1,2}h(\d{2})?$/.test(frase.textContent.trim()), "cabeçalho: próximo culto calculado (“" + (frase ? frase.textContent.trim() : "") + "”)");
+
+  // rodapé
+  assert(footer && /CNPJ 48\.053\.320\/0001-36/.test(footer.textContent), "rodapé: CNPJ correto");
+  assert(footer && footer.querySelectorAll(".social-row a").length === 6, "rodapé: 6 redes sociais");
+  assert(footer && /Rua José Maria Lisboa, 283/.test(footer.textContent), "rodapé: endereço");
+  assert(footer && footer.querySelector('a[href="privacidade.html"]') && footer.querySelector('a[href="termos.html"]'), "rodapé: links Política + Termos");
+  assert(footer && /Domingos, 10h e 18h/.test(footer.textContent), "rodapé: horários vêm do site-data");
+  assert(footer && footer.querySelector('a[href="sobre.html#cremos"]'), "rodapé: link para a Confissão de Fé");
+
+  // links, ícones e imagens
+  const waBtns = [...d.querySelectorAll('[data-bind^="wa:"]')];
+  if (waBtns.length) {
+    assert(waBtns.every(a => /^https:\/\/wa\.me\/5511940648697\?text=/.test(a.getAttribute("href"))), waBtns.length + " botão(ões) de WhatsApp com mensagem pronta");
+  }
+  assert(d.querySelector(".skip-link") && d.getElementById("conteudo"), "acessibilidade: “pular para o conteúdo” + #conteudo");
+  const imgs = [...d.querySelectorAll("img")];
+  assert(imgs.every(i => i.hasAttribute("alt")), "<img> com alt (cabeçalho/rodapé incluídos: " + imgs.length + ")");
+  assert(imgs.every(i => /^https?:/.test(i.getAttribute("src")) || fs.existsSync(path.join(ROOT, i.getAttribute("src")))), "todas as imagens existem na pasta do site");
+  const semDesenho = [...d.querySelectorAll("[data-ic]")].filter(el => !el.querySelector("svg") || !el.querySelector("svg").innerHTML.trim());
+  assert(semDesenho.length === 0, "ícones desenhados (" + d.querySelectorAll("[data-ic]").length + ")" + (semDesenho.length ? " — sem desenho: " + semDesenho.map(e => e.getAttribute("data-ic")).join(", ") : ""));
+  assert(d.querySelectorAll("button:not([type])").length === 0, "todo botão declara o tipo");
+
+  // atalhos que levam a um trecho da própria página
+  const internos = [...d.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute("href").slice(1)).filter(Boolean);
+  assert(internos.every(id => d.getElementById(id)), internos.length + " atalho(s) dentro da página levam a um trecho que existe");
+
+  // Confissão de Fé (texto oficial, em sobre.html) e citações dela nas outras páginas
+  const artigos = [...d.querySelectorAll(".artigo")];
+  if (artigos.length) {
+    assert(artigos.every((a, i) => a.id === "art-" + (i + 1) && a.querySelector("h3") && a.querySelector('[data-oficial="art-' + (i + 1) + '"]').textContent.trim().length > 40),
+      "Confissão de Fé: " + artigos.length + " artigos numerados em ordem, cada um com título e texto");
+    const valores = [...d.querySelectorAll(".valores li")];
+    assert(valores.length >= 1 && valores.every(li => li.querySelector("svg") && li.querySelector("[data-oficial]").textContent.trim()), "valores: " + valores.length + ", cada um com desenho e texto");
+    assert(["visao-teologica", "missao", "visao"].every(k => d.querySelector('[data-oficial="' + k + '"]')), "visão teológica, missão e visão presentes");
+  }
+  const citas = [...d.querySelectorAll("[data-cita], [data-cita-trecho]")];
+  if (citas.length) {
+    const sobre = new JSDOM(ler("sobre.html")).window.document;
+    const limpo = (t) => t.replace(/\s+/g, " ").trim();
+    const certas = citas.filter(c => {
+      const base = sobre.querySelector('[data-oficial="' + (c.getAttribute("data-cita") || c.getAttribute("data-cita-trecho")) + '"]');
+      if (!base) return false;
+      return c.hasAttribute("data-cita") ? limpo(c.textContent) === limpo(base.textContent) : limpo(base.textContent).includes(limpo(c.textContent));
+    });
+    assert(certas.length === citas.length, citas.length + " citação(ões) da Confissão de Fé iguais ao texto oficial de sobre.html");
+  }
+
+  // agenda e próximo culto
+  const cultos = [...d.querySelectorAll("[data-culto]")];
+  if (cultos.length) {
+    const esperados = (D.cultos || []).map(c => c.dia + "-" + c.hora).sort().join(",");
+    assert(cultos.map(c => c.getAttribute("data-culto")).sort().join(",") === esperados, "agenda da página bate com a lista de cultos do site-data");
+    assert(cultos.filter(c => c.classList.contains("is-next")).length === 1, "agenda: um culto marcado como “próximo”");
+  }
+
+  // versículo do dia
+  const versiculo = d.querySelector("[data-versiculo-texto]");
+  if (versiculo) {
+    const V = w.SITE_VERSICULOS || {};
+    const dias = V.dias || {};
+    const partes = {};
+    for (const parte of new Intl.DateTimeFormat("en-US", { timeZone: "America/Sao_Paulo", month: "2-digit", day: "2-digit" }).formatToParts(new Date())) partes[parte.type] = parte.value;
+    const doDia = dias[partes.month + "-" + partes.day];
+    const ref = d.querySelector("[data-versiculo-ref]");
+    assert(Object.keys(dias).length === 366 && doDia && versiculo.textContent === doDia[2] && ref && ref.textContent === doDia[1],
+      "versículo do dia vem da lista de assets/versiculos-data.js (" + (doDia ? doDia[1] : "?") + ")");
+  }
+
+  // carrossel
+  const car = d.querySelector("[data-carousel]");
+  if (car) {
+    const slides = car.querySelectorAll(".slide").length;
+    assert(slides >= 2 && car.querySelectorAll(".car-ponto").length === slides && car.querySelectorAll(".car-seta").length === 2, "carrossel: " + slides + " destaques, pontos e setas montados");
+    assert(car.querySelector(".car-pausa") && car.querySelector(".car-pausa").getAttribute("aria-label"), "carrossel: botão de pausar com nome (ele passa sozinho)");
+    assert(d.querySelectorAll("h1").length === 1, "a página tem um único título principal (h1)");
+  }
+
+  // vídeos
+  if (scripts.some(s => /videos-data\.js$/.test(s))) {
+    const V = w.SITE_VIDEOS || {};
+    assert(V.pastor && V.pastor.videos && V.pastor.videos.length >= 3, "dados dos vídeos carregados (" + ((V.pastor || {}).videos || []).length + " vídeos)");
+    cadaBloco(d, "destaque", n => n === 1, "vídeo em destaque");
+    cadaBloco(d, "lista", n => n >= 3, "lista de vídeos");
+    cadaBloco(d, "grade", n => n >= 3, "grade de vídeos");
+    cadaBloco(d, "curtos", n => n >= 3, "vídeos curtos");
+    const linksVideo = [...d.querySelectorAll("[data-videos] a[href], a[data-videos]")].map(a => a.getAttribute("href"));
+    assert(linksVideo.length > 0 && linksVideo.every(h => /^https:\/\/www\.youtube\.com\/(watch\?v=|shorts\/)[\w-]{11}$/.test(h)), "cada vídeo leva ao vídeo certo no YouTube (" + linksVideo.length + " links)");
+    const player = d.querySelector('[data-embed="youtube"]');
+    if (player) assert(/^https:\/\/www\.youtube-nocookie\.com\/embed\//.test(player.getAttribute("data-embed-src") || ""), "player: endereço do vídeo preparado (só carrega ao tocar)");
+  }
+  assert(d.querySelectorAll("iframe").length === 0, "nada de fora é carregado ao abrir a página (sem iframe)");
+
+  // menu do celular
+  const toggle = d.getElementById("nav-toggle");
+  if (toggle) {
+    const menu = d.getElementById("mobile-menu");
+    toggle.click();
+    assert(menu && !menu.hidden, "menu do celular abre ao clicar");
+    d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    assert(menu && menu.hidden, "menu do celular fecha com Escape");
+  }
+
+  // formulário
+  const form = d.getElementById("form-visita");
+  if (form) {
+    let opened = null;
+    w.open = (u) => { opened = u; };
+    form.elements.nome.value = "Maria Teste";
+    form.elements.mensagem.value = "Vamos no domingo!";
+    form.dispatchEvent(new w.Event("submit", { cancelable: true }));
+    assert(opened && opened.startsWith("https://wa.me/5511940648697?text="), "formulário: abre o WhatsApp");
+    assert(opened && opened.includes("Maria%20Teste"), "formulário: nome vai na mensagem");
+    assert(opened && opened.includes("domingo"), "formulário: recado vai na mensagem");
+  }
+
+  assert(errors.length === 0, "nenhum erro de script" + (errors.length ? " → " + errors[0].slice(0, 260) : ""));
+  w.close();
+}
+
+function cadaBloco(d, tipo, regra, nome) {
+  d.querySelectorAll('[data-videos="' + tipo + '"]').forEach(el => {
+    const n = el.querySelectorAll("a.v-card, a.v-item, a.v-short").length;
+    assert(regra(n), nome + " preenchido(a) (" + n + ")");
+  });
+}
+
+/* =========================================================
+   VÍDEOS SEMPRE EM DIA — a página pergunta a api/videos quais são os vídeos de agora.
+   Aqui uma resposta de mentira faz o papel do site publicado na Vercel.
+   ========================================================= */
+async function abrirComVideos(page, preparar) {
+  const errors = [];
+  const dom = new JSDOM(ler(page), { url: "http://localhost/" + page, runScripts: "outside-only", pretendToBeVisual: true });
+  const w = dom.window;
+  w.addEventListener("error", e => errors.push(e.message));
+  if (preparar) preparar(w);
+  const scripts = [...w.document.querySelectorAll("script[src]")].map(s => s.getAttribute("src")).filter(src => !/^https?:/.test(src));
+  try { for (const src of scripts) w.eval(ler(src)); } catch (e) { errors.push(String(e)); }
+  await new Promise(r => setTimeout(r, 25));           // tempo para a resposta de mentira chegar
+  return { w, d: w.document, errors };
+}
+const retrato = (d) => [...d.querySelectorAll("[data-videos], [data-video-capa]")].map(el => el.outerHTML).join("\n");
+const responde = (corpo, status) => () => Promise.resolve({ ok: !status || status === 200, status: status || 200, json: () => Promise.resolve(corpo) });
+
+async function testarVideosSempreEmDia() {
+  const regras = JSON.parse(ler("vercel.json")).images;
+  const naVercel = (src) => {                          // o endereço da capa obedece ao que vercel.json libera?
+    const u = new URL(src, "http://localhost/");
+    const alvo = new URL(u.searchParams.get("url"));
+    return u.pathname === "/_vercel/image" && regras.domains.includes(alvo.hostname) && /^\/vi\/[\w-]{11}\/[a-z0-9]+\.jpg$/.test(alvo.pathname) &&
+      regras.sizes.includes(Number(u.searchParams.get("w"))) && regras.qualities.includes(Number(u.searchParams.get("q")));
+  };
+  for (const page of ["index.html", "sermoes.html"]) {
+    console.log("▶ " + page + " — vídeos sempre em dia");
+    const base = await abrirComVideos(page);                         // sem a atualização automática (como hoje)
+    const V = base.w.SITE_VIDEOS, antes = retrato(base.d);
+    const so = (v) => ({ id: v.id, titulo: v.titulo, tituloOriginal: v.tituloOriginal, data: v.data, referencia: v.referencia });
+    const nova = {
+      geradoEm: "2099-01-01T12:00:00.000Z", avisos: [],
+      pastor: { nome: "outro nome", videos: [{ id: "NOVO_VIDEO1", titulo: "Vídeo que acabou de sair", data: "2098-12-31" }].concat(V.pastor.videos.slice(0, 6).map(so)), shorts: [] },
+      pastora: { videos: [], shorts: [{ id: "NOVO_CURTO1", titulo: "Curto que acabou de sair", referencia: "Salmo 23:1" }].concat(V.pastora.shorts.slice(0, 5).map(so)) },
+    };
+
+    // 1) a lista nova chega
+    let pedidos = [];
+    let t = await abrirComVideos(page, w => { w.fetch = (u) => { pedidos.push(u); return responde(nova)(); }; });
+    let links = [...t.d.querySelectorAll("[data-videos] a[href], a[data-videos]")].map(a => a.getAttribute("href"));
+    assert(pedidos.length === 1 && pedidos[0] === "api/videos", "a página pergunta uma vez ao próprio site (api/videos)");
+    const primeiros = ["destaque", "grade", "lista", "tile-pastor"].map(tipo => t.d.querySelector('[data-videos="' + tipo + '"]')).filter(el => el && !(el.getAttribute("data-de") > 0))
+      .map(el => (el.matches("a") ? el : el.querySelector("a")).getAttribute("href"));
+    assert(primeiros.length >= 2 && primeiros.every(h => h === "https://www.youtube.com/watch?v=NOVO_VIDEO1"), "o vídeo novo passa a ser o primeiro em " + primeiros.length + " blocos");
+    const curtosNovos = ["curtos", "tile-pastora"].map(tipo => t.d.querySelector('[data-videos="' + tipo + '"]')).filter(Boolean).map(el => (el.matches("a") ? el : el.querySelector("a")).getAttribute("href"));
+    assert(curtosNovos.length >= 1 && curtosNovos.every(h => h === "https://www.youtube.com/shorts/NOVO_CURTO1"), "o vídeo curto novo passa a ser o primeiro");
+    assert(links.length === [...base.d.querySelectorAll("[data-videos] a[href], a[data-videos]")].length && !links.includes("https://www.youtube.com/watch?v=" + V.pastor.videos[6].id),
+      "a quantidade de cartões continua a mesma (" + links.length + ") e o mais antigo sai");
+    const capas = [...t.d.querySelectorAll("[data-videos] img, img[data-video-capa]")];
+    const novas = capas.filter(i => /NOVO_/.test(decodeURIComponent(i.getAttribute("src")))), velhas = capas.filter(i => !novas.includes(i));
+    assert(novas.length >= 2 && novas.every(i => naVercel(i.getAttribute("src")) && naVercel(i.getAttribute("data-reserva"))),
+      "capas dos vídeos novos: vêm pelo próprio site, só com o que vercel.json libera (" + novas.length + ", cada uma com reserva)");
+    assert(velhas.length >= 3 && velhas.every(i => !i.hasAttribute("data-reserva") && fs.existsSync(path.join(ROOT, i.getAttribute("src")))), "vídeos que já estavam na cópia: capas gravadas no site (" + velhas.length + ")");
+    const cartoes = [...t.d.querySelectorAll("a.v-card")];
+    assert(cartoes.every(c => /NOVO_VIDEO1/.test(c.getAttribute("href")) ? !c.querySelector(".v-dur") : !!c.querySelector(".v-dur")), "o vídeo novo aparece sem a duração; os outros continuam com ela");
+    assert(/Vídeo que acabou de sair/.test(t.d.querySelector("[data-videos]").parentNode.parentNode.textContent + t.d.body.textContent) && !/outro nome/.test(t.d.body.textContent), "o título novo aparece; o nome do canal continua sendo o do site");
+    const guardado = JSON.parse(t.w.localStorage.getItem("jc-videos") || "null");
+    assert(guardado && guardado.geradoEm === nova.geradoEm && guardado.pastor.videos[0].id === "NOVO_VIDEO1", "a lista nova fica guardada no aparelho para a próxima visita");
+    const player = t.d.querySelector('[data-embed="youtube"]');
+    if (player) assert(/^https:\/\/www\.youtube-nocookie\.com\/embed\/videoseries\?list=UULF/.test(player.getAttribute("data-embed-src")), "player: continua tocando a lista do canal (sempre o mais recente)");
+    assert(t.errors.length === 0, "nenhum erro de script" + (t.errors.length ? " → " + t.errors[0].slice(0, 200) : ""));
+
+    // 2) capa que não carrega
+    const comReserva = novas.find(i => !i.hasAttribute("data-video-capa") && i.getAttribute("data-reserva") !== i.getAttribute("src"));
+    const reserva = comReserva.getAttribute("data-reserva");
+    comReserva.dispatchEvent(new t.w.Event("error"));
+    const trocou = comReserva.getAttribute("src") === reserva && !comReserva.hasAttribute("data-reserva");
+    comReserva.dispatchEvent(new t.w.Event("error"));
+    assert(trocou && comReserva.style.visibility === "hidden", "capa que não carrega: tenta a de reserva; se ela também falhar, some só a imagem");
+    const cartaz = t.d.querySelector("img[data-video-capa]");
+    if (cartaz) {
+      cartaz.dispatchEvent(new t.w.Event("error")); cartaz.dispatchEvent(new t.w.Event("error"));
+      assert(cartaz.getAttribute("src") === base.w.document.querySelector("img[data-video-capa]").getAttribute("data-capa-da-pagina") && fs.existsSync(path.join(ROOT, cartaz.getAttribute("src"))), "capa do player que não carrega: volta a foto que já estava na página");
+    }
+    const local = velhas.find(i => !i.hasAttribute("data-video-capa"));
+    local.dispatchEvent(new t.w.Event("error"));
+    assert(local.style.visibility !== "hidden", "imagens gravadas no site não são escondidas por esse cuidado");
+
+    // 3) quando não há resposta boa, tudo fica como estava
+    const quietos = [
+      ["hospedagem sem a atualização automática (404)", responde(null, 404)],
+      ["YouTube fora do ar (503)", responde({ erro: "x" }, 503)],
+      ["sem internet", () => Promise.reject(new Error("sem rede"))],
+      ["resposta que não é uma lista", () => Promise.resolve({ ok: true, status: 200, json: () => Promise.reject(new Error("não é JSON")) })],
+      ["resposta vazia", responde({})],
+      ["lista sem data de geração", responde(Object.assign({}, nova, { geradoEm: "ontem" }))],
+      ["lista com códigos de vídeo inválidos", responde({ geradoEm: nova.geradoEm, pastor: { videos: [{ id: "curto", titulo: "x" }, { id: "../../etc/pwd", titulo: "y" }, { id: "NOVO_VIDEO1" }] }, pastora: { shorts: "nada" } })],
+    ];
+    for (const [nome, falso] of quietos) {
+      t = await abrirComVideos(page, w => { w.fetch = falso; });
+      assert(retrato(t.d) === antes && t.w.localStorage.getItem("jc-videos") === null && t.errors.length === 0, nome + ": a página fica com a cópia, sem erro");
+    }
+
+    // 4) só uma das listas veio
+    t = await abrirComVideos(page, w => { w.fetch = responde(Object.assign({}, nova, { pastor: { videos: null, shorts: [] } })); });
+    const hrefs = [...t.d.querySelectorAll("[data-videos] a[href], a[data-videos]")].map(a => a.getAttribute("href"));
+    assert(hrefs.includes("https://www.youtube.com/shorts/NOVO_CURTO1") && !hrefs.includes("https://www.youtube.com/watch?v=NOVO_VIDEO1") && hrefs.includes("https://www.youtube.com/watch?v=" + V.pastor.videos[0].id),
+      "só uma lista veio: ela é atualizada e a outra continua como na cópia");
+
+    // 5) título com código dentro não vira código na página
+    const malicioso = '<img src=x onerror="window.invadido=1"><script>window.invadido=1</scr' + 'ipt>';
+    t = await abrirComVideos(page, w => { w.fetch = responde({ geradoEm: nova.geradoEm, pastor: { videos: [{ id: "NOVO_VIDEO1", titulo: malicioso, data: '"><b>', referencia: malicioso }] }, pastora: { shorts: [{ id: "NOVO_CURTO1", titulo: malicioso, referencia: malicioso }] } }); });
+    assert(!t.w.invadido && !t.d.querySelector('img[src="x"]') && !t.d.querySelector("[data-videos] script") && t.d.body.textContent.includes(malicioso), "título com código dentro aparece como texto, sem virar código");
+
+    // 6) a visita seguinte já abre em dia (lista guardada no aparelho), mesmo antes da resposta chegar
+    const lembrado = JSON.stringify({ geradoEm: nova.geradoEm, pastor: nova.pastor, pastora: nova.pastora });
+    t = await abrirComVideos(page, w => { w.localStorage.setItem("jc-videos", lembrado); w.fetch = () => new Promise(() => {}); });
+    assert([...t.d.querySelectorAll("[data-videos] a[href], a[data-videos]")].some(a => /NOVO_VIDEO1/.test(a.getAttribute("href"))), "visita seguinte: abre direto com a lista guardada no aparelho");
+    t = await abrirComVideos(page, w => { w.localStorage.setItem("jc-videos", lembrado.replace("2099-01-01", "2001-01-01")); w.fetch = () => new Promise(() => {}); });
+    assert(retrato(t.d) === antes, "lista guardada mais antiga que a cópia do site é deixada de lado");
+    t = await abrirComVideos(page, w => { w.localStorage.setItem("jc-videos", lembrado); w.fetch = responde(null, 404); });
+    assert(retrato(t.d) === antes && t.w.localStorage.getItem("jc-videos") === null, "se a hospedagem deixa de ter a atualização automática, a página volta para a cópia");
+    t = await abrirComVideos(page, w => { w.localStorage.setItem("jc-videos", "{isto não é uma lista"); w.fetch = responde(null, 503); });
+    assert(retrato(t.d) === antes && t.errors.length === 0, "lista guardada estragada é ignorada, sem erro");
+
+    // 7) arquivo único e PDF (modo estático): não perguntam nada
+    pedidos = [];
+    t = await abrirComVideos(page, w => { w.__JC_ESTATICO = true; w.localStorage.setItem("jc-videos", lembrado); w.fetch = (u) => { pedidos.push(u); return responde(nova)(); }; });
+    assert(pedidos.length === 0 && ![...t.d.querySelectorAll("[data-videos] a[href], a[data-videos]")].some(a => /NOVO_VIDEO1/.test(a.getAttribute("href"))), "montagem do arquivo único (modo estático): não consulta nada e usa só a cópia");
+    pedidos = [];
+    t = await abrirComVideos(page, w => { w.__JC_ARQUIVO_UNICO = true; w.localStorage.setItem("jc-videos", lembrado); w.fetch = (u) => { pedidos.push(u); return responde(nova)(); }; });
+    assert(pedidos.length === 0 && retrato(t.d) === antes, "arquivo único aberto no navegador: não consulta nada e usa só a cópia");
+    base.w.close();
+  }
+  // páginas sem vídeos não fazem a pergunta
+  const pedidos = [];
+  const t = await abrirComVideos("sobre.html", w => { w.fetch = (u) => { pedidos.push(u); return responde({})(); }; });
+  console.log("▶ sobre.html — vídeos sempre em dia");
+  assert(pedidos.length === 0 && t.errors.length === 0, "página sem vídeos não consulta nada");
+}
+
+testarVideosSempreEmDia().catch(e => { console.log("   FALHOU — teste dos vídeos sempre em dia parou: " + ((e && e.stack) || e)); failures++; }).then(() => {
+  console.log(failures === 0 ? "\nRUNTIME TUDO OK ✅" : "\n" + failures + " FALHAS ❌");
+  process.exit(failures ? 1 : 0);
+});
