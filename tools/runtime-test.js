@@ -124,9 +124,9 @@ for (const page of PAGES) {
   if (page === "index.html") {
     const bloco = (id) => { const el = d.getElementById(id); return el ? (el.closest("section") || el) : null; };
     const trio = d.querySelector('main section[aria-label^="Versículo do dia"]');
-    const ordem = [bloco("t-quem"), bloco("t-pastores"), trio, bloco("t-social"), bloco("t-app"), bloco("t-onde")];
+    const ordem = [bloco("t-quem"), bloco("t-pastores"), trio, bloco("t-social"), bloco("t-onde"), bloco("t-app")];
     const emOrdem = ordem.every((el, i) => el && (i === 0 || (ordem[i - 1].compareDocumentPosition(el) & w.Node.DOCUMENT_POSITION_FOLLOWING)));
-    assert(emOrdem, "home: ordem dos blocos = quem somos → pastores → versículo/vídeos/contato → ação social → app → endereço");
+    assert(emOrdem, "home: ordem dos blocos = quem somos → pastores → versículo/vídeos/contato → ação social → endereço → app");
   }
 
   // atalhos que levam a um trecho da própria página
