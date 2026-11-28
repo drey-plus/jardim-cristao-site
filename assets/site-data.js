@@ -110,6 +110,21 @@ window.SITE_DATA = {
     { nome: "TikTok — Pastor Diego Cotrim", icone: "tiktok", url: "https://www.tiktok.com/@pastordiegocotrim" }
   ],
 
+  /* ── Vídeos que NÃO aparecem no site ──────────────────────
+     O site mostra sozinho o que está no canal do YouTube. Se algum vídeo não
+     deve aparecer aqui (mesmo continuando no canal), cole o código dele nesta
+     lista — é o trecho depois de “watch?v=” no endereço do vídeo.
+     Exemplo: em https://www.youtube.com/watch?v=p9HGINt8PLU o código é p9HGINt8PLU.
+     Para o vídeo voltar a aparecer, apague a linha dele (e a explicação ao lado).
+     Os códigos daqui valem para a cópia guardada e para a lista que chega do
+     YouTube: o vídeo some dos cartões, do destaque e do player. */
+  videosOcultos: [
+    "p9HGINt8PLU",   /* 23/11/2026 — Jesus vai quebrar o que te mantém preso! */
+    "glLl9hIftaM",   /* 16/11/2026 — Jesus vai mudar sua história! */
+    "DHrxM0rIdvg",   /* 09/11/2026 — A presença que transforma destinos! */
+    "nyL06x7Y1aU"    /* 02/11/2026 — Deus vai tirar da sua vida quem só quer te prejudicar! */
+  ],
+
   /* ── Menu com ícones (topo) ───────────────────────────────
      ✏️ label = nome que aparece · href = página · icone = desenho
      (lista de desenhos disponíveis: veja “ICONS” em assets/app.js).

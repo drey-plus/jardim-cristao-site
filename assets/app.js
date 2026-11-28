@@ -237,6 +237,20 @@
      de novo a cada visita e os cartões são trocados sozinhos — veja “Vídeos sempre em dia”, logo abaixo.
      ========================================================= */
   var pastor = {}, pastora = {}, videos = [], curtos = [];
+  /* Vídeos que a igreja não quer no site, mesmo estando no canal: assets/site-data.js → videosOcultos.
+     A lista vale tanto para a cópia guardada quanto para o que chega do api/videos. */
+  function ocultos() {
+    var dados = window.SITE_DATA || {};
+    return (dados.videosOcultos || []).map(function (x) { return String(x); });
+  }
+  function semOcultos(bloco) {
+    var copia = {}, escondidos = ocultos(), ficou = function (v) { return v && escondidos.indexOf(String(v.id)) === -1; };
+    if (!bloco || typeof bloco !== "object") return copia;
+    for (var campo in bloco) if (Object.prototype.hasOwnProperty.call(bloco, campo)) copia[campo] = bloco[campo];
+    if (copia.videos) copia.videos = copia.videos.filter(ficou);
+    if (copia.shorts) copia.shorts = copia.shorts.filter(ficou);
+    return copia;
+  }
   function linkVideo(v) { return "https://www.youtube.com/watch?v=" + encodeURIComponent(v.id); }
   function linkCurto(v) { return "https://www.youtube.com/shorts/" + encodeURIComponent(v.id); }
   function dataCurta(iso) {
@@ -268,7 +282,9 @@
   }
   /* Desenha (ou redesenha) todos os blocos de vídeo da página. Só mexe no bloco cujo conteúdo mudou. */
   function desenharVideos(dados) {
-    pastor = dados.pastor || {}; pastora = dados.pastora || {};
+    /* tira os vídeos da lista “não mostrar” antes de desenhar (vale para a cópia e para o ao vivo) */
+    dados = { pastor: semOcultos(dados && dados.pastor), pastora: semOcultos(dados && dados.pastora) };
+    pastor = dados.pastor; pastora = dados.pastora;
     videos = pastor.videos || []; curtos = pastora.shorts || [];
     cada(doc.querySelectorAll("[data-videos]"), function (el) {
       var tipo = el.getAttribute("data-videos"), html = "", destino = "";
@@ -318,7 +334,11 @@
     });
     cada(doc.querySelectorAll('[data-embed="youtube"]'), function (el) {
       /* a lista “só vídeos” do canal sempre começa pelo mais recente; sem ela, toca o vídeo mais novo que o site conhece */
-      var origem = pastor.listaDeVideos ? "videoseries?list=" + encodeURIComponent(pastor.listaDeVideos) + "&" : videos[0] ? encodeURIComponent(videos[0].id) + "?" : "";
+      /* com vídeos escondidos, a lista do canal não serve: ela sempre começa pelo mais novo, que
+         pode ser justamente um dos escondidos. Nesse caso, toca o vídeo mais recente que ficou. */
+      var origem = videos.length && ocultos().length ? encodeURIComponent(videos[0].id) + "?"
+        : pastor.listaDeVideos ? "videoseries?list=" + encodeURIComponent(pastor.listaDeVideos) + "&"
+        : videos[0] ? encodeURIComponent(videos[0].id) + "?" : "";
       if (!origem) return;
       el.setAttribute("data-embed-src", "https://www.youtube-nocookie.com/embed/" + origem + "rel=0&autoplay=1");
       if (pastor.canal) el.setAttribute("data-embed-fora", pastor.canal + "/videos");

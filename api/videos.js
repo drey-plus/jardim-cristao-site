@@ -27,7 +27,7 @@
    Para descobrir: abra o canal > “mais” > Compartilhar canal > Copiar ID do canal.
    "videos" = quantos vídeos longos trazer (o 1º vira o destaque); "curtos" = quantos vídeos curtos (Shorts). */
 const CANAIS = {
-  pastor: { nome: "Pr. Diego Cotrim", arroba: "PastorDiegoCotrim", id: "UCcjlU3DRIy7b6eIdBlZauAg", videos: 7, curtos: 6 },
+  pastor: { nome: "Pr. Diego Cotrim", arroba: "PastorDiegoCotrim", id: "UCcjlU3DRIy7b6eIdBlZauAg", videos: 10, curtos: 6 },
   pastora: { nome: "Pra. Carolina Cotrim", arroba: "Pastoracarolinacotrim", id: "UCuU0J66L69_BL5B9leXfZsw", videos: 0, curtos: 6 },
 };
 

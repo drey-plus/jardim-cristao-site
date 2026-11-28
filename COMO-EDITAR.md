@@ -88,7 +88,17 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
      frase. Com a atualização automática, um título novo entra no site sem ninguém revisar
      (veja “Títulos dos vídeos” no `CHECKLIST-GOOGLE-AD-GRANTS.md`).
    - Para trocar um canal ou a quantidade de vídeos: lista `CANAIS`, no começo de
-     `api/videos.js` (vale para a cópia e para o site publicado).
+     `api/videos.js` (vale para a cópia e para o site publicado). Hoje ela traz **10**
+     vídeos longos do Pr. Diego; a página Mensagens mostra **6** deles ao lado do player
+     (`data-n` no bloco `data-videos="lista"`, em `sermoes.html`) e a página inicial mostra
+     o destaque + 3.
+   - **Para tirar um vídeo do site** (sem apagar nada do canal): cole o código dele em
+     `videosOcultos`, em `assets/site-data.js` — é o trecho depois de `watch?v=` no endereço
+     do vídeo. O vídeo some dos cartões, do destaque e do player, tanto na lista que vem do
+     YouTube quanto na cópia guardada, e continua no canal normalmente. Para ele voltar,
+     apague a linha. Quando existe algum vídeo nessa lista, o botão “Assistir aqui” passa a
+     tocar o vídeo mais recente que **ficou** (em vez da lista do canal, que sempre começa
+     pelo mais novo).
    - Em outra hospedagem a atualização automática não existe: o site funciona normalmente,
      com a cópia, e os vídeos novos entram quando a cópia é refeita e o site é publicado de novo.
 

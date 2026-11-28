@@ -123,15 +123,32 @@ for (const page of PAGES) {
   if (scripts.some(s => /videos-data\.js$/.test(s))) {
     const V = w.SITE_VIDEOS || {};
     assert(V.pastor && V.pastor.videos && V.pastor.videos.length >= 3, "dados dos vídeos carregados (" + ((V.pastor || {}).videos || []).length + " vídeos)");
+    /* quantos cartões cada bloco deve ter: o que a página pede, limitado ao que existe
+       na cópia (menos os vídeos da lista “não mostrar”) */
+    const ocultosDaPagina = (w.SITE_DATA && w.SITE_DATA.videosOcultos) || [];
+    const visiveisNaCopia = ((V.pastor || {}).videos || []).filter(v => ocultosDaPagina.indexOf(v.id) === -1);
     cadaBloco(d, "destaque", n => n === 1, "vídeo em destaque");
-    cadaBloco(d, "lista", n => n >= 3, "lista de vídeos");
-    cadaBloco(d, "grade", n => n >= 3, "grade de vídeos");
+    cadaBloco(d, "lista", n => n >= Math.min(3, Math.max(1, visiveisNaCopia.length - 1)), "lista de vídeos");
+    cadaBloco(d, "grade", n => n >= Math.min(3, Math.max(1, visiveisNaCopia.length)), "grade de vídeos");
     cadaBloco(d, "curtos", n => n >= 3, "vídeos curtos");
     const linksVideo = [...d.querySelectorAll("[data-videos] a[href], a[data-videos]")].filter(a => !(a.closest && a.closest(".v-vazio")))
       .map(a => a.getAttribute("href"));
     assert(linksVideo.length > 0 && linksVideo.every(h => /^https:\/\/www\.youtube\.com\/(watch\?v=|shorts\/)[\w-]{11}$/.test(h)), "cada vídeo leva ao vídeo certo no YouTube (" + linksVideo.length + " links; o aviso “fica no canal” não conta)");
     const player = d.querySelector('[data-embed="youtube"]');
     if (player) assert(/^https:\/\/www\.youtube-nocookie\.com\/embed\//.test(player.getAttribute("data-embed-src") || ""), "player: endereço do vídeo preparado (só carrega ao tocar)");
+    const ocultos = ocultosDaPagina;
+    if (ocultos.length) {
+      const naPagina = [...d.querySelectorAll("a[href]")].map(a => a.getAttribute("href")).join(" ");
+      assert(!ocultos.some(id => naPagina.indexOf(id) !== -1), "vídeos da lista “não mostrar” ficam fora da página (" + ocultos.length + " em site-data.js → videosOcultos)");
+      const ficaram = ((V.pastor || {}).videos || []).filter(v => ocultos.indexOf(v.id) === -1);
+      const destaque = d.querySelector('[data-videos="destaque"]');
+      if (destaque && ficaram[0]) {
+        const link = (destaque.matches("a") ? destaque : destaque.querySelector("a")).getAttribute("href");
+        assert(link.indexOf(ficaram[0].id) !== -1, "o destaque passa a ser o vídeo mais recente que ficou (" + ficaram[0].titulo + ")");
+      }
+      if (player) assert((player.getAttribute("data-embed-src") || "").indexOf("videoseries") === -1,
+        "player: não usa a lista do canal, para não abrir um vídeo escondido");
+    }
   }
   assert(d.querySelectorAll("iframe").length === 0, "nada de fora é carregado ao abrir a página (sem iframe)");
 
@@ -199,6 +216,8 @@ async function testarVideosSempreEmDia() {
     console.log("▶ " + page + " — vídeos sempre em dia");
     const base = await abrirComVideos(page);                         // sem a atualização automática (como hoje)
     const V = base.w.SITE_VIDEOS, antes = retrato(base.d);
+    const escondidos = (base.w.SITE_DATA && base.w.SITE_DATA.videosOcultos) || [];
+    const visiveisNaCopia = ((V.pastor || {}).videos || []).filter(v => escondidos.indexOf(v.id) === -1);
     const so = (v) => ({ id: v.id, titulo: v.titulo, tituloOriginal: v.tituloOriginal, data: v.data, referencia: v.referencia });
     const nova = {
       geradoEm: "2099-01-01T12:00:00.000Z", avisos: [],
@@ -228,14 +247,17 @@ async function testarVideosSempreEmDia() {
     const novas = capas.filter(i => /NOVO_/.test(decodeURIComponent(i.getAttribute("src")))), velhas = capas.filter(i => !novas.includes(i));
     assert(novas.length >= 2 && novas.every(i => naVercel(i.getAttribute("src")) && naVercel(i.getAttribute("data-reserva"))),
       "capas dos vídeos novos: vêm pelo próprio site, só com o que vercel.json libera (" + novas.length + ", cada uma com reserva)");
-    assert(velhas.length >= 3 && velhas.every(i => !i.hasAttribute("data-reserva") && fs.existsSync(path.join(ROOT, i.getAttribute("src")))), "vídeos que já estavam na cópia: capas gravadas no site (" + velhas.length + ")");
+    assert(velhas.length >= Math.min(3, Math.max(1, visiveisNaCopia.length - 1)) && velhas.every(i => !i.hasAttribute("data-reserva") && fs.existsSync(path.join(ROOT, i.getAttribute("src")))), "vídeos que já estavam na cópia: capas gravadas no site (" + velhas.length + ")");
     const cartoes = [...t.d.querySelectorAll("a.v-card")];
     assert(cartoes.every(c => /NOVO_VIDEO1/.test(c.getAttribute("href")) ? !c.querySelector(".v-dur") : !!c.querySelector(".v-dur")), "o vídeo novo aparece sem a duração; os outros continuam com ela");
     assert(/Vídeo que acabou de sair/.test(t.d.querySelector("[data-videos]").parentNode.parentNode.textContent + t.d.body.textContent) && !/outro nome/.test(t.d.body.textContent), "o título novo aparece; o nome do canal continua sendo o do site");
     const guardado = JSON.parse(t.w.localStorage.getItem("jc-videos") || "null");
     assert(guardado && guardado.geradoEm === nova.geradoEm && guardado.pastor.videos[0].id === "NOVO_VIDEO1", "a lista nova fica guardada no aparelho para a próxima visita");
     const player = t.d.querySelector('[data-embed="youtube"]');
-    if (player) assert(/^https:\/\/www\.youtube-nocookie\.com\/embed\/videoseries\?list=UULF/.test(player.getAttribute("data-embed-src")), "player: continua tocando a lista do canal (sempre o mais recente)");
+    if (player) assert(escondidos.length
+      ? /^https:\/\/www\.youtube-nocookie\.com\/embed\/NOVO_VIDEO1\?/.test(player.getAttribute("data-embed-src"))
+      : /^https:\/\/www\.youtube-nocookie\.com\/embed\/videoseries\?list=UULF/.test(player.getAttribute("data-embed-src")),
+      "player: toca o vídeo mais recente que aparece (os escondidos não tocam nem pela lista do canal)");
     assert(t.errors.length === 0, "nenhum erro de script" + (t.errors.length ? " → " + t.errors[0].slice(0, 200) : ""));
 
     // 2) capa que não carrega
@@ -272,7 +294,7 @@ async function testarVideosSempreEmDia() {
     // 4) só uma das listas veio
     t = await abrirComVideos(page, w => { w.fetch = responde(Object.assign({}, nova, { pastor: { videos: null, shorts: [] } })); });
     const hrefs = [...t.d.querySelectorAll("[data-videos] a[href], a[data-videos]")].map(a => a.getAttribute("href"));
-    assert(hrefs.includes("https://www.youtube.com/shorts/NOVO_CURTO1") && !hrefs.includes("https://www.youtube.com/watch?v=NOVO_VIDEO1") && hrefs.includes("https://www.youtube.com/watch?v=" + V.pastor.videos[0].id),
+    assert(hrefs.includes("https://www.youtube.com/shorts/NOVO_CURTO1") && !hrefs.includes("https://www.youtube.com/watch?v=NOVO_VIDEO1") && hrefs.includes("https://www.youtube.com/watch?v=" + visiveisNaCopia[0].id),
       "só uma lista veio: ela é atualizada e a outra continua como na cópia");
 
     // 5) título com código dentro não vira código na página
