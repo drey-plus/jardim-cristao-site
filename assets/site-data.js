@@ -96,6 +96,7 @@ window.SITE_DATA = {
   nav: [
     { label: "Sobre",       href: "sobre.html",       key: "sobre",       icone: "igreja" },
     { label: "Mensagens",   href: "sermoes.html",     key: "sermoes",     icone: "play" },
+    { label: "Bíblia",      href: "biblia.html",      key: "biblia",      icone: "book" },
     { label: "Testemunhos", href: "testemunhos.html", key: "testemunhos", icone: "heart" },
     { label: "Agenda",      href: "eventos.html",     key: "eventos",     icone: "calendar" },
     { label: "Dízimos e Ofertas", href: "dizimos-e-ofertas.html", key: "dizimos-e-ofertas", icone: "oferta" },

@@ -36,8 +36,8 @@ for (const page of PAGES) {
   assert(header && header.querySelectorAll(".nav-link").length >= 7, "cabeçalho: menu montado (" + (header ? header.querySelectorAll(".nav-link").length : 0) + " links)");
   assert(header && [...header.querySelectorAll(".nav-link")].every(a => a.querySelector("svg") && a.textContent.trim()), "cabeçalho: cada item do menu tem ícone e nome");
   assert(header && header.querySelector(".brand-mark"), "cabeçalho: logo presente");
-  /* páginas fora do menu (legais e a Bíblia, aberta pelo botão do versículo) não têm item ativo */
-  if (!["privacidade.html", "termos.html", "biblia.html"].includes(page)) {
+  /* páginas fora do menu (as duas de leitura legal) não têm item ativo */
+  if (!["privacidade.html", "termos.html"].includes(page)) {
     assert(header.querySelectorAll("a.nav-link.is-active").length === 1, "cabeçalho: um (e só um) item ativo");
   }
   const frase = header && header.querySelector("[data-proximo-frase]");

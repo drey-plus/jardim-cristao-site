@@ -36,6 +36,13 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
 
 ## 🔁 O que muda onde — receita rápida
 
+0. **Menu do topo** → `assets/site-data.js`, lista `nav`: cada linha é
+   `{ label, href, key, icone }`. O `key` é o que marca o item como “página atual” — para
+   isso a página precisa de `data-active="<key>"` no `<header class="site-header"
+   id="site-header">`. Ícones disponíveis: `home`, `igreja`, `play`, `book`, `heart`,
+   `calendar`, `oferta`, `chat`, `pin`, `hands`, `users`, `clock`, `music`… (a lista completa
+   está em `ICONS`, no começo de `assets/app.js`). O menu do celular sai da mesma lista.
+
 1. **Telefone, WhatsApp, endereço, Instagram/YouTube/TikTok, nome da igreja**
    → `assets/site-data.js`. Os textos entre aspas são os valores. Ex.:
    `whatsappUrl: "https://wa.me/5511940648697"`
