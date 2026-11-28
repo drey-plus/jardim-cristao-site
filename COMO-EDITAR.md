@@ -164,10 +164,57 @@ iguais). O número fica no endereço da tradução em `bible.com/pt/bible/<núme
 editora aparece na seção “Outras traduções” e serve de crédito; se não se souber ao certo, deixe `""`
 e o site mostra “© da editora”.
 
-**Para ler as traduções do YouVersion dentro do site:** a igreja precisa de uma chave gratuita da
-Plataforma YouVersion (`https://platform.youversion.com`) e precisa aceitar, no painel, a licença de
-cada tradução que quiser liberar. A chave vai em `assets/site-data.js`, em `youversion.chave`. Sem a
-chave, o site continua funcionando: as 18 aparecem como atalhos que abrem no YouVersion.
+### Para ler as traduções licenciadas dentro do site — chave do YouVersion (gratuita)
+
+O caminho legal e sem custo para ARA, ARC, NVI, NTLH, NVT, A21 e companhia abrirem **dentro** do
+leitor é a **Plataforma YouVersion** — o mesmo acervo do aplicativo da Bíblia, com a autorização de
+cada editora. O site já conversa com ela (`assets/biblia.js`); falta só a chave.
+
+1. **Criar a conta da igreja** em <https://platform.youversion.com> (pode entrar com a conta Google
+   da igreja). Não há cobrança: o acesso é gratuito.
+2. **Registrar o aplicativo**: nome “Site Igreja Evangélica Jardim Cristão”, tipo **Web/Website**.
+   O painel devolve uma **App Key** — é uma chave do tipo *pública*, feita para usar no navegador.
+3. **Aceitar as licenças**: no aplicativo, abra a parte de **licenças/permissões** e aceite, uma por
+   uma, as traduções que a igreja quer liberar. Sem esse aceite a tradução aparece na lista, mas o
+   servidor responde **403** ao pedir o texto — e o leitor mostra “falta aceitar a licença”.
+4. **Colar a chave** em `assets/site-data.js`, campo `youversion.chave` (entre as aspas).
+5. **Conferir o que ficou liberado**, sem precisar publicar nada:
+   `node tools/conferir-youversion.js --chave SUA_CHAVE --testar`
+   — ele lista as traduções em português, marca as que o site já oferece e tenta abrir João 1 em
+   cada uma (✓ pode ler · ! falta aceitar · · não existe).
+   Sem instalar nada: **Actions → “Conferir a chave do YouVersion”** (a chave vai no segredo
+   `YVP_APP_KEY` do repositório, nunca no código).
+6. **Enviar as mudanças** — a Vercel publica sozinha. No leitor, as traduções liberadas passam a
+   aparecer em “Pelo YouVersion”, e o capítulo é pedido na hora.
+
+**O que a plataforma exige** (ler antes de ativar):
+
+- **uso não comercial**: o site precisa continuar gratuito — sem anúncio, sem assinatura, sem
+  colocar a Bíblia atrás de pagamento, sem patrocínio;
+- **não guardar o texto**: nada de salvar capítulos das traduções licenciadas no site ou no cache do
+  aplicativo (por isso o leitor pede o capítulo a cada troca, e o `sw.js` deixa `/api/` de fora);
+- **crédito**: o nome da editora e o © aparecem abaixo do texto — o leitor já faz isso;
+- **limite de consultas**: a plataforma limita o ritmo e avisa pelo cabeçalho da resposta; se a chave
+  for abusada, ela pode ser revogada no painel.
+
+**Erros comuns:** `401` chave errada ou revogada · `403` licença daquela tradução não aceita ·
+`404` capítulo/tradução inexistente · `429` consultas demais em pouco tempo.
+
+### Outros caminhos gratuitos (e o que evitar)
+
+- **Textos de licença livre, guardados no site**: é o que a NBV e a BLT fazem. Só entram os de
+  domínio público ou Creative Commons — o passo a passo está acima, em “Bíblia: que traduções podem
+  entrar”. Custo zero e sem intermediário; em troca, são poucas as traduções em português nessa
+  condição.
+- **API.Bible (Sociedade Bíblica Americana)**: plano gratuito com **5.000 consultas por mês** e até 3
+  traduções licenciadas. É legal, mas exigiria um programa novo neste site (e um intermediário no
+  servidor para esconder a chave). Só vale a pena se a YouVersion não liberar alguma tradução que a
+  igreja queira muito.
+- **Bíblia Livre (BLIVRE, CC BY 3.0) e Almeida 1911 (domínio público)**: também podem ser guardadas
+  no site. Não estão no eBible.org, então precisariam de um importador próprio — dá para fazer, mas
+  pede uma fonte oficial conferida antes.
+- **❌ Não use** as coleções de JSON “18 Bíblias em português” do GitHub: o código é MIT, mas o texto
+  continua sendo das editoras. Copiar dali é exatamente o tipo de uso que gera notificação e processo.
 
 Os créditos de todas elas ficam em `assets/biblia/LICENCAS.txt` (gerado junto com a Bíblia), e o
 leitor mostra a licença da tradução logo abaixo do texto.
@@ -310,6 +357,9 @@ Depois de mexer, rode as conferencias (na pasta do site). Se aparecer
 - `node tools/testar-biblia.js` — sobe o servidor local e abre o leitor da Bíblia num
   navegador simulado: os 66 livros, as traduções guardadas, as 18 do YouVersion com a
   editora e o link da licença, e o texto dos capítulos (também precisa do `jsdom`);
+- `node tools/conferir-youversion.js --chave SUA_CHAVE` — confere a chave da Plataforma
+  YouVersion e mostra quais traduções liberadas abrem dentro do site (só precisa rodar quando
+  a chave for criada ou trocada);
 - `node tools/testar-videos.js` — o programa que mantém os vídeos em dia
   (com `--ao-vivo`, consulta também o YouTube de verdade).
 

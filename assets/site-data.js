@@ -64,16 +64,37 @@ window.SITE_DATA = {
   ],
 
   /* ── Bíblia do site ───────────────────────────────────────
-     A página “Bíblia” já mostra as traduções guardadas no site
-     (assets/biblia/). Para ela mostrar também as traduções que o
-     YouVersion libera (Almeida, NVI, NTLH…), a igreja precisa de uma
-     chave gratuita da Plataforma YouVersion:
-       1. entre em https://platform.youversion.com com a conta da igreja;
-       2. registre um aplicativo (ex.: “Site Igreja Jardim Cristão”);
-       3. aceite as licenças das traduções em português que quiser usar;
-       4. copie a “App Key” e cole entre as aspas abaixo.
-     ✏️ Sem chave (aspas vazias), a página funciona só com as traduções
-     guardadas no site e com os atalhos para o YouVersion.
+     A página “Bíblia” mostra as traduções guardadas no site (assets/biblia/).
+     Para mostrar TAMBÉM as traduções licenciadas (ARA, ARC, NVI, NTLH, NVT…),
+     a igreja precisa de uma chave GRATUITA da Plataforma YouVersion: é o mesmo
+     acervo do aplicativo da Bíblia, com a autorização de cada editora.
+
+     Passo a passo (uns 15 minutos, sem custo nenhum):
+       1. crie a conta da igreja em https://platform.youversion.com
+          (pode entrar com a conta Google da igreja);
+       2. registre o aplicativo — nome “Site Igreja Evangélica Jardim Cristão”,
+          tipo “Web/Website”. A plataforma devolve uma “App Key”;
+       3. na área de licenças do aplicativo, ACEITE a licença de cada tradução que
+          a igreja quiser usar. As que ficarem sem aceite aparecem no site com o
+          aviso “falta aceitar a licença”;
+       4. copie a App Key e cole entre as aspas de `chave:` aqui embaixo;
+       5. confira o que ficou liberado: `node tools/conferir-youversion.js`
+          (ou, sem instalar nada, GitHub → Actions → “Conferir a chave do YouVersion”);
+       6. envie as mudanças — a Vercel publica sozinha.
+
+     Regras da plataforma (as que importam para a igreja):
+       • uso NÃO COMERCIAL: o site precisa continuar gratuito, sem anúncio, sem
+         assinatura e sem colocar a Bíblia atrás de pagamento;
+       • o texto dessas traduções NÃO pode ser guardado no site nem no cache do
+         aplicativo — por isso ele é pedido na hora, capítulo por capítulo;
+       • o crédito da editora aparece abaixo do texto, como a plataforma pede;
+       • a chave é do tipo “pública”, feita para uso no navegador (é o que a própria
+         documentação recomenda para sites). Ela não dá acesso a nada além de ler
+         a Bíblia nas traduções aceitas, e pode ser trocada ou revogada no painel
+         a qualquer momento.
+
+     ✏️ Sem chave (aspas vazias) nada quebra: a página abre com as traduções
+     guardadas e com os atalhos “Outras traduções” para o YouVersion.
      O Versículo do Dia não fica aqui: veja tools/biblia/versiculos-do-dia.txt. */
   youversion: {
     chave: ""
