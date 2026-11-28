@@ -221,7 +221,7 @@ async function testarVideosSempreEmDia() {
     const so = (v) => ({ id: v.id, titulo: v.titulo, tituloOriginal: v.tituloOriginal, data: v.data, referencia: v.referencia });
     const nova = {
       geradoEm: "2099-01-01T12:00:00.000Z", avisos: [],
-      pastor: { nome: "outro nome", videos: [{ id: "NOVO_VIDEO1", titulo: "Vídeo que acabou de sair", data: "2098-12-31" }].concat(V.pastor.videos.slice(0, 6).map(so)),
+      pastor: { nome: "outro nome", videos: [{ id: "NOVO_VIDEO1", titulo: "Vídeo que acabou de sair", data: "2098-12-31" }].concat(V.pastor.videos.map(so)),
         shorts: [{ id: "NOVO_CURTO2", titulo: "Curto novo do Pr. Diego", referencia: "Salmo 1:1" }] },
       pastora: { videos: [], shorts: [{ id: "NOVO_CURTO1", titulo: "Curto que acabou de sair", referencia: "Salmo 23:1" }].concat(V.pastora.shorts.slice(0, 5).map(so)) },
     };
@@ -246,7 +246,8 @@ async function testarVideosSempreEmDia() {
       assert(primeiroCurto(t.d, "curtos-pastor") === "https://www.youtube.com/shorts/NOVO_CURTO2", "os vídeos curtos do Pr. Diego vêm do canal dele, do mais novo para o mais antigo");
     }
     const linksMensagens = (doc) => [...doc.querySelectorAll('a[href*="youtube.com/watch?v="]')].map(a => a.getAttribute("href"));
-    assert(linksMensagens(t.d).length === linksMensagens(base.d).length && !linksMensagens(t.d).includes("https://www.youtube.com/watch?v=" + V.pastor.videos[6].id),
+    assert(linksMensagens(t.d).length === linksMensagens(base.d).length &&
+      !linksMensagens(t.d).includes("https://www.youtube.com/watch?v=" + visiveisNaCopia[visiveisNaCopia.length - 1].id),
       "a quantidade de cartões de mensagem continua a mesma (" + linksMensagens(t.d).length + ") e o mais antigo sai");
     const capas = [...t.d.querySelectorAll("[data-videos] img, img[data-video-capa]")];
     const novas = capas.filter(i => /NOVO_/.test(decodeURIComponent(i.getAttribute("src")))), velhas = capas.filter(i => !novas.includes(i));
