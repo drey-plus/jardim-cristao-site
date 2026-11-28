@@ -1,0 +1,68 @@
+name: Restaurar arquivos originais do site
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Restaurar assets e API do ZIP original
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path, PurePosixPath
+          from zipfile import ZipFile
+          import shutil
+          import tempfile
+
+          archive = Path("jardim-cristao-publicar.zip")
+          if not archive.is_file():
+              raise SystemExit("Não encontrei jardim-cristao-publicar.zip na raiz do repositório.")
+
+          with tempfile.TemporaryDirectory() as tmp:
+              tmp_path = Path(tmp)
+              with ZipFile(archive) as z:
+                  for item in z.infolist():
+                      name = PurePosixPath(item.filename)
+                      if not (name.parts and name.parts[0] in {"assets", "api"}):
+                          continue
+                      if name.is_absolute() or ".." in name.parts:
+                          raise SystemExit(f"Caminho inseguro no ZIP: {item.filename}")
+                      target = (tmp_path / Path(*name.parts)).resolve()
+                      if tmp_path.resolve() not in target.parents and target != tmp_path.resolve():
+                          raise SystemExit(f"Caminho fora da pasta temporária: {item.filename}")
+                      if item.is_dir():
+                          target.mkdir(parents=True, exist_ok=True)
+                      else:
+                          target.parent.mkdir(parents=True, exist_ok=True)
+                          with z.open(item) as src, target.open("wb") as dst:
+                              shutil.copyfileobj(src, dst)
+
+              for folder in ("assets", "api"):
+                  source = tmp_path / folder
+                  if source.exists():
+                      shutil.copytree(source, Path(folder), dirs_exist_ok=True)
+
+          print("Arquivos originais de assets/ e api/ restaurados. Nenhuma página HTML foi sobrescrita.")
+          PY
+
+      - name: Registrar restauração no Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets api
+          if git diff --cached --quiet; then
+            echo "Nenhuma diferença: os arquivos já estão iguais ao ZIP original."
+          else
+            git commit -m "Restore original site assets and API"
+            git push
+          fi
