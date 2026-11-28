@@ -71,6 +71,23 @@ function subirServidor() {
     conferir(/No princípio era aquele que é a Palavra/.test(texto()), "João 1 abre com o texto da NBV");
     conferir(d.querySelectorAll("#biblia-livro option").length === 66, "os 66 livros aparecem no seletor de livros");
 
+    // as traduções ficam na própria barra, como botões — não escondidas numa lista
+    const pilulas = [...d.querySelectorAll("#biblia-traducoes .biblia-pill")];
+    conferir(pilulas.length === guardadas.length, "as traduções aparecem em botões na barra do leitor (" + pilulas.length + ")");
+    conferir(pilulas[0].getAttribute("aria-pressed") === "true" && /NBV/.test(pilulas[0].textContent), "o botão da NBV começa marcado como a tradução em uso");
+    conferir(pilulas.some((b) => /Bíblia Livre Para Todos/.test(b.textContent) && /Novo Testamento/.test(b.textContent)),
+      "o botão da BLT avisa que é só o Novo Testamento");
+    conferir(d.getElementById("biblia-campo-traducao").hidden === true, "com poucas traduções, a lista suspensa fica escondida");
+    const botaoBLT = pilulas.find((b) => /BLT/.test(b.textContent));
+    botaoBLT.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+    await espera(700);
+    conferir(/No começo, aquele que é a Palavra/.test(texto()), "um toque no botão da BLT troca o texto na hora");
+    conferir(botaoBLT.getAttribute("aria-pressed") === "true" && pilulas[0].getAttribute("aria-pressed") === "false", "o botão escolhido fica marcado e o outro não");
+    conferir(/Bíblia Livre Para Todos/.test(d.querySelector("#biblia-credito").textContent), "o crédito abaixo do texto passa a ser o da BLT");
+    pilulas[0].dispatchEvent(new w.MouseEvent("click", { bubbles: true }));      /* volta para a NBV */
+    await espera(700);
+    conferir(/No princípio era aquele que é a Palavra/.test(texto()) && pilulas[0].getAttribute("aria-pressed") === "true", "dá para voltar para a NBV pelo botão");
+
     // 2) os atalhos para o YouVersion, agora com licença
     conferir(doYouVersion.length === 18, "18 traduções em português do Brasil listadas (" + doYouVersion.length + ")");
     const itens = [...d.querySelectorAll("#biblia-outras .biblia-outra")];

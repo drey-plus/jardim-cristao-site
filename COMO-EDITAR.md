@@ -172,6 +172,12 @@ chave, o site continua funcionando: as 18 aparecem como atalhos que abrem no You
 Os créditos de todas elas ficam em `assets/biblia/LICENCAS.txt` (gerado junto com a Bíblia), e o
 leitor mostra a licença da tradução logo abaixo do texto.
 
+No leitor, as traduções guardadas aparecem como **botões na própria barra** (ao lado de Livro e
+Capítulo), não numa lista suspensa. Se algum dia houver mais de oito traduções disponíveis — o que
+só acontece com a chave do YouVersion ligada —, o leitor volta sozinho para a lista suspensa,
+que ocupa menos espaço. Nada precisa ser ajustado à mão: é `botoesDasTraducoes()`, em
+`assets/biblia.js`.
+
 ## 🚫 Palavras que o site não usa
 
 **1. “Doação”, “doações”, “donativos”, “doar”.** A igreja não é uma ONG: recebe **dízimos e

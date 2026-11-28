@@ -199,6 +199,37 @@
     });
     el.traducao.innerHTML = deFora ? '<optgroup label="Guardadas no site">' + doSite + '</optgroup><optgroup label="Pelo YouVersion">' + deFora + "</optgroup>" : doSite;
     el.traducao.value = estado.t;
+    botoesDasTraducoes();
+  }
+  /* As traduções aparecem como botões na própria barra. Se forem muitas (chave do YouVersion
+     ligada), voltam a ser uma lista suspensa, que ocupa menos espaço. */
+  var assinaturaDasTraducoes = "";
+  function botoesDasTraducoes() {
+    var muitas = traducoes.length > 8, html = "", assinatura = muitas ? "lista" : "botoes", i;
+    if (!el.traducoes || !el.campoTraducao) return;
+    for (i = 0; i < traducoes.length; i++) assinatura += "|" + traducoes[i].id;
+    /* Os botões só são refeitos quando a lista de traduções muda: assim o foco do teclado
+       não se perde a cada troca (o botão tocado continua sendo o mesmo elemento). */
+    if (assinatura !== assinaturaDasTraducoes) {
+      cada(traducoes, function (x) {
+        html += '<button type="button" class="biblia-pill" data-traducao="' + esc(x.id) + '"' +
+          ' aria-pressed="false"' +
+          ' title="' + esc(x.nome + " (" + x.sigla + ")" + (x.so === "nt" ? " — Novo Testamento" : "")) + '">' +
+          esc(x.nome) + " <small>" + esc(x.sigla) + "</small>" +
+          (x.so === "nt" ? ' <small class="biblia-pill-nt">Novo Testamento</small>' : "") + "</button>";
+      });
+      el.traducoes.innerHTML = html;
+      assinaturaDasTraducoes = assinatura;
+    }
+    el.campoTraducao.hidden = !muitas;
+    el.traducoes.hidden = muitas;
+    marcarTraducao();
+  }
+  function marcarTraducao() {
+    if (!el.traducoes) return;
+    cada(el.traducoes.querySelectorAll("[data-traducao]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-traducao") === estado.t ? "true" : "false");
+    });
   }
   /* Uma tradução do YouVersion que também está guardada no site (caso da BLT) mostra o selo da licença livre */
   function guardadaComSigla(sigla) {
@@ -365,7 +396,14 @@
   function ligar() {
     el.livro.addEventListener("change", function () { irPara({ l: el.livro.value, c: 1 }); });
     el.capitulo.addEventListener("change", function () { irPara({ l: estado.l, c: parseInt(el.capitulo.value, 10) }); });
-    el.traducao.addEventListener("change", function () { estado.t = el.traducao.value; alvo = []; mostrar(); });
+    el.traducao.addEventListener("change", function () { estado.t = el.traducao.value; alvo = []; mostrar(); marcarTraducao(); });
+    if (el.traducoes) el.traducoes.addEventListener("click", function (ev) {
+      var b = ev.target.closest && ev.target.closest("[data-traducao]");
+      if (!b) return;
+      var id = b.getAttribute("data-traducao");
+      if (id === estado.t) return;
+      estado.t = id; el.traducao.value = id; alvo = []; mostrar(); marcarTraducao();
+    });
     el.anterior.addEventListener("click", function () { var v = vizinho(-1); if (v) irPara(v, true); });
     el.proximo.addEventListener("click", function () { var v = vizinho(1); if (v) irPara(v, true); });
     cada([[el.menor, -1], [el.maior, 1]], function (par) {
@@ -417,7 +455,8 @@
 
   /* Chamado pelo app.js quando a página já está montada (cabeçalho, rodapé…). */
   function iniciar(opcoes) {
-    var ids = { barra: "biblia-barra", livro: "biblia-livro", capitulo: "biblia-capitulo", traducao: "biblia-traducao", menor: "biblia-menor",
+    var ids = { barra: "biblia-barra", livro: "biblia-livro", capitulo: "biblia-capitulo", traducao: "biblia-traducao",
+      traducoes: "biblia-traducoes", campoTraducao: "biblia-campo-traducao", menor: "biblia-menor",
       maior: "biblia-maior", ir: "biblia-ir", irCampo: "biblia-ir-campo", irAviso: "biblia-ir-aviso", titulo: "biblia-titulo", texto: "biblia-texto",
       credito: "biblia-credito", anterior: "biblia-anterior", proximo: "biblia-proximo", passos: "biblia-passos", acoes: "biblia-acoes",
       acoesOnde: "biblia-acoes-onde", copiar: "biblia-copiar", enviar: "biblia-enviar", limpar: "biblia-limpar", outras: "biblia-outras",

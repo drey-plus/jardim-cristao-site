@@ -35,7 +35,13 @@
         <div class="biblia-barra" id="biblia-barra" hidden>
           <label class="biblia-campo"><span>Livro</span><select id="biblia-livro"></select></label>
           <label class="biblia-campo biblia-campo--curto"><span>Capítulo</span><select id="biblia-capitulo"></select></label>
-          <label class="biblia-campo biblia-campo--largo"><span>Tradução</span><select id="biblia-traducao"></select></label>
+          <!-- As traduções guardadas aparecem como botões, lado a lado. Se a igreja ligar a chave
+               do YouVersion (muitas traduções), o leitor volta sozinho para a lista suspensa. -->
+          <div class="biblia-campo biblia-campo--largo">
+            <span id="biblia-traducao-rotulo">Tradução</span>
+            <div class="biblia-pills" id="biblia-traducoes" role="group" aria-labelledby="biblia-traducao-rotulo"></div>
+            <label class="biblia-campo-lista" id="biblia-campo-traducao" hidden><span class="visually-hidden">Tradução</span><select id="biblia-traducao"></select></label>
+          </div>
           <div class="biblia-letra" role="group" aria-label="Tamanho da letra">
             <button type="button" id="biblia-menor" aria-label="Diminuir a letra">A−</button>
             <button type="button" id="biblia-maior" aria-label="Aumentar a letra">A+</button>

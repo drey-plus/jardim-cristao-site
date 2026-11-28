@@ -986,3 +986,18 @@ main > .sec:last-child,.pagina > .sec:last-child{padding-bottom:64px} /* página
   .jc-video-fechar{top:-56px}
   .jc-video--alto .jc-video-moldura{max-height:calc(100vh - 190px)}
 }
+
+/* TRADUÇÕES EM BOTÕES — ficam na própria barra do leitor, lado a lado */
+.biblia-pills{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:46px}
+.biblia-pills[hidden],.biblia-campo-lista[hidden]{display:none}
+.biblia-campo-lista{display:flex;flex-direction:column;gap:5px;width:100%}
+.biblia-pill{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:8px 14px;border-radius:var(--raio-p);
+  border:2px solid var(--linha);background:#fff;color:var(--titulo);font:600 14px/1.2 var(--fonte);cursor:pointer;
+  text-transform:none;letter-spacing:0;transition:border-color .15s ease,background .15s ease,color .15s ease}
+.biblia-pill:hover{border-color:var(--safira)}
+.biblia-pill[aria-pressed="true"]{background:var(--azul-800);border-color:var(--azul-800);color:#fff}
+.biblia-pill small{font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--safira);background:var(--azul-50);border-radius:999px;padding:3px 8px}
+.biblia-pill[aria-pressed="true"] small{background:rgba(255,255,255,.18);color:#fff}
+.biblia-pill .biblia-pill-nt{background:transparent;color:inherit;opacity:.72;padding-inline:0;font-weight:600}
+.biblia-pill[aria-pressed="true"] .biblia-pill-nt{opacity:.88}
+.biblia-pill:focus-visible{outline:2px solid var(--safira);outline-offset:2px}
