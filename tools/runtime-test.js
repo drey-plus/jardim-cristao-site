@@ -231,6 +231,11 @@ async function testarVideosSempreEmDia() {
     let t = await abrirComVideos(page, w => { w.fetch = (u) => { pedidos.push(u); return responde(nova)(); }; });
     assert(pedidos.length === 1 && pedidos[0] === "api/videos", "a página pergunta uma vez ao próprio site (api/videos)");
     const blocos = (doc) => [...doc.querySelectorAll('[data-videos="destaque"], [data-videos="grade"], [data-videos="lista"], [data-videos="tile-pastor"]')].filter(el => !(Number(el.getAttribute("data-de")) > 0));
+    if (!blocos(base.d).length) {            /* página só com o player e os curtos (sermoes.html) */
+      assert(t.errors.length === 0, "nenhum erro de script");
+      base.w.close();
+      continue;
+    }
     const primeiros = blocos(t.d).map(el => (el.matches("a") ? el : el.querySelector("a")).getAttribute("href"));
     assert(primeiros.length === blocos(base.d).length && primeiros.length >= 1 && primeiros.every(h => h === "https://www.youtube.com/watch?v=NOVO_VIDEO1"),
       "o vídeo novo passa a ser o primeiro em " + primeiros.length + " bloco(s) de mensagens");
@@ -331,7 +336,7 @@ async function testarVideosSempreEmDia() {
 
 /* Assistir aqui: o cartão abre o vídeo por cima da página, sem sair do site */
 async function testarAssistirAqui() {
-  for (const { page, seletor } of [{ page: "index.html", seletor: "a.v-card" }, { page: "sermoes.html", seletor: "a.v-item" }]) {
+  for (const { page, seletor } of [{ page: "index.html", seletor: "a.v-card" }, { page: "sermoes.html", seletor: "a.v-short" }]) {
     console.log("▶ " + page + " — assistir aqui");
     const { w, d, errors } = await abrirComVideos(page);
     const clicar = (el, extra) => {
@@ -340,8 +345,9 @@ async function testarAssistirAqui() {
       return ev;
     };
     const cartao = d.querySelector(seletor);
-    assert(cartao && /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(cartao.getAttribute("href")), "há um cartão de mensagem com o endereço do vídeo (" + seletor + ")");
-    const id = /v=([\w-]{11})/.exec(cartao.getAttribute("href"))[1];
+    assert(cartao && /^https:\/\/www\.youtube\.com\/(watch\?v=|shorts\/)[\w-]{11}$/.test(cartao.getAttribute("href")), "há um cartão de vídeo com o endereço certo no YouTube (" + seletor + ")");
+    const id = /(?:v=|shorts\/)([\w-]{11})$/.exec(cartao.getAttribute("href"))[1];
+    const cartaoJaECurto = /\/shorts\//.test(cartao.getAttribute("href"));
 
     const ev = clicar(cartao);
     const janela = d.querySelector(".jc-video");
@@ -362,7 +368,7 @@ async function testarAssistirAqui() {
     assert(!evCtrl.defaultPrevented && !d.querySelector(".jc-video"), "Ctrl+clique continua abrindo no YouTube, em outra aba");
     assert(cartao.getAttribute("target") === "_blank", "o cartão continua sendo um link de verdade (funciona sem o programa)");
 
-    const curto = d.querySelector("a.v-short");
+    const curto = cartaoJaECurto ? null : d.querySelector("a.v-short");
     if (curto) {
       clicar(curto);
       const alta = d.querySelector(".jc-video--alto iframe");

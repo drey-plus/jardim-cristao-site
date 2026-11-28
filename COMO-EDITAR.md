@@ -72,7 +72,8 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
    - O vídeo que entra sozinho aparece **sem a duração** no cartão até a cópia ser refeita
      (a lista pública do YouTube não informa a duração). A capa dele vem pelo serviço de
      imagens da Vercel, liberado em `vercel.json`.
-   - O botão “Assistir aqui” da página Mensagens sempre abre o vídeo mais novo do canal.
+   - O botão “Assistir aqui” da página Mensagens sempre abre o vídeo mais novo do canal — ou,
+     se houver vídeos na lista `videosOcultos`, o mais novo que ficou no site.
    - **Assistir sem sair do site**: um toque em qualquer cartão de vídeo (mensagem, lista,
      destaque ou vídeo curto) abre o vídeo numa janela por cima da página, no
      `youtube-nocookie`. Nada é carregado do YouTube antes do toque, então a página continua
@@ -89,9 +90,11 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
      (veja “Títulos dos vídeos” no `CHECKLIST-GOOGLE-AD-GRANTS.md`).
    - Para trocar um canal ou a quantidade de vídeos: lista `CANAIS`, no começo de
      `api/videos.js` (vale para a cópia e para o site publicado). Hoje ela traz **10**
-     vídeos longos do Pr. Diego; a página Mensagens mostra **6** deles ao lado do player
-     (`data-n` no bloco `data-videos="lista"`, em `sermoes.html`) e a página inicial mostra
-     o destaque + 3.
+     vídeos longos do Pr. Diego. A página **Mensagens** mostra só o player (a lista de
+     vídeos ao lado dele saiu a pedido da igreja; para voltar, o bloco
+     `<div class="v-lista" data-videos="lista" data-de="0" data-n="6">` está no histórico
+     do git e a div do player perde a classe `assistir--video`). A página **inicial** mostra
+     o destaque + 3 na seção de mensagens.
    - **Para tirar um vídeo do site** (sem apagar nada do canal): cole o código dele em
      `videosOcultos`, em `assets/site-data.js` — é o trecho depois de `watch?v=` no endereço
      do vídeo. O vídeo some dos cartões, do destaque e do player, tanto na lista que vem do
