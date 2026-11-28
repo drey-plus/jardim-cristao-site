@@ -120,12 +120,13 @@ for (const page of PAGES) {
   assert(semDesenho.length === 0, "ícones desenhados (" + d.querySelectorAll("[data-ic]").length + ")" + (semDesenho.length ? " — sem desenho: " + semDesenho.map(e => e.getAttribute("data-ic")).join(", ") : ""));
   assert(d.querySelectorAll("button:not([type])").length === 0, "todo botão declara o tipo");
 
-  // ordem dos blocos na home: os pastores vêm antes da ação social
+  // ordem dos blocos na home: pastores, depois o trio (versículo/vídeos/contato), depois ação social
   if (page === "index.html") {
     const bloco = (id) => { const el = d.getElementById(id); return el ? (el.closest("section") || el) : null; };
-    const ordem = ["t-quem", "t-pastores", "t-social", "t-app", "t-onde"].map(bloco);
+    const trio = d.querySelector('main section[aria-label^="Versículo do dia"]');
+    const ordem = [bloco("t-quem"), bloco("t-pastores"), trio, bloco("t-social"), bloco("t-app"), bloco("t-onde")];
     const emOrdem = ordem.every((el, i) => el && (i === 0 || (ordem[i - 1].compareDocumentPosition(el) & w.Node.DOCUMENT_POSITION_FOLLOWING)));
-    assert(emOrdem, "home: ordem dos blocos = quem somos → pastores → ação social → app → endereço");
+    assert(emOrdem, "home: ordem dos blocos = quem somos → pastores → versículo/vídeos/contato → ação social → app → endereço");
   }
 
   // atalhos que levam a um trecho da própria página

@@ -12,7 +12,7 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
 | Arquivo | O que controla |
 |---|---|
 | `assets/site-data.js` | **Painel principal**: nome da igreja, telefone/WhatsApp, endereço, redes sociais, menu, **horários dos cultos** e a lista do **versículo do dia**. Mudou aqui → mudou em TODAS as páginas. |
-| `index.html` | Página inicial: carrossel de destaques, os dois cartões dos canais, agenda semanal, quem somos, pastores, ação social, app, endereço, versículo do dia |
+| `index.html` | Página inicial: carrossel de destaques, os dois cartões dos canais, agenda semanal, quem somos, pastores, versículo do dia + vídeos + contato, ação social, app, endereço |
 | `sobre.html` | **Confissão de Fé** (visão teológica, missão, visão, valores e os 12 artigos — texto oficial), história, liderança e dados de registro (CNPJ etc.) |
 | `sermoes.html` | Mensagens: os vídeos dos canais dos pastores no YouTube |
 | `eventos.html` | Agenda: cultos da semana e encontros mensais |
