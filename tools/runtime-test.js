@@ -66,6 +66,15 @@ for (const page of PAGES) {
     assert(listaYt.hidden && btnYt.getAttribute("aria-expanded") === "false" && d.activeElement === btnYt, "as listas fecham com Esc e o foco volta para o ícone");
   }
 
+  /* No celular estreito a barra azul fica só com o WhatsApp: os perfis vão para o menu ☰ */
+  const fichas = header && [...header.querySelectorAll("#mobile-menu .m-redes a")];
+  assert(fichas && fichas.length === 6, "menu do celular: as 6 redes em fichas (" + (fichas ? fichas.length : 0) + ")");
+  if (fichas && fichas.length) {
+    assert(fichas.every(a => a.getAttribute("href") && a.textContent.trim() && a.querySelector(".ic")),
+      "menu do celular: cada ficha tem desenho, nome e endereço");
+    assert(/Igreja/.test(fichas[0].textContent), "menu do celular: a igreja aparece primeiro (“" + fichas[0].textContent.trim() + "”)");
+  }
+
   const frase = header && header.querySelector("[data-proximo-frase]");
   assert(frase && /^Próximo culto: (hoje|amanhã|domingo|quarta-feira|sexta-feira), às \d{1,2}h(\d{2})?$/.test(frase.textContent.trim()), "cabeçalho: próximo culto calculado (“" + (frase ? frase.textContent.trim() : "") + "”)");
 

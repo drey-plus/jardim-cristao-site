@@ -154,6 +154,10 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
     canais), para a pessoa escolher; o WhatsApp vai direto para a conversa da igreja. Quem tem um
     perfil só vai direto, sem lista. O botão “Planeje sua visita” saiu do topo — ele continua no
     carrossel da home, no menu do celular e no fim das páginas.
+    Os três círculos aparecem no computador e no tablet; no celular bem estreito (até 560px de
+    largura) a barra azul fica só com o WhatsApp e o ☰, e os perfis viram fichas dentro do menu.
+    Para mudar em que largura eles somem, procure em `assets/styles.css` os blocos
+    `@media (max-width:1180px)`, `@media (max-width:1080px)` e `@media (max-width:560px)`.
 
 13. **Cores** → topo de `assets/styles.css` (`:root`). Paleta atual: azul-safira do altar
     (`--safira` e os tons `--azul-…`), verde-folha do logo (`--folha`, usado nos traços e

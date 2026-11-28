@@ -147,6 +147,21 @@
         '<div class="rede-lista" id="' + id + '" role="menu" aria-label="' + esc(titulo) + ' — escolha o perfil" hidden>' + itens + "</div>" +
         "</div>";
     }
+    /* No celular estreito a barra azul mostra só o WhatsApp: os perfis de cada um
+       ficam aqui, dentro do menu ☰ (igreja primeiro, depois as pessoas). */
+    var ordemRede = { instagram: 1, youtube: 2, tiktok: 3 };
+    var redesCelular = (D.redes || []).filter(function (r) { return r && r.url; }).slice()
+      .sort(function (a, b) {
+        var pa = /da igreja/i.test(a.nome || "") ? 0 : (ordemRede[a.icone] || 9);
+        var pb = /da igreja/i.test(b.nome || "") ? 0 : (ordemRede[b.icone] || 9);
+        return pa - pb;
+      })
+      .map(function (r) {
+        var curto = rotuloRede(r.nome).replace(/^Igreja Jardim Cristão$/, "Igreja");
+        return '<a class="m-rede" href="' + esc(r.url) + '" target="_blank" rel="noopener" aria-label="' + esc(r.nome) + '">' +
+          icon(r.icone) + "<span>" + esc(curto) + "</span></a>";
+      }).join("");
+
     var redesTopo = botaoRede("instagram", "Instagram") + botaoRede("youtube", "YouTube") +
       '<a class="top-rede" href="' + esc(waUrl) + '" target="_blank" rel="noopener" aria-label="WhatsApp da igreja (abre em nova aba)">' + icon("whatsapp") + "</a>";
 
@@ -160,12 +175,13 @@
         '<a class="proximo" href="eventos.html">' + icon("clock") + '<span data-proximo-frase>Cultos: <strong>' + esc(resumoHorarios) + "</strong></span></a>" +
         '<div class="nav-actions">' +
           '<div class="top-social">' + redesTopo + "</div>" +
-          '<a class="top-wa" href="' + esc(waUrl) + '" target="_blank" rel="noopener" aria-label="Falar com a igreja pelo WhatsApp (abre em nova aba)">' + icon("whatsapp") + "</a>" +
         "</div>" +
       "</div></div>" +
       '<nav class="nav-links" aria-label="Navegação principal"><div class="container nav-row">' + linksMenu + "</div></nav>" +
       '<div class="mobile-menu" id="mobile-menu" hidden>' + linksCelular +
         '<div class="m-foot">' +
+          '<p class="m-titulo">Nossas redes</p>' +
+          '<div class="m-redes">' + redesCelular + "</div>" +
           '<a class="btn btn-primary" href="contato.html#visita">Planeje sua visita</a>' +
           '<a class="btn btn-outline-light" href="' + esc(waUrl) + '" target="_blank" rel="noopener">' + icon("whatsapp") + " WhatsApp</a>" +
         "</div>" +
