@@ -1,8 +1,8 @@
 /* Teste de funcionamento: roda os scripts do site de verdade em cada página (via jsdom) e confere o resultado.
    Uso (na pasta do site):  npm install jsdom   (uma vez só)   e depois   node tools/runtime-test.js
    Funciona em qualquer pasta: o site é procurado ao lado da pasta tools/. */
-let JSDOM;
-try { ({ JSDOM } = require("jsdom")); }
+let JSDOM, VirtualConsole;
+try { ({ JSDOM, VirtualConsole } = require("jsdom")); }
 catch (e) { console.error("Falta o pacote jsdom. Na pasta do site, rode:  npm install jsdom"); process.exit(2); }
 const fs = require("fs");
 const path = require("path");
@@ -20,7 +20,10 @@ for (const page of PAGES) {
   console.log("▶ " + page);
   const html = ler(page);
   const errors = [];
-  const dom = new JSDOM(html, { url: "http://localhost/" + page, runScripts: "outside-only", pretendToBeVisual: true });
+  /* jsdom não navega de verdade: os avisos de navegação não interessam aqui */
+  const vcPagina = new VirtualConsole();
+  vcPagina.on("jsdomError", () => {});
+  const dom = new JSDOM(html, { url: "http://localhost/" + page, runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: vcPagina });
   const w = dom.window;
   w.addEventListener("error", e => errors.push(e.message));
   // roda os scripts na ordem em que a página os carrega
@@ -195,6 +198,22 @@ for (const page of PAGES) {
     assert(menu && !menu.hidden, "menu do celular abre ao clicar");
     d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     assert(menu && menu.hidden, "menu do celular fecha com Escape");
+  }
+
+  /* Link para fora: abre em outra aba; se o navegador bloquear a aba (acontece em prévias
+     dentro de outra página), abre na mesma aba — o clique nunca fica sem resposta. */
+  const waTopo = header && header.querySelector('.top-social a[href*="wa.me"]');
+  if (waTopo) {
+    assert(/^https:\/\/wa\.me\/5511940648697\?text=/.test(waTopo.getAttribute("href")),
+      "WhatsApp do topo: número da igreja + mensagem pronta");
+    let pedido = null;
+    w.open = (u) => { pedido = u; return null; };          // aba bloqueada
+    waTopo.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true, view: w, button: 0 }));
+    assert(pedido === waTopo.href, "WhatsApp do topo: o clique chega ao WhatsApp");
+    let ctrl = null;
+    w.open = (u) => { ctrl = u; return null; };
+    waTopo.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true, view: w, button: 0, ctrlKey: true }));
+    assert(ctrl === null, "Ctrl+clique continua por conta do navegador (sem passar pelo plano B)");
   }
 
   // formulário

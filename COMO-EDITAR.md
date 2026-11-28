@@ -156,6 +156,9 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
     carrossel da home, no menu do celular e no fim das páginas.
     Os três círculos aparecem no computador e no tablet; no celular bem estreito (até 560px de
     largura) a barra azul fica só com o WhatsApp e o ☰, e os perfis viram fichas dentro do menu.
+    Todo link para fora (WhatsApp, Instagram, YouTube, mapa) abre em outra aba; se o navegador
+    bloquear a aba nova — o que acontece quando o site é visto dentro de outra página, como uma
+    prévia —, o link abre na mesma aba, então o clique nunca fica sem resposta.
     Para mudar em que largura eles somem, procure em `assets/styles.css` os blocos
     `@media (max-width:1180px)`, `@media (max-width:1080px)` e `@media (max-width:560px)`.
 

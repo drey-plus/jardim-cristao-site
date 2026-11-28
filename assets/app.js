@@ -518,6 +518,30 @@
   });
 
   /* =========================================================
+     LINK PARA FORA (WhatsApp, Instagram, YouTube, mapa…) — com plano B
+     Alguns lugares — por exemplo a prévia do site aberta dentro de outra
+     página — bloqueiam abas novas, e aí o clique parece não fazer nada.
+     Aqui o link continua abrindo em outra aba; se o navegador recusar,
+     ele abre na mesma aba. Ctrl+clique (⌘, Shift, botão do meio) fica
+     como antes: o navegador cuida sozinho.
+     ========================================================= */
+  doc.addEventListener("click", function (ev) {
+    if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var alvo = ev.target;
+    if (!alvo || !alvo.closest) return;
+    var a = alvo.closest('a[target="_blank"][href]');
+    if (!a) return;
+    var fora;
+    try { fora = new URL(a.href); } catch (erro) { return; }
+    if (!/^https?:$/.test(fora.protocol) || fora.origin === window.location.origin) return;
+    ev.preventDefault();
+    var nova = null;
+    try { nova = window.open(fora.href, "_blank"); } catch (erro) { nova = null; }
+    if (nova) { try { nova.opener = null; } catch (erro) {} return; }
+    window.location.href = fora.href;       /* aba nova bloqueada: vai na mesma aba */
+  });
+
+  /* =========================================================
      VÍDEOS SEMPRE EM DIA (só no site publicado na Vercel)
      A página pergunta ao próprio site — api/videos.js — quais são os vídeos deste momento.
      Se a lista mudou, troca os cartões e guarda a lista nova no aparelho, para a próxima
