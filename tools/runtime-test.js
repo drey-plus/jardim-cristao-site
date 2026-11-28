@@ -120,6 +120,14 @@ for (const page of PAGES) {
   assert(semDesenho.length === 0, "ícones desenhados (" + d.querySelectorAll("[data-ic]").length + ")" + (semDesenho.length ? " — sem desenho: " + semDesenho.map(e => e.getAttribute("data-ic")).join(", ") : ""));
   assert(d.querySelectorAll("button:not([type])").length === 0, "todo botão declara o tipo");
 
+  // ordem dos blocos na home: os pastores vêm antes da ação social
+  if (page === "index.html") {
+    const bloco = (id) => { const el = d.getElementById(id); return el ? (el.closest("section") || el) : null; };
+    const ordem = ["t-quem", "t-pastores", "t-social", "t-app", "t-onde"].map(bloco);
+    const emOrdem = ordem.every((el, i) => el && (i === 0 || (ordem[i - 1].compareDocumentPosition(el) & w.Node.DOCUMENT_POSITION_FOLLOWING)));
+    assert(emOrdem, "home: ordem dos blocos = quem somos → pastores → ação social → app → endereço");
+  }
+
   // atalhos que levam a um trecho da própria página
   const internos = [...d.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute("href").slice(1)).filter(Boolean);
   assert(internos.every(id => d.getElementById(id)), internos.length + " atalho(s) dentro da página levam a um trecho que existe");
