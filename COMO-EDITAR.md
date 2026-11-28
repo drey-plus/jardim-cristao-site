@@ -94,10 +94,11 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
      vídeos ao lado dele saiu a pedido da igreja; para voltar, o bloco
      `<div class="v-lista" data-videos="lista" data-de="0" data-n="6">` está no histórico
      do git e a div do player perde a classe `assistir--video`). A página **inicial** mostra
-     as mensagens em **dois cartões** — um do canal do Pr. Diego (o vídeo mais recente) e um da
-     Pra. Carolina (o vídeo curto mais recente) —, com o título “Mensagens em Destaque” e o
-     link “Ver todas as mensagens” logo acima deles, dentro da seção de destaques. O cartão de
-     Dízimos e Ofertas fica sozinho na seção seguinte, com o mesmo desenho de antes.
+     as mensagens em **dois cartões**, logo ao lado do carrossel: um do canal do Pr. Diego (o
+     vídeo mais recente, “Assista à mensagem mais recente”) e um da Pra. Carolina (o vídeo curto
+     mais recente, com o título dele). Não há título de seção em cima deles — a página Mensagens
+     é que reúne os vídeos. O cartão de Dízimos e Ofertas fica sozinho na seção seguinte, com o
+     mesmo desenho de antes.
    - **Para tirar um vídeo do site** (sem apagar nada do canal): cole o código dele em
      `videosOcultos`, em `assets/site-data.js` — é o trecho depois de `watch?v=` no endereço
      do vídeo. O vídeo some dos cartões, do destaque e do player, tanto na lista que vem do
