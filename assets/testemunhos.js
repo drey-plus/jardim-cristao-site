@@ -1,45 +1,39 @@
-/* =========================================================
-   TESTEMUNHOS SEMPRE EM DIA  —  endereço no site:  /api/testemunhos
-   Lê a lista pública (feed) de UMA playlist do YouTube e devolve os vídeos, do mais novo
-   para o mais antigo. Para publicar um testemunho novo, basta colocar o vídeo na playlist.
-
-   ✏️ Troque PLAYLIST pelo código da playlist (começa com PL…), ou crie na Vercel a variável
-      de ambiente TESTEMUNHOS_PLAYLIST. Sem código, a página mostra só a lista de
-      assets/testemunhos-data.js.
-   ========================================================= */
-"use strict";
-const PLAYLIST = process.env.TESTEMUNHOS_PLAYLIST || "";
-const FEED = "https://www.youtube.com/feeds/videos.xml?playlist_id=";
-const MAX = 24;
-
-function decodificar(t) {
-  return String(t).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, "&");
-}
-/* Lê o XML do feed sem biblioteca: só precisamos do código, do título e da data de cada vídeo */
-function lerFeed(xml) {
-  const saida = [];
-  for (const m of String(xml).matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
-    const id = (/<yt:videoId>([A-Za-z0-9_-]{11})<\/yt:videoId>/.exec(m[1]) || [])[1];
-    const titulo = decodificar(((/<title>([\s\S]*?)<\/title>/.exec(m[1]) || [])[1] || "").trim());
-    const data = ((/<published>(\d{4}-\d\d-\d\d)/.exec(m[1]) || [])[1]) || "";
-    if (id && titulo) saida.push({ id, titulo: titulo.slice(0, 200), data });
+/* Página Testemunhos: desenha os cartões de vídeo. Primeiro a lista de assets/testemunhos-data.js;
+   no site publicado, troca pela da playlist do YouTube (/api/testemunhos) se ela responder. */
+(function () {
+  var doc = document, alvo = doc.getElementById("lista-testemunhos");
+  if (!alvo) return;
+  var reserva = (window.TESTEMUNHOS && window.TESTEMUNHOS.videos) || [];
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function data(iso) {
+    if (!/^\d{4}-\d\d-\d\d$/.test(iso || "")) return "";
+    try { return new Date(iso + "T12:00:00").toLocaleDateString("pt-BR", { day: "numeric", month: "short", year: "numeric" }); } catch (e) { return ""; }
   }
-  return saida.sort((a, b) => (a.data < b.data ? 1 : a.data > b.data ? -1 : 0)).slice(0, MAX);
-}
-
-async function responder(req, res) {
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.setHeader("Cache-Control", "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400");
-  if (!/^[A-Za-z0-9_-]{10,60}$/.test(PLAYLIST)) { res.statusCode = 200; res.end(JSON.stringify({ videos: [], aviso: "sem playlist" })); return; }
-  try {
-    const r = await fetch(FEED + encodeURIComponent(PLAYLIST), { signal: AbortSignal.timeout(4000) });
-    if (!r.ok) throw new Error("YouTube respondeu " + r.status);
-    res.statusCode = 200; res.end(JSON.stringify({ geradoEm: new Date().toISOString(), videos: lerFeed(await r.text()) }));
-  } catch (erro) {
-    res.statusCode = 200; res.setHeader("Cache-Control", "public, max-age=60, s-maxage=60");
-    res.end(JSON.stringify({ videos: [], aviso: String(erro && erro.message || erro) }));
+  function titulo(t) {   /* título TODO EM MAIÚSCULAS vira frase normal */
+    t = String(t).replace(/\s+/g, " ").trim();
+    return t === t.toUpperCase() && /[A-ZÀ-Ý]/.test(t) ? t.charAt(0) + t.slice(1).toLowerCase() : t;
   }
-}
-module.exports = responder;
-module.exports.lerFeed = lerFeed;
-if (require.main === module) { fetch(FEED + PLAYLIST).then((r) => r.text()).then((x) => console.log(JSON.stringify(lerFeed(x), null, 2))).catch((e) => console.error(e.message)); }
+  function capa(id) {   /* a capa vem pelo próprio site (/_vercel/image); se não carregar, some só a imagem */
+    return "/_vercel/image?url=" + encodeURIComponent("https://i.ytimg.com/vi/" + id + "/hqdefault.jpg") + "&w=480&q=75";
+  }
+  function cartao(v) {
+    var meta = [v.nome ? esc(v.nome) : "", data(v.data)].filter(Boolean).join('<span class="ponto"></span>');
+    return '<a class="v-card" href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + '" target="_blank" rel="noopener">' +
+      '<span class="v-thumb"><img src="' + esc(capa(v.id)) + '" alt="" width="480" height="270" loading="lazy">' +
+      '<span class="v-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6 L18.5 12 L8.5 18 Z" fill="currentColor"/></svg></span></span>' +
+      '<span class="v-body"><h3>' + esc(titulo(v.titulo)) + '</h3><span class="v-meta">' + meta + "</span></span></a>";
+  }
+  function desenhar(lista) {
+    var ok = (lista || []).filter(function (v) { return v && /^[A-Za-z0-9_-]{11}$/.test(String(v.id)) && v.titulo; });
+    if (!ok.length) return false;
+    alvo.className = "t-grade";
+    alvo.innerHTML = ok.map(cartao).join("");
+    return true;
+  }
+  doc.addEventListener("error", function (ev) { if (ev.target && ev.target.nodeName === "IMG" && alvo.contains(ev.target)) ev.target.style.visibility = "hidden"; }, true);
+  desenhar(reserva);
+  if (window.__JC_ARQUIVO_UNICO || !/^https?:$/.test(String(location.protocol)) || typeof fetch !== "function") return;
+  fetch("api/testemunhos").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (d && d.videos && d.videos.length) desenhar(d.videos);
+  }).catch(function () {});
+})();

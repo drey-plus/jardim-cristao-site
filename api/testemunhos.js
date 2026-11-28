@@ -28,16 +28,25 @@ function lerFeed(xml) {
 }
 
 async function responder(req, res) {
+  const metodo = req.method || "GET";
+  if (metodo !== "GET" && metodo !== "HEAD") {
+    res.statusCode = 405;
+    res.setHeader("Allow", "GET, HEAD");
+    res.setHeader("Cache-Control", "no-store");
+    res.end();
+    return;
+  }
+  const fim = (corpo) => res.end(metodo === "HEAD" ? undefined : JSON.stringify(corpo));
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400");
-  if (!/^[A-Za-z0-9_-]{10,60}$/.test(PLAYLIST)) { res.statusCode = 200; res.end(JSON.stringify({ videos: [], aviso: "sem playlist" })); return; }
+  if (!/^[A-Za-z0-9_-]{10,60}$/.test(PLAYLIST)) { res.statusCode = 200; fim({ videos: [], aviso: "sem playlist" }); return; }
   try {
     const r = await fetch(FEED + encodeURIComponent(PLAYLIST), { signal: AbortSignal.timeout(4000) });
     if (!r.ok) throw new Error("YouTube respondeu " + r.status);
-    res.statusCode = 200; res.end(JSON.stringify({ geradoEm: new Date().toISOString(), videos: lerFeed(await r.text()) }));
+    res.statusCode = 200; fim({ geradoEm: new Date().toISOString(), videos: lerFeed(await r.text()) });
   } catch (erro) {
     res.statusCode = 200; res.setHeader("Cache-Control", "public, max-age=60, s-maxage=60");
-    res.end(JSON.stringify({ videos: [], aviso: String(erro && erro.message || erro) }));
+    fim({ videos: [], aviso: String(erro && erro.message || erro) });
   }
 }
 module.exports = responder;

@@ -76,9 +76,10 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
    inteiro e troque etiqueta, título, texto e botões. Com foto: `class="slide slide--foto"` e uma
    `<img class="slide-bg" …>`; sem foto: `class="slide slide--arte"`.
 
-5. **Versículo do dia** → `assets/site-data.js`, lista `versiculos`: sete versículos, um para cada
-   dia da semana (o 1º aparece no domingo). Hoje estão na tradução de João Ferreira de Almeida
-   (edição de 1911, domínio público), com a ortografia atualizada. Prefira versículos de fé,
+5. **Versículo do dia** → `assets/versiculos-data.js`, lista `dias`: um versículo para cada dia
+   do ano, na chave `"MM-DD"` (ex.: `"01-01"`). Cada linha traz `[trecho, referência, texto]`.
+   Hoje estão na tradução Nova Bíblia Viva (licença Creative Commons — o crédito fica no topo do
+   arquivo e não deve ser removido). Prefira versículos de fé,
    consolo e direção: os que falam de cura ou de prosperidade, soltos na página inicial, podem
    ser lidos como promessa de resultado (veja “Palavras que o site não usa”, mais abaixo).
 
@@ -230,13 +231,17 @@ ambiente igual ao do site publicado — inclusive com os vídeos se atualizando
 sozinhos —, rode na pasta do site:
 `node tools/servidor-local.js` e abra `http://localhost:8080`.
 
-Depois de mexer, três conferências rápidas (na pasta do site):
+Depois de mexer, rode a conferência (na pasta do site, precisa só do Node.js):
 
-- `python3 tools/validate.py` — links, âncoras, imagens e agenda;
-- `node tools/runtime-test.js` — menu, rodapé, próximo culto, vídeos, formulário
-  (na primeira vez: `npm install jsdom`);
-- `node tools/testar-videos.js` — o programa que mantém os vídeos em dia
-  (com `--ao-vivo`, consulta também o YouTube de verdade).
+```
+node tools/verificar.js
+```
+
+Ele avisa, com o nome do arquivo, se alguma imagem, folha de estilo ou script chamado
+pelas páginas não existe, se algum link leva a um trecho que não existe, se algum `.js`
+tem erro de sintaxe e se o `manifest.webmanifest` ou o `vercel.json` estão inválidos.
+Se aparecer "Tudo certo", pode publicar. O mesmo teste roda sozinho no GitHub a cada
+envio (`.github/workflows/verificar.yml`).
 
 ## 🔎 SEO pós-publicação (1 minutinho)
 

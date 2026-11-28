@@ -160,7 +160,7 @@ async function lerLista(lista, quantos, curtos, opcoes, avisos, nome) {
 /* A lista completa, no mesmo formato de assets/videos-data.js (sem as capas e sem a duração,
    que o feed não informa). Uma lista que não pôde ser lida vem como null. */
 async function montar(opcoes) {
-  opcoes = Object.assign({ tentativas: 2, limiteMs: 4000 }, opcoes);
+  opcoes = Object.assign({ tentativas: 2, limiteMs: 3000 }, opcoes);
   const resultado = { geradoEm: new Date().toISOString(), avisos: [] };
   const tarefas = [];
   for (const [chave, canal] of Object.entries(CANAIS)) {
