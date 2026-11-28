@@ -1,0 +1,60 @@
+﻿IGREJA EVANGÉLICA JARDIM CRISTÃO — ARQUIVOS DO SITE
+===================================================
+
+1. PRIMEIRO: EXTRAIA O ZIP
+   Se você abriu este arquivo de dentro do .zip, extraia tudo antes
+   (botão direito no .zip > "Extrair tudo"). Aberto direto de dentro
+   do zip, o site aparece sem cores e sem imagens.
+
+2. PARA VER O SITE
+   Jeito mais fácil: abra  site-em-arquivo-unico/index.html .
+   É o site inteiro em um arquivo só. Abre em qualquer navegador
+   (Chrome, Safari, Edge, Firefox), funciona sem internet e pode ser
+   enviado sozinho por e-mail ou WhatsApp.
+
+   Outra forma, no computador: dois cliques no  index.html  desta
+   pasta. É o site "de verdade", que usa a pasta assets e as outras
+   páginas; por isso só funciona com a pasta inteira.
+
+3. PARA ALTERAR O SITE
+   Leia o guia  COMO-EDITAR.md  (pode ser aberto no Bloco de Notas).
+   Nome da igreja, telefone, endereço, redes sociais e horários dos
+   cultos ficam em um só lugar:  assets/site-data.js .
+   As alterações são feitas nas páginas desta pasta. O arquivo único
+   não se edita: ele é refeito a partir delas (o guia explica como).
+   A Confissão de Fé (missão, visão, valores e os 12 artigos) é o
+   texto oficial da igreja e fica em  sobre.html . Outras páginas
+   citam trechos dela; o guia mostra quais e como alterar.
+   O documento original, como a igreja enviou, está guardado em
+   tools/confissao-de-fe-original.txt .
+
+4. O QUE HÁ NESTA PASTA
+   index.html, sobre.html, ...     as 8 páginas do site
+   assets/                         logo, fotos, vídeos (capas), letras,
+                                   cores e funcionamento
+   manifest.webmanifest, sw.js     permitem instalar o site como app
+   robots.txt                      libera o site para os buscadores
+   api/, vercel.json               na hospedagem Vercel, mantêm os
+                                   vídeos do site sempre em dia
+   site-em-arquivo-unico/          o site inteiro em um arquivo só,
+                                   para ver ou enviar
+   COMO-EDITAR.md                  guia para alterar e publicar
+   CHECKLIST-GOOGLE-AD-GRANTS.md   o que o Google Ad Grants exige
+   tools/                          ferramentas para quem der manutenção
+                                   (inclusive a que grava a cópia dos
+                                   vídeos do YouTube)
+   apresentacao/ e uploads/        só no zip "completo": o PDF de prévia
+                                   e os arquivos originais enviados
+
+5. ANTES DE COLOCAR O SITE NO AR
+   a) Parte dos textos é sugestão e precisa ser confirmada pela
+      liderança da igreja. A lista está no fim do  COMO-EDITAR.md .
+      (A Confissão de Fé não é sugestão: é o texto que a igreja enviou.)
+   b) Publique SOMENTE: os arquivos .html desta pasta, a pasta assets,
+      manifest.webmanifest, sw.js e robots.txt. Na Vercel, publique
+      também a pasta api e o arquivo vercel.json: são eles que mantêm
+      os vídeos em dia.
+      Todo o resto fica de fora: site-em-arquivo-unico, tools, uploads,
+      apresentacao, exportar, os arquivos .md e este LEIA-ME.
+   c) O Google Ad Grants exige domínio próprio com HTTPS
+      (veja o CHECKLIST).

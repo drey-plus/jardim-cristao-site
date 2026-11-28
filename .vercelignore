@@ -1,0 +1,11 @@
+# Publicação na Vercel: materiais internos que NÃO vão para o ar.
+# (Vão para o ar: as páginas .html, as pastas assets/ e api/, manifest.webmanifest,
+#  sw.js, robots.txt e vercel.json.)
+/tools
+/uploads
+/apresentacao
+/exportar
+/site-em-arquivo-unico
+/node_modules
+/*.md
+/00-LEIA-ME.txt

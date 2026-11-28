@@ -1,0 +1,317 @@
+# ✏️ Como editar o site — Igreja Evangélica Jardim Cristão
+
+Este site foi feito de propósito para ser **fácil de manter sem programador**.
+É um site estático (HTML + CSS + JS puro), então funciona em qualquer hospedagem
+gratuita ou paga que aceite arquivos simples. Nada é carregado de outros sites ao
+abrir as páginas: as letras, as imagens e os ícones ficam na própria pasta.
+Publicado na **Vercel** (a hospedagem escolhida), ele ganha um extra: os vídeos
+novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais abaixo.
+
+## 🗂️ Mapa dos arquivos
+
+| Arquivo | O que controla |
+|---|---|
+| `assets/site-data.js` | **Painel principal**: nome da igreja, telefone/WhatsApp, endereço, redes sociais, menu, **horários dos cultos** e a lista do **versículo do dia**. Mudou aqui → mudou em TODAS as páginas. |
+| `index.html` | Página inicial: carrossel de destaques, mensagens, agenda semanal, quem somos, ação social, pastores, endereço, versículo do dia, depoimentos |
+| `sobre.html` | **Confissão de Fé** (visão teológica, missão, visão, valores e os 12 artigos — texto oficial), história, liderança e dados de registro (CNPJ etc.) |
+| `sermoes.html` | Mensagens: os vídeos dos canais dos pastores no YouTube |
+| `eventos.html` | Agenda: cultos da semana e encontros mensais |
+| `dizimos-e-ofertas.html` | Dízimos e Ofertas: o que cremos (artigo 9 da Confissão), chave PIX e Jardim Solidário |
+| `contato.html` | Endereço, mapa, telefones, redes e formulário que abre o WhatsApp |
+| `privacidade.html` | Política de Privacidade (LGPD) — **obrigatória p/ Ad Grants** |
+| `termos.html` | Termos de Uso — **obrigatória p/ Ad Grants** |
+| `assets/videos-data.js` + `assets/videos/` | A **cópia** da lista e das capas dos vídeos guardada no site. **Gravada sozinha** por `tools/atualizar-videos.py` (veja abaixo) |
+| `api/videos.js` | **Vídeos sempre em dia**: no site publicado na Vercel, busca no YouTube a lista dos vídeos mais recentes. Os canais ficam no começo do arquivo (`CANAIS`) |
+| `vercel.json` + `.vercelignore` | Ajustes da hospedagem Vercel: o primeiro libera as capas dos vídeos novos; o segundo deixa os materiais internos fora do ar |
+| `assets/styles.css` | Cores, letras e visual (só mexer se quiser mudar o desenho do site) |
+| `assets/app.js` | Menu, rodapé, carrossel, próximo culto, vídeos e formulário (não precisa editar) |
+| `assets/logo.png` / `assets/logo-branco.png` | **Logo oficial** (colorido e versão clara, usada sobre o azul) |
+| `assets/simbolo-claro.png` | O anel com folhas do logo, usado como enfeite sobre o azul |
+| `assets/fotos/` | Foto do altar (`altar.jpg`, `altar-900.jpg`) e dos pastores |
+| `assets/depoimentos/` | Fotos dos depoimentos |
+| `assets/qr-pix.png` | QR Code do PIX (página de dízimos e ofertas) |
+| `assets/fonts/` | A letra do site (Montserrat) e a licença dela |
+| `manifest.webmanifest` + `sw.js` | Permitem “instalar” o site como app no celular |
+| `site-em-arquivo-unico/index.html` | O site inteiro em **um arquivo só**, para ver ou enviar. É gerado automaticamente — **não edite** (veja abaixo). |
+
+## 🔁 O que muda onde — receita rápida
+
+1. **Telefone, WhatsApp, endereço, Instagram/YouTube/TikTok, nome da igreja**
+   → `assets/site-data.js`. Os textos entre aspas são os valores. Ex.:
+   `whatsappUrl: "https://wa.me/5511940648697"`
+   (alguns botões também têm o link gravado dentro do `.html` — busque por `wa.me` com Ctrl+F e troque todos).
+
+2. **Horários de culto** (dom 10h e 18h · qua e sex 19h30) — três lugares:
+   - `assets/site-data.js` → lista `cultos` (é dela que sai o **“Próximo culto”** do topo) e o resumo `horarioRodape`;
+   - os blocos da agenda em `index.html` e `eventos.html` (cada culto é um `<li class="agenda-item" data-culto="dia-hora">`);
+   - os textos soltos: procure o horário antigo com Ctrl+F em `index.html` (carrossel), `contato.html` (inclusive as opções do formulário) e `dizimos-e-ofertas.html`, e no bloco `openingHoursSpecification` no topo do `index.html`.
+
+   Depois rode `python3 tools/validate.py`: ele avisa se a agenda das páginas ficar diferente da lista do `site-data.js`.
+
+3. **Mensagens (vídeos do YouTube)** — o site mostra os vídeos mais recentes dos canais dos pastores.
+   - **No site publicado na Vercel não é preciso fazer nada.** A cada visita, a página
+     pergunta ao próprio site (`api/videos.js`) quais são os vídeos do momento, e ele
+     consulta os canais no YouTube no máximo a cada meia hora. Um vídeo novo aparece em
+     até cerca de uma hora depois de publicado, em qualquer dia da semana.
+   - O site também guarda uma **cópia** da lista e das capas (`assets/videos-data.js` e
+     `assets/videos/`). É ela que aparece assim que a página abre, no arquivo único, no
+     PDF, em outras hospedagens e quando o YouTube está fora do ar. Para refazer a cópia
+     (com internet): `python3 tools/atualizar-videos.py` (na primeira vez:
+     `pip install pillow`; precisa também do Node.js). **Rode sempre antes de publicar o
+     site de novo.**
+   - O vídeo que entra sozinho aparece **sem a duração** no cartão até a cópia ser refeita
+     (a lista pública do YouTube não informa a duração). A capa dele vem pelo serviço de
+     imagens da Vercel, liberado em `vercel.json`.
+   - O botão “Assistir aqui” da página Mensagens sempre abre o vídeo mais novo do canal.
+   - Os títulos vêm do YouTube; o site só troca as MAIÚSCULAS por maiúscula no começo da
+     frase. Com a atualização automática, um título novo entra no site sem ninguém revisar
+     (veja “Títulos dos vídeos” no `CHECKLIST-GOOGLE-AD-GRANTS.md`).
+   - Para trocar um canal ou a quantidade de vídeos: lista `CANAIS`, no começo de
+     `api/videos.js` (vale para a cópia e para o site publicado).
+   - Em outra hospedagem a atualização automática não existe: o site funciona normalmente,
+     com a cópia, e os vídeos novos entram quando a cópia é refeita e o site é publicado de novo.
+
+4. **Carrossel de destaques** (topo da página inicial)
+   → `index.html`: cada `<article class="slide">` é um destaque. Para criar outro, copie um bloco
+   inteiro e troque etiqueta, título, texto e botões. Com foto: `class="slide slide--foto"` e uma
+   `<img class="slide-bg" …>`; sem foto: `class="slide slide--arte"`.
+
+5. **Versículo do dia** → `assets/site-data.js`, lista `versiculos`: sete versículos, um para cada
+   dia da semana (o 1º aparece no domingo). Hoje estão na tradução de João Ferreira de Almeida
+   (edição de 1911, domínio público), com a ortografia atualizada. Prefira versículos de fé,
+   consolo e direção: os que falam de cura ou de prosperidade, soltos na página inicial, podem
+   ser lidos como promessa de resultado (veja “Palavras que o site não usa”, mais abaixo).
+
+6. **Logo** (já aplicada — arte oficial)
+   → para trocar, substitua `assets/logo.png` (colorido, fundo transparente) e
+   `assets/logo-branco.png` (letras brancas, usado no topo e no rodapé azuis).
+   O ícone da aba/app é `assets/favicon.png`, `assets/icon-512.png` e `assets/apple-touch-icon.png`.
+
+7. **Fotos dos pastores** → `assets/fotos/pastor-diego.jpg` e `assets/fotos/pastora-carolina.jpg`
+   (quadradas, 480 × 480) e as miniaturas `…-p.jpg` (112 × 112). Hoje são as fotos de perfil
+   dos canais deles no YouTube; para trocar, salve as novas com os mesmos nomes.
+
+8. **E-mail oficial** (recomendado no @dominio da igreja)
+   → `assets/site-data.js`, campo `email: ""` — preencha quando existir.
+
+9. **Chave PIX** (já aplicada: CNPJ 48.053.320/0001-36)
+   → `dizimos-e-ofertas.html` e `index.html`: troque o texto e o atributo `data-copy="..."` dos botões
+   “Copiar”. O QR Code é `assets/qr-pix.png`. Teste uma transferência pequena antes de divulgar!
+
+10. **Depoimentos**
+    → `index.html` (seção `#depoimentos`) e `sobre.html`: copie um bloco
+    `<figure class="testi">…</figure>`, troque texto, nome, profissão e a foto
+    (salve em `assets/depoimentos/`, quadrada, ~280×280 px).
+
+11. **Menu com ícones** → `assets/site-data.js`, lista `nav` (nome, página e desenho de cada item).
+
+12. **Cores** → topo de `assets/styles.css` (`:root`). Paleta atual: azul-safira do altar
+    (`--safira` e os tons `--azul-…`), verde-folha do logo (`--folha`, usado nos traços e
+    etiquetas) e âmbar das luzes do altar (`--ambar`, usado nos botões sobre o azul).
+
+13. **Ícones nas páginas** → `<span data-ic="pin"></span>` vira um desenho. Os nomes disponíveis
+    estão na lista `ICONS`, no começo de `assets/app.js` (pin, calendar, oferta, hands, whatsapp…).
+
+## 🚫 Palavras que o site não usa
+
+**1. “Doação”, “doações”, “donativos”, “doar”.** A igreja não é uma ONG: recebe **dízimos e
+ofertas**, que são adoração a Deus. O site inteiro usa “dízimos e ofertas” (menu, página
+`dizimos-e-ofertas.html`, botões, rodapé, Termos de Uso), e os verbos são “ofertar”,
+“contribuir” ou “entregar”. A única exceção é a frase da própria igreja para o Jardim
+Solidário — “A natureza de Deus é inclinada a doar!” —, mantida como está no material da igreja.
+
+**2. Promessa de cura ou de resultado.** O Google Ads e o Google Ad Grants não aceitam, nem nos
+anúncios nem nas páginas do site, frases que prometam cura, solução de problemas ou retorno
+financeiro (“receba a sua cura”, “cura garantida”, “oferte e receba em dobro”…). No site, cura,
+libertação e bênção aparecem só como **declaração de fé**, com as palavras da Confissão, e há
+avisos de que a igreja ora sem prometer resultados (em `contato.html` e nos itens 5 e 6
+de `termos.html`). Os detalhes estão no `CHECKLIST-GOOGLE-AD-GRANTS.md`.
+
+Depois de mexer em qualquer texto, rode `python3 tools/validate.py`: ele avisa
+(`[PALAVRAS] …`), com a página e a linha, se uma dessas palavras ou uma frase de promessa
+das mais comuns aparecer. Para liberar ou vigiar outra palavra, edite as listas
+`PALAVRAS_QUE_O_SITE_NAO_USA`, `FRASES_PERMITIDAS` e `FRASES_DE_PROMESSA`, no fim do programa.
+
+## 📜 Confissão de Fé (texto oficial da igreja)
+
+A **visão teológica**, a **missão**, a **visão**, os **8 valores** e os **12 artigos** estão em
+`sobre.html`, palavra por palavra como a igreja enviou. É nessa página que o texto oficial
+“mora” no site: cada trecho está marcado com `data-oficial="…"` (por exemplo
+`data-oficial="missao"`, `data-oficial="valor-3"`, `data-oficial="titulo-9"`, `data-oficial="art-9"`).
+
+O documento que a igreja enviou está guardado, sem nenhuma alteração, em
+`tools/confissao-de-fe-original.txt`. Ele serve de prova: o `tools/validate.py` compara
+`sobre.html` com esse arquivo, palavra por palavra (títulos e referências bíblicas inclusive).
+
+As outras páginas **citam** esse texto. Cada citação tem a marca `data-cita="…"` (o trecho
+inteiro) ou `data-cita-trecho="…"` (um pedaço dele):
+
+| Onde | O que cita |
+|---|---|
+| `index.html` — “Quem Somos” | Visão teológica e missão |
+| `dizimos-e-ofertas.html` — “Dízimos e ofertas” | Artigo 9 (vida abundante, mordomia e fidelidade) |
+| `eventos.html` — “Batismo e Santa Ceia” | Artigo 6 |
+| `sermoes.html` — depois de “Nossos Canais” | Artigo 1 (as Escrituras Sagradas) |
+| `contato.html` — perguntas frequentes | Artigo 8 inteiro e pedaços da visão teológica e dos artigos 6 e 9 |
+| Rodapé de todas as páginas | Frase de apresentação: `assets/site-data.js`, campo `apresentacao` (essa não é conferida sozinha) |
+
+**Se a Confissão de Fé mudar:** troque o texto em `tools/confissao-de-fe-original.txt`, depois
+em `sobre.html`, depois nas páginas da tabela, e rode `python3 tools/validate.py`. Ele avisa
+(`[CONFISSÃO] …`) se `sobre.html` ficar diferente do documento original e mostra a página e a
+linha de qualquer citação diferente de `sobre.html`.
+
+- **Novo artigo:** copie um bloco `<article class="artigo" id="art-12">…</article>` e troque o
+  número nos cinco lugares (`id`, a bolinha, “Artigo 12:”, `titulo-12` e `art-12`).
+- **Novo valor:** copie um `<li>` da lista `class="valores"` e aumente o número de `valor-8`.
+- **Link direto para um artigo:** `sobre.html#art-9` (o artigo fica realçado ao chegar).
+  A Confissão inteira: `sobre.html#cremos`; visão, missão e valores: `sobre.html#identidade`.
+- Os textos **em volta** das citações (por exemplo, os parágrafos depois do artigo 9 em
+  `dizimos-e-ofertas.html`) são sugestões escritas a partir da Confissão — não são texto oficial.
+- **Cura, libertação e bênção:** no site elas aparecem só como declaração de fé, com as
+  palavras da própria Confissão, e nunca como promessa de resultado. Ao escrever textos novos
+  (e anúncios), mantenha esse cuidado — veja a nota no `CHECKLIST-GOOGLE-AD-GRANTS.md`.
+
+## 🌐 Site em um arquivo só (para ver em qualquer navegador ou enviar)
+
+- `site-em-arquivo-unico/index.html` traz as 8 páginas, as cores, as letras e as
+  imagens **dentro de um único arquivo**. Abre com dois cliques em qualquer
+  navegador (Chrome, Safari, Edge, Firefox), funciona sem internet e pode ser
+  enviado sozinho por e-mail ou WhatsApp. Pode trocar o nome do arquivo à vontade.
+- **Não edite esse arquivo.** Ele é refeito a partir das páginas normais.
+  **Mudou o site? Gere de novo** (na pasta do site):
+  `node tools/arquivo-unico/gerar.js`
+  (na primeira vez: `npm install jsdom`).
+- O gerador **confere o resultado antes de gravar** (links, imagens, navegação
+  entre as páginas, botão Voltar, menu do celular e formulário). Se achar um
+  problema, avisa qual é e não grava nada.
+- Para um teste completo em navegadores de verdade (motores do Chrome, do Safari
+  e do Firefox, em tela de computador e de celular):
+  `python3 tools/arquivo-unico/testar.py` — as instruções estão no começo do arquivo.
+- Aberto direto do computador, o botão “Assistir aqui” e o mapa abrem o YouTube e o
+  Google Maps em outra aba (esses serviços só aceitam aparecer dentro de sites publicados).
+- Alguns visualizadores de arquivo do celular não rodam os “scripts” da página.
+  Neles o arquivo mostra todas as páginas em sequência, uma abaixo da outra —
+  o conteúdo continua todo lá.
+- **Não é o arquivo para publicar.** O site que vai para o ar são as páginas
+  normais: nelas cada página tem o seu próprio endereço, e é por esse endereço
+  que o Google e os anúncios levam o visitante direto à página certa.
+
+## 📄 PDF de prévia (para a liderança aprovar)
+
+- O arquivo fica em `apresentacao/jardim-cristao-previa-do-site.pdf`: capa,
+  “como ler”, a lista **o que já é real × o que é sugestão**, todas as telas do
+  site no celular e uma amostra no computador.
+- **Mudou o site? Gere de novo** (na pasta do site):
+  `python3 tools/previa-pdf/gerar_pdf.py`
+  (na primeira vez: `pip install playwright img2pdf pypdf pillow numpy` e
+  `python3 -m playwright install chromium`).
+- Quando um texto de exemplo for confirmado pela igreja, tire-o da lista
+  `SUGESTOES` (e, se for o caso, acrescente em `DADOS_REAIS`) no começo do
+  arquivo `tools/previa-pdf/gerar_pdf.py` — é essa lista que aparece na página 3 do PDF.
+- No PDF, o carrossel e os depoimentos aparecem inteiros (um item abaixo do outro),
+  para a liderança ver todo o conteúdo.
+- O Google Drive **não abre sites**, só guarda arquivos: por isso o que vai para
+  o Drive é este PDF. Para um link navegável é preciso publicar o site (veja abaixo).
+
+## 📦 Cópia do projeto em zip (para guardar ou levar para outro lugar)
+
+- Na pasta do site: `python3 tools/exportar-zip.py` → cria em `exportar/` um zip
+  leve (cerca de 3 MB) com o site, o arquivo único, os guias e as ferramentas.
+- `python3 tools/exportar-zip.py --completo` → inclui também `uploads/`
+  (arquivos originais) e `apresentacao/` (PDF de prévia).
+- **Mudou o site? Gere o zip de novo** — o anterior é apagado automaticamente.
+- Para usar o zip: **extraia primeiro** e só depois abra o `index.html`. Aberto
+  direto de dentro do zip, o site aparece sem cores e sem imagens.
+
+## 🧪 Como ver e conferir as mudanças
+
+Abra `index.html` com dois cliques (funciona até sem internet). Se preferir um
+ambiente igual ao do site publicado — inclusive com os vídeos se atualizando
+sozinhos —, rode na pasta do site:
+`node tools/servidor-local.js` e abra `http://localhost:8080`.
+
+Depois de mexer, três conferências rápidas (na pasta do site):
+
+- `python3 tools/validate.py` — links, âncoras, imagens e agenda;
+- `node tools/runtime-test.js` — menu, rodapé, próximo culto, vídeos, formulário
+  (na primeira vez: `npm install jsdom`);
+- `node tools/testar-videos.js` — o programa que mantém os vídeos em dia
+  (com `--ao-vivo`, consulta também o YouTube de verdade).
+
+## 🔎 SEO pós-publicação (1 minutinho)
+
+Quando o site estiver no seu domínio (ex.: `jardimcristao.org.br`), adicione em cada página, dentro do `<head>`, logo abaixo do `<meta name="description">`:
+
+```html
+<link rel="canonical" href="https://www.jardimcristao.org.br/NOME-DA-PAGINA.html">
+```
+
+(use a URL exata de cada página; na home fica só `.../`). Isso é recomendado para o Google Ads/Ad Grants.
+
+## 🚀 Como publicar (gratuito ou quase)
+
+O Google Ad Grants **exige domínio próprio + HTTPS**. Opções:
+
+- **Vercel (grátis) — a hospedagem escolhida para este site.** Só nela os vídeos
+  novos aparecem sozinhos. Publica-se a pasta do site inteira: o arquivo
+  `.vercelignore` já deixa os materiais internos fora do ar. No computador, com o
+  Node.js instalado, rode na pasta do site `npx vercel` (na primeira vez ele pede
+  para entrar na conta e criar o projeto) e, para colocar no ar, `npx vercel --prod`.
+  O HTTPS é automático. Depois, conecte o domínio próprio (ex.:
+  `jardimcristao.org.br`) — compra-se num registrador como Registro.br (~R$ 40/ano).
+  **Para conferir depois de publicar:** abra `https://SEU-ENDERECO/api/videos` —
+  deve aparecer a lista dos vídeos, em texto.
+- **Cloudflare Pages / Netlify (grátis)**: arraste a pasta do site → eles dão HTTPS
+  automático. O site funciona, mas sem a atualização automática dos vídeos.
+- **Hospedagem tradicional** (UOL Host, HostGator etc.): suba os arquivos por
+  painel/FTP e ative o SSL (geralmente gratuito, Let's Encrypt). Também sem a
+  atualização automática dos vídeos.
+
+Não use link de rede social ou subdomínio de terceiros (ex.:
+`igreja.wixsite.com`) — o Ad Grants exige que o **domínio seja seu**.
+
+**O que vai para o ar — e o que não vai.** Publique **somente**: os arquivos
+`.html` da pasta principal, a pasta `assets/` inteira, `manifest.webmanifest`, `sw.js` e
+`robots.txt` — e, na Vercel, também a pasta `api/` e o arquivo `vercel.json` (são
+eles que mantêm os vídeos em dia). **Não publique** as pastas `site-em-arquivo-unico/`
+(cópia do site em um arquivo só), `uploads/` (imagens originais), `tools/` (ferramentas),
+`apresentacao/` (PDF de prévia) e `exportar/` (cópias em zip), nem os arquivos
+`.md` e o `00-LEIA-ME.txt` — são materiais internos. (Na Vercel, essa separação já
+está feita pelo arquivo `.vercelignore`.)
+
+Só no site publicado (com endereço `https://…`) o vídeo e o mapa aparecem **dentro**
+da página ao tocar em “Assistir aqui” e “Ver o mapa aqui”.
+
+## ⚠️ Antes de publicar, revise sempre
+
+Para o site ficar completo, vários textos foram escritos como **sugestão**. Eles
+precisam ser confirmados ou trocados pelos dados verdadeiros da igreja:
+
+- **Sobre** (`sobre.html`) — a história da igreja e a lista “O que esperar de um
+  domingo”. (A Confissão de Fé, a missão, a visão e os valores já são o texto oficial.)
+- **Agenda** (`eventos.html`) — os dias dos encontros mensais (Santa Ceia no 1º
+  domingo e Jardim Solidário no 2º sábado) e o texto “Quer ser batizado(a)?”.
+  (A descrição do Jardim Solidário nessa página foi informada pela igreja.)
+- **Dízimos e Ofertas** (`dizimos-e-ofertas.html`) — os dois parágrafos depois do
+  artigo 9, o que se diz sobre prestação de contas (inclusive “registrado na
+  prestação de contas mensal”) e o horário da secretaria.
+- **Contato** (`contato.html`) — horário da secretaria (seg–sex 9h–17h), as
+  perguntas frequentes e o aviso “Oramos com fé, sem prometer resultados: a oração
+  não substitui o cuidado médico e psicológico”.
+- **Início** (`index.html`) — a descrição do Jardim Solidário (o que faz e como
+  participar). Versículo do dia: confirmar os sete versículos e a tradução.
+- **Política de Privacidade e Termos de Uso** — são modelos; vale a revisão de
+  quem cuida da parte jurídica (inclusive o item 6 dos Termos, “Fé, oração e
+  testemunhos”).
+- **Duração dos cultos** — o bloco `openingHoursSpecification` (topo do
+  `index.html`, lido só pelo Google) considera 2 horas por culto. Ajuste se for diferente.
+
+No código, esses trechos estão marcados com os comentários `✏️ EDITE` ou
+`⚠️ EXEMPLO`. A mesma lista aparece na página 3 do PDF de prévia.
+
+**Já são dados reais da igreja:** nome, logo, cores, CNPJ, endereço, WhatsApp,
+redes sociais, horários dos cultos (domingos 10h e 18h; quartas e sextas 19h30),
+chave PIX e QR code, os 8 depoimentos, a foto do altar, os vídeos (títulos, capas
+e datas vêm do YouTube), as fotos dos pastores (fotos de perfil dos canais deles)
+e a **Confissão de Fé** (visão teológica, missão, visão, valores e os 12 artigos).
+Ainda assim, confira a tabela “Dados de registro” em `sobre.html` antes de publicar.
