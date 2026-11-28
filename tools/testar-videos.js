@@ -8,6 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const RAIZ = path.resolve(__dirname, "..");            // pasta do site (a que contém a pasta tools)
 const videos = require(path.join(RAIZ, "api", "videos.js"));
+const testemunhos = require(path.join(RAIZ, "api", "testemunhos.js"));
 const AO_VIVO = process.argv.includes("--ao-vivo");
 
 let falhas = 0;
@@ -128,6 +129,59 @@ const longos = (url) => /playlist_id=UULF/.test(url), curtosDe = (url) => /playl
   youtubeDeMentira(() => ({ corpo: feed(15, "LONGO") }));
   r = await chamar("POST");
   confere(r.status === 405, "só aceita leitura (GET): outro tipo de pedido recebe 405");
+  global.fetch = fetchDeVerdade;
+
+  console.log("▶ /api/testemunhos (a aba Testemunhos entrando sozinha, como a de Mensagens)");
+  function chamarTestemunhos(metodo) {
+    return new Promise((resolve) => {
+      const cabecalhos = {};
+      const res = { statusCode: 200, setHeader(n, v) { cabecalhos[n.toLowerCase()] = String(v); }, end(corpo) { resolve({ status: this.statusCode, cabecalhos, corpo }); } };
+      testemunhos({ method: metodo || "GET", url: "/api/testemunhos", headers: {} }, res);
+    });
+  }
+  let pedidosTest = youtubeDeMentira((url) => ({
+    corpo: /channel_id=UCcjlU3DRIy7b6eIdBlZauAg/.test(url)
+      ? feed(3, "CANAL", ["TESTEMUNHO: DEUS MUDOU A MINHA HISTÓRIA", "MENSAGEM DE DOMINGO", "DEPOIMENTO DE CURA &amp; PAZ"])
+      : feed(1, "PRA", ["MENSAGEM DA PRA. CAROLINA"])
+  }));
+  let rt = await chamarTestemunhos();
+  let dt = JSON.parse(rt.corpo);
+  confere(dt.origem === "canais" && dt.videos.length === 2 && igual(dt.videos.map((v) => v.id), ["CANAL____00", "CANAL____02"]),
+    "sem playlist, entram só os vídeos com “testemunho” ou “depoimento” no título (" + dt.videos.length + " de 3)");
+  confere(dt.videos[0].titulo === "TESTEMUNHO: DEUS MUDOU A MINHA HISTÓRIA" && dt.videos[1].titulo === "DEPOIMENTO DE CURA & PAZ",
+    "o título chega sem os códigos do YouTube (acentos e “&” certos)");
+  confere(pedidosTest.length === 2 && pedidosTest.every((u) => /channel_id=UC/.test(u)), "consulta os dois canais dos pastores (" + pedidosTest.length + " pedidos)");
+
+  youtubeDeMentira((url) => (/channel_id=UCcjlU3DRIy7b6eIdBlZauAg/.test(url) ? new Error("sem internet") : { corpo: feed(2, "PRA", ["TESTEMUNHO DA PRA. CAROLINA"]) }));
+  rt = await chamarTestemunhos();
+  dt = JSON.parse(rt.corpo);
+  confere(dt.videos.length === 1 && dt.videos[0].id === "PRA______00" && dt.avisos.length === 1,
+    "se um canal falhar, o outro continua e o site recebe os vídeos que deram certo");
+
+  youtubeDeMentira(() => ({ corpo: "<html><body>Erro 404</body></html>" }));
+  rt = await chamarTestemunhos();
+  dt = JSON.parse(rt.corpo);
+  confere(dt.videos.length === 0 && dt.avisos.length === 2, "se o YouTube responder algo que não é a lista, o site fica com a lista de reserva e avisa");
+
+  youtubeDeMentira(() => ({ corpo: feed(1, "PLAY") }));
+  rt = await chamarTestemunhos("POST");
+  confere(rt.status === 405, "também só aceita leitura (GET)");
+
+  /* com playlist escolhida, vale a playlist: todos os vídeos entram, sem filtro de título */
+  process.env.TESTEMUNHOS_PLAYLIST = "PLtesteDaPlaylist123";
+  delete require.cache[require.resolve(path.join(RAIZ, "api", "testemunhos.js"))];
+  const testemunhosComPlaylist = require(path.join(RAIZ, "api", "testemunhos.js"));
+  pedidosTest = youtubeDeMentira(() => ({ corpo: feed(3, "LISTA") }));
+  rt = await new Promise((resolve) => {
+    const cabecalhos = {};
+    const res = { statusCode: 200, setHeader(n, v) { cabecalhos[n.toLowerCase()] = String(v); }, end(corpo) { resolve({ status: this.statusCode, cabecalhos, corpo }); } };
+    testemunhosComPlaylist({ method: "GET", url: "/api/testemunhos", headers: {} }, res);
+  });
+  dt = JSON.parse(rt.corpo);
+  confere(dt.origem === "playlist" && dt.videos.length === 3 && /playlist_id=PLtesteDaPlaylist123/.test(pedidosTest[0] || ""),
+    "com playlist escolhida, entram todos os vídeos dela (" + dt.videos.length + ")");
+  delete process.env.TESTEMUNHOS_PLAYLIST;
+  delete require.cache[require.resolve(path.join(RAIZ, "api", "testemunhos.js"))];
   global.fetch = fetchDeVerdade;
 
   console.log("▶ vercel.json (regras das capas dos vídeos novos)");

@@ -219,7 +219,13 @@ conferir_arquivos("assets/styles.css", {u for u in re.findall(r'url\(\s*["\']?([
 videos = ROOT / "assets" / "videos-data.js"
 if videos.exists():
     conferir_arquivos("assets/videos-data.js", set(re.findall(r'"(assets/videos/[^"]+)"', videos.read_text(encoding="utf-8"))))
-    usa = [name for name, r in results.items() if "data-videos=" in r["src"] and "assets/videos-data.js" not in r["src"]]
+    # Página que mostra vídeos precisa da cópia guardada dos vídeos — a de Mensagens
+    # (assets/videos-data.js) ou, na página Testemunhos, a lista própria
+    # (assets/testemunhos-data.js), que é alimentada por /api/testemunhos.
+    usa = [name for name, r in results.items()
+           if "data-videos=" in r["src"]
+           and "assets/videos-data.js" not in r["src"]
+           and "assets/testemunhos-data.js" not in r["src"]]
     for name in usa:
         all_ok = False
         print(f"[VÍDEOS] {name} mostra vídeos mas não carrega assets/videos-data.js")

@@ -1,5 +1,8 @@
-/* Página Testemunhos: desenha os cartões de vídeo. Primeiro a lista de assets/testemunhos-data.js;
-   no site publicado, troca pela da playlist do YouTube (/api/testemunhos) se ela responder. */
+/* Página Testemunhos: desenha os cartões de vídeo — igual à aba Mensagens.
+   Primeiro mostra a lista de reserva (assets/testemunhos-data.js); no site publicado troca
+   pelos vídeos que /api/testemunhos trouxer: a playlist da igreja, ou os vídeos dos canais
+   dos pastores com “testemunho”/“depoimento” no título. O clique abre o vídeo dentro do site
+   (quem cuida disso é o app.js, por causa do data-videos na página). */
 (function () {
   var doc = document, alvo = doc.getElementById("lista-testemunhos");
   if (!alvo) return;

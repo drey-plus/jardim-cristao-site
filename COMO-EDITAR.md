@@ -147,6 +147,17 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
     não tem mais a seção de depoimentos: o link “Ver todos os depoimentos” do
     `sobre.html` leva para `testemunhos.html`.
 
+    **Testemunhos em vídeo entram sozinhos**, como os vídeos da aba Mensagens:
+    - o jeito mais organizado é criar uma **playlist** de testemunhos no YouTube e colar o código
+      dela na variável `TESTEMUNHOS_PLAYLIST` (Vercel → Settings → Environment Variables) —
+      tudo o que entrar na playlist aparece no site;
+    - sem playlist, o site pega os vídeos dos canais dos pastores que tenham **“testemunho”**
+      ou **“depoimento” no título** (a lista do YouTube mostra os 15 vídeos mais novos de cada
+      canal, então vídeo antigo precisa estar na playlist);
+    - o clique abre o vídeo **dentro do site**, igual à aba Mensagens. Sem nada publicado, a
+      página mostra os relatos de `assets/testemunhos-data.js` e um convite aos destaques do
+      Instagram do Pr. Diego.
+
 11. **Menu com ícones** → `assets/site-data.js`, lista `nav` (nome, página e desenho de cada item).
 
 12. **Redes sociais (topo e rodapé)** → `assets/site-data.js`, lista `redes`. Tem **um ícone por

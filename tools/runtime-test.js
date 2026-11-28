@@ -129,6 +129,26 @@ for (const page of PAGES) {
     assert(emOrdem, "home: ordem dos blocos = quem somos → pastores → versículo/vídeos/contato → ação social → endereço → app");
   }
 
+  // Testemunhos: os vídeos entram sozinhos e abrem dentro do site, como na aba Mensagens
+  if (page === "testemunhos.html") {
+    const lista = d.getElementById("lista-testemunhos");
+    assert(lista && lista.getAttribute("data-videos") === "testemunhos",
+      "Testemunhos: o clique no vídeo abre dentro do site (como na aba Mensagens)");
+    assert(!!d.querySelector('main a[href*="instagram.com/pastordiegocotrim"]'),
+      "Testemunhos: link para os destaques do Instagram do Pr. Diego");
+    if (lista) {
+      lista.className = "t-grade";
+      lista.innerHTML = '<a class="v-card" href="https://www.youtube.com/watch?v=hFacaj3-NcI"><span class="v-thumb"></span>' +
+        '<span class="v-body"><h3>Testemunho de teste</h3></span></a>';
+      lista.querySelector("a").dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true, view: w, button: 0 }));
+      const janela = d.querySelector(".jc-video");
+      assert(!!janela && /youtube-nocookie\.com\/embed\/hFacaj3-NcI/.test(janela.innerHTML),
+        "Testemunhos: o vídeo toca na janela do site, sem sair da página");
+      d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      assert(!d.querySelector(".jc-video"), "Testemunhos: Esc fecha a janela do vídeo");
+    }
+  }
+
   // atalhos que levam a um trecho da própria página
   const internos = [...d.querySelectorAll('a[href^="#"]')].map(a => a.getAttribute("href").slice(1)).filter(Boolean);
   assert(internos.every(id => d.getElementById(id)), internos.length + " atalho(s) dentro da página levam a um trecho que existe");
