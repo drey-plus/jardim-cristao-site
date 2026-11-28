@@ -1,0 +1,67 @@
+name: Atualizar a cópia dos vídeos
+
+# Baixa a lista dos canais (vídeos longos e Shorts) e as capas, e grava em
+# assets/videos-data.js e assets/videos/. É o mesmo que rodar, no computador:
+#   python3 tools/atualizar-videos.py
+# Serve para atualizar a cópia sem precisar de Python instalado.
+#
+# Roda de dois jeitos:
+#   • pelo botão "Run workflow" (aba Actions) — quando este arquivo estiver na branch principal;
+#   • sozinho quando o programa que lê a lista muda (api/videos.js ou tools/atualizar-videos.py).
+#
+# A gravação mexe só em assets/videos-data.js e assets/videos/, que não estão
+# na lista acima: por isso ela não dispara este fluxo de novo.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "api/videos.js"
+      - "tools/atualizar-videos.py"
+      - ".github/workflows/atualizar-videos.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-videos
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    name: Lista e capas
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar o Pillow (para tratar as capas)
+        run: pip install --quiet pillow
+
+      - name: Conferir se o YouTube responde
+        run: node api/videos.js
+
+      - name: Baixar a lista e as capas
+        run: python3 tools/atualizar-videos.py
+
+      - name: Gravar o que mudou
+        run: |
+          if git diff --quiet -- assets/videos-data.js assets/videos; then
+            echo "A cópia já estava em dia: nada para gravar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/videos-data.js assets/videos
+          git commit -m "Refresh the video copy (list and covers)"
+          git push
