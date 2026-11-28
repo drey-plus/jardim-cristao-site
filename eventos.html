@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda — Igreja Evangélica Jardim Cristão | Cultos da semana e encontros do mês</title>
+  <meta name="description" content="Veja a agenda da Igreja Evangélica Jardim Cristão: cultos aos domingos (10h e 18h), quartas e sextas (19h30), Santa Ceia, batismo e o trabalho social Jardim Solidário, no Jardim Paulista, São Paulo.">
+  <meta name="theme-color" content="#0A2240">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/site-data.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header" id="site-header" data-active="eventos"></header>
+
+    <main id="conteudo">
+    <section class="page-hero">
+      <div class="container">
+        <p class="crumbs"><a href="index.html">Início</a><span class="sep">›</span>Agenda</p>
+        <!-- ✏️ EDITE: título e introdução da página -->
+        <h1>A semana e o mês no jardim</h1>
+        <p class="lede">Nossos cultos são gratuitos e abertos a visitantes. Confira os horários da semana e, se quiser, confirme os detalhes pelo WhatsApp antes de sair de casa.</p>
+      </div>
+    </section>
+
+    <!-- CULTOS DA SEMANA -->
+    <section class="sec" aria-labelledby="t-semana">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-title" id="t-semana">Cultos <strong>da Semana</strong></h2>
+        </div>
+        <!-- ✏️ EDITE: um bloco <li> para cada culto. O data-culto ("dia-hora") precisa bater com a lista “cultos” de assets/site-data.js -->
+        <ul class="agenda">
+          <li class="agenda-item" data-culto="0-10:00">
+            <span class="tag agenda-selo">Próximo culto</span>
+            <span class="agenda-bola"><span data-ic="sun"></span></span>
+            <span class="agenda-dia">Domingo</span><span class="agenda-hora">10h</span><span class="agenda-nome">Culto da manhã</span>
+          </li>
+          <li class="agenda-item" data-culto="0-18:00">
+            <span class="tag agenda-selo">Próximo culto</span>
+            <span class="agenda-bola"><span data-ic="lua"></span></span>
+            <span class="agenda-dia">Domingo</span><span class="agenda-hora">18h</span><span class="agenda-nome">Culto da noite</span>
+          </li>
+          <li class="agenda-item" data-culto="3-19:30">
+            <span class="tag agenda-selo">Próximo culto</span>
+            <span class="agenda-bola"><span data-ic="book"></span></span>
+            <span class="agenda-dia">Quarta-feira</span><span class="agenda-hora">19h30</span><span class="agenda-nome">Culto de Quarta</span>
+          </li>
+          <li class="agenda-item" data-culto="5-19:30">
+            <span class="tag agenda-selo">Próximo culto</span>
+            <span class="agenda-bola"><span data-ic="heart"></span></span>
+            <span class="agenda-dia">Sexta-feira</span><span class="agenda-hora">19h30</span><span class="agenda-nome">Culto de Sexta</span>
+          </li>
+        </ul>
+        <div class="agenda-pe">
+          <p><span data-proximo-frase>Cultos: <strong>Domingos, 10h e 18h · Quartas e sextas, 19h30</strong></span><br>Todos os cultos acontecem na sede — Rua José Maria Lisboa, 283, térreo, Jardim Paulista.</p>
+          <div class="acoes">
+            <a class="btn btn-primary btn-sm" href="contato.html#visita">Planeje sua visita</a>
+            <a class="btn btn-ghost btn-sm" href="contato.html#endereco">Como chegar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÊS -->
+    <section class="sec" aria-labelledby="t-mes">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title" id="t-mes">Encontros <strong>Mensais</strong></h2>
+            <!-- ✏️ EDITE: nomes e frequência dos eventos mensais; atualize aqui quando houver eventos especiais (conferência, batismos, ações sociais) -->
+            <p class="sec-sub">Datas de eventos especiais (retiros, batismos e conferências) são divulgadas primeiro no Instagram da igreja e no grupo de WhatsApp.</p>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="event-row">
+            <div class="date-badge date-badge--ambar"><span class="d">1º</span><span class="m">DOM</span></div>
+            <div class="event-info">
+              <h3>Santa Ceia</h3>
+              <p>Celebramos a Santa Ceia como memorial instituído por Cristo, para proclamar a Sua morte e comunhão até que Ele venha (1 Coríntios 11:23-26).</p>
+            </div>
+          </div>
+          <div class="event-row">
+            <div class="date-badge date-badge--folha"><span class="d">2º</span><span class="m">SÁB</span></div>
+            <div class="event-info">
+              <h3>Jardim Solidário</h3>
+              <!-- ✔ Descrição informada pela igreja (o dia, “2º sábado”, ainda precisa ser confirmado) -->
+              <p>Trabalho social com moradores de rua: saímos com os voluntários para orar nas ruas, entregar comida quentinha e levar o evangelho.</p>
+            </div>
+          </div>
+        </div>
+        <div class="note-box" style="margin-top:22px">
+          As datas desta página são a programação padrão da igreja e podem ser remanejadas pela liderança.
+          Em caso de feriado ou evento extraordinário, avisamos com antecedência pelo Instagram
+          <a href="https://www.instagram.com/igrejajardim_cristao/" target="_blank" rel="noopener"><strong>@igrejajardim_cristao</strong></a> e pelo grupo de WhatsApp.
+        </div>
+      </div>
+    </section>
+
+    <!-- BATISMO E SANTA CEIA (artigo 6 da Confissão de Fé) -->
+    <section class="sec" id="batismo" aria-labelledby="t-batismo">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-title" id="t-batismo">Batismo e <strong>Santa Ceia</strong></h2>
+        </div>
+        <div class="grid grid-2">
+          <!-- 📜 TEXTO OFICIAL: artigo 6 da Confissão de Fé. O original fica em sobre.html: se mudar lá, mude aqui também -->
+          <figure class="cita-fe">
+            <figcaption>Confissão de Fé · artigo 6 · Batismo nas Águas e Santa Ceia</figcaption>
+            <blockquote data-cita="art-6">Cremos no batismo nas águas por imersão, em nome do Pai, do Filho e do Espírito Santo, como confissão pública de fé após a conversão; e na Santa Ceia como memorial instituído por Cristo para proclamar Sua morte e comunhão até que Ele venha <span class="ref">(Mt 28:19; At 2:38, 41; 1Co 11:23-26)</span>.</blockquote>
+            <a class="link-more" href="sobre.html#art-6">Ler a Confissão de Fé completa <span data-ic="seta"></span></a>
+          </figure>
+          <article class="card">
+            <div class="icon-orb"><span data-ic="heart"></span></div>
+            <h3>Quer ser batizado(a)?</h3>
+            <!-- ✏️ EDITE: texto de SUGESTÃO — confirme como a igreja prepara e marca os batismos -->
+            <p>Se você entregou a sua vida a Jesus e deseja confessar publicamente a sua fé, fale com a liderança. As datas dos batismos são marcadas pela igreja e avisadas com antecedência.</p>
+            <div class="acoes">
+              <a class="btn btn-primary btn-sm" data-bind="wa:contato.whatsappUrl" data-wa-text="Olá! Quero saber como ser batizado(a) nas águas." href="https://wa.me/5511940648697" target="_blank" rel="noopener">Quero ser batizado(a)</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

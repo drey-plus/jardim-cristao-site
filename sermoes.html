@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mensagens e pregações — Igreja Evangélica Jardim Cristão | Vídeos no YouTube</title>
+  <meta name="description" content="Assista às pregações da Igreja Evangélica Jardim Cristão: mensagens bíblicas do Pr. Diego Cotrim e da Pra. Carolina Cotrim nos canais oficiais no YouTube.">
+  <meta name="theme-color" content="#0A2240">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/site-data.js" defer></script>
+  <script src="assets/videos-data.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header" id="site-header" data-active="sermoes"></header>
+
+    <main id="conteudo">
+    <section class="page-hero">
+      <div class="container">
+        <p class="crumbs"><a href="index.html">Início</a><span class="sep">›</span>Mensagens</p>
+        <!-- ✏️ EDITE: título e introdução da página -->
+        <h1>Palavra plantada, fé regada</h1>
+        <p class="lede">As mensagens dos nossos pastores ficam no YouTube. Assista quando quiser, no seu ritmo, e envie para quem precisa de uma palavra.</p>
+      </div>
+    </section>
+
+    <!-- Os vídeos desta página entram sozinhos a partir de assets/videos-data.js.
+         Para trazer os mais novos do YouTube:  python3 tools/atualizar-videos.py  -->
+
+<!-- VÍDEOS CURTOS DO PASTOR -->
+    <section class="sec" aria-labelledby="t-curtos-pastor">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-title" id="t-curtos-pastor">Palavras <strong>do Pr. Diego Cotrim</strong></h2>
+          <div class="sec-acoes">
+            <a class="sec-link" href="https://www.youtube.com/@PastorDiegoCotrim/shorts" target="_blank" rel="noopener">Abrir o canal <span data-ic="arrow"></span></a>
+            <div class="rail-nav" data-rail-nav="trilho-curtos-pastor"></div>
+          </div>
+        </div>
+        <div class="rail" id="trilho-curtos-pastor" tabindex="0" role="region" aria-label="Vídeos curtos — deslize para o lado para ver todos" data-videos="curtos-pastor" data-n="6">
+          <p class="v-vazio">Os vídeos curtos ficam no <a href="https://www.youtube.com/@PastorDiegoCotrim/shorts" target="_blank" rel="noopener">canal do Pr. Diego Cotrim no YouTube</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VÍDEOS CURTOS -->
+    <section class="sec" aria-labelledby="t-curtos">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-title" id="t-curtos">Palavras <strong>da Pra. Carolina Cotrim</strong></h2>
+          <div class="sec-acoes">
+            <a class="sec-link" href="https://www.youtube.com/@Pastoracarolinacotrim" target="_blank" rel="noopener">Abrir o canal <span data-ic="arrow"></span></a>
+            <div class="rail-nav" data-rail-nav="trilho-curtos"></div>
+          </div>
+        </div>
+        <div class="rail" id="trilho-curtos" tabindex="0" role="region" aria-label="Vídeos curtos — deslize para o lado para ver todos" data-videos="curtos" data-n="6">
+          <p class="v-vazio">Os vídeos curtos ficam no <a href="https://www.youtube.com/@Pastoracarolinacotrim" target="_blank" rel="noopener">canal da Pra. Carolina Cotrim no YouTube</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CANAIS E PEDIDO DE ORAÇÃO -->
+    <section class="sec" aria-labelledby="t-canais">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-title" id="t-canais">Nossos <strong>Canais</strong></h2>
+        </div>
+        <div class="grid grid-3">
+          <!-- ✏️ As frases são a descrição que cada pastor escreveu no próprio canal -->
+          <article class="card">
+            <div class="icon-orb"><span data-ic="youtube"></span></div>
+            <h3>Canal do Pr. Diego Cotrim</h3>
+            <p>Aqui você encontra uma palavra para atravessar os dias difíceis. Novos vídeos toda semana.</p>
+            <p><a class="link-more" href="https://www.youtube.com/@PastorDiegoCotrim" target="_blank" rel="noopener">Abrir o canal <span data-ic="arrow"></span></a></p>
+          </article>
+          <article class="card">
+            <div class="icon-orb icon-orb--coral"><span data-ic="youtube"></span></div>
+            <h3>Canal da Pra. Carolina Cotrim</h3>
+            <p>Ativando identidade e propósito em mulheres.</p>
+            <p><a class="link-more" href="https://www.youtube.com/@Pastoracarolinacotrim" target="_blank" rel="noopener">Abrir o canal <span data-ic="arrow"></span></a></p>
+          </article>
+          <article class="card">
+            <div class="icon-orb icon-orb--gold"><span data-ic="hands"></span></div>
+            <h3>Pedir oração</h3>
+            <p>Ouviu algo que tocou seu coração? Envie seu pedido de oração pelo WhatsApp da igreja.</p>
+            <p><a class="link-more" data-bind="wa:contato.whatsappUrl" data-wa-text="Olá! Gostaria de enviar um pedido de oração." href="https://wa.me/5511940648697" target="_blank" rel="noopener">Enviar pedido <span data-ic="arrow"></span></a></p>
+          </article>
+        </div>
+        <!-- 📜 TEXTO OFICIAL: artigo 1 da Confissão de Fé. O original fica em sobre.html: se mudar lá, mude aqui também -->
+        <figure class="cita-fe estreita cita-fe--base">
+          <figcaption>Confissão de Fé · artigo 1 · As Escrituras Sagradas</figcaption>
+          <blockquote data-cita="art-1">Cremos que a Bíblia Sagrada é a Palavra de Deus, inspirada pelo Espírito Santo, autoridade máxima e regra fiel de fé, doutrina e conduta cristã <span class="ref">(2Tm 3:16-17; 2Pe 1:20-21)</span>.</blockquote>
+          <a class="link-more" href="sobre.html#art-1">Ler a Confissão de Fé completa <span data-ic="seta"></span></a>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-inner">
+          <div>
+            <h2>A mensagem fez morada? Venha fazer parte.</h2>
+            <p>Assistir é um ótimo começo — mas a fé foi feita para ser vivida em comunidade. Venha a um dos nossos cultos.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="contato.html#visita">Planeje sua visita</a>
+            <a class="btn btn-outline-light btn-lg" href="eventos.html">Ver os horários</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

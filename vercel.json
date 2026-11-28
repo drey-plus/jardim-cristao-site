@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "images": {
+    "sizes": [320, 480, 640, 960],
+    "qualities": [75],
+    "formats": ["image/webp"],
+    "minimumCacheTTL": 604800,
+    "domains": ["i.ytimg.com"],
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "^i\\.ytimg\\.com$",
+        "pathname": "^/vi/[A-Za-z0-9_-]{11}/[a-z0-9]+\\.jpg$",
+        "search": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contato e endereço — Igreja Evangélica Jardim Cristão | Jardim Paulista, São Paulo</title>
+  <meta name="description" content="Fale com a Igreja Evangélica Jardim Cristão: Rua José Maria Lisboa, 283 — térreo, Jardim Paulista, São Paulo — SP. WhatsApp +55 11 94064-8697. Planeje sua visita a um culto: domingos 10h e 18h, quartas e sextas 19h30.">
+  <meta name="theme-color" content="#0A2240">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/site-data.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header" id="site-header" data-active="contato"></header>
+
+  <main id="conteudo">
+    <section class="page-hero">
+      <div class="container">
+        <p class="crumbs"><a href="index.html">Início</a><span class="sep">›</span>Contato</p>
+        <!-- ✏️ EDITE: título e introdução da página -->
+        <h1>Estamos de portas abertas</h1>
+        <p class="lede">Dúvida, pedido de oração, visita ou só um “boa noite” — escreva para a gente. Será uma alegria responder.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-label="Endereço, contatos e formulário de visita">
+      <div class="container">
+        <div class="contact-grid">
+
+          <!-- COLUNA 1: endereço, mapa e contatos -->
+          <div class="pilha">
+            <!-- ✏️ EDITE os dados abaixo em conjunto com assets/site-data.js -->
+            <div class="pilha" id="endereco">
+              <!-- “Ver o mapa aqui” abre o Google Maps no endereço da igreja -->
+              <div class="mapa">
+                <img src="assets/fotos/altar-900.jpg" alt="" width="900" height="498">
+                <div class="mapa-corpo">
+                  <span class="tag">Nossa sede</span>
+                  <h2 class="visually-hidden">Endereço</h2>
+                  <h3>Igreja Evangélica Jardim Cristão</h3>
+                  <p>Rua José Maria Lisboa, 283 — Andar Térreo · Jardim Paulista, São Paulo</p>
+                  <div class="chegar">
+                    <span class="icon-orb"><span data-ic="rota"></span></span>
+                    <h3>Como chegar</h3>
+                  </div>
+                  <div class="acoes">
+                    <a class="btn btn-light btn-sm" href="https://maps.app.goo.gl/oxneXcweUiTopgmt9" target="_blank" rel="noopener"><span data-ic="pin"></span> Ver o mapa aqui</a>
+                    <button class="btn btn-outline-light btn-sm" type="button" data-copy="Rua José Maria Lisboa, 283 — Andar Térreo, Jardim Paulista, São Paulo — SP, CEP 01423-001" data-copy-msg="end-msg" data-copy-ok="Endereço copiado"><span data-ic="copia"></span> Copiar endereço</button>
+                  </div>
+                  <p class="copy-ok" id="end-msg" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card info-card">
+              <div class="icon-orb icon-orb--gold"><span data-ic="whatsapp"></span></div>
+              <div>
+                <h3>Telefone &amp; WhatsApp</h3>
+                <p><a href="tel:+5511940648697">+55 11 94064-8697</a><br>Secretaria: seg. a sex., 9h–17h <em>(confirme o horário de atendimento)</em></p>
+                <p><a class="link-more" href="https://wa.me/5511940648697" target="_blank" rel="noopener">Chamar no WhatsApp agora <span data-ic="arrow"></span></a></p>
+              </div>
+            </div>
+            <div class="card info-card">
+              <div class="icon-orb icon-orb--coral"><span data-ic="clock"></span></div>
+              <div>
+                <h3>Quando nos encontrar</h3>
+                <p>Domingos, 10h e 18h<br>Quartas-feiras, 19h30<br>Sextas-feiras, 19h30</p>
+                <p><a class="link-more" href="eventos.html">Ver a agenda completa <span data-ic="seta"></span></a></p>
+              </div>
+            </div>
+            <div class="card info-card">
+              <div class="icon-orb"><span data-ic="instagram"></span></div>
+              <div>
+                <h3>Redes sociais oficiais</h3>
+                <p>Instagram da igreja: <a href="https://www.instagram.com/igrejajardim_cristao/" target="_blank" rel="noopener">@igrejajardim_cristao</a><br>
+                Pastor: <a href="https://www.instagram.com/pastordiegocotrim/" target="_blank" rel="noopener">@pastordiegocotrim</a> · <a href="https://www.tiktok.com/@pastordiegocotrim" target="_blank" rel="noopener">TikTok</a><br>
+                Pastora: <a href="https://www.instagram.com/carolinagcotrim/" target="_blank" rel="noopener">@carolinagcotrim</a><br>
+                YouTube: <a href="https://www.youtube.com/@PastorDiegoCotrim" target="_blank" rel="noopener">Pr. Diego</a> · <a href="https://www.youtube.com/@Pastoracarolinacotrim" target="_blank" rel="noopener">Pra. Carolina</a></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUNA 2: formulário de visita e pedido de oração -->
+          <div class="pilha">
+            <div class="form-card" id="visita">
+              <span class="eyebrow">Planeje sua visita</span>
+              <h2>Preencha, e a conversa abre no WhatsApp</h2>
+              <form id="form-visita" novalidate>
+              <div class="field">
+                <label for="f-nome">Seu nome *</label>
+                <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="80" placeholder="Como podemos te chamar?">
+              </div>
+              <div class="field">
+                <label for="f-quando">Qual culto você pretende visitar?</label>
+                <select id="f-quando" name="quando">
+                  <option value="">Prefiro que a equipe me sugira</option>
+                  <option>Domingo, 10h — Culto da manhã</option>
+                  <option>Domingo, 18h — Culto da noite</option>
+                  <option>Quarta, 19h30 — Culto de Quarta</option>
+                  <option>Sexta, 19h30 — Culto de Sexta</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-msg">Quer contar algo antes? (opcional)</label>
+                <textarea id="f-msg" name="mensagem" rows="4" maxlength="500" placeholder="Ex.: vou com meu cônjuge e dois filhos; temos dúvidas sobre o ministério infantil."></textarea>
+              </div>
+              <button class="btn btn-primary btn-lg btn-bloco" type="submit">
+                <span data-ic="whatsapp"></span>
+                Enviar pelo WhatsApp
+              </button>
+              <p class="form-note">* Campo obrigatório. Ao enviar, você concorda em iniciar uma conversa no WhatsApp com a secretaria da igreja.</p>
+              </form>
+            </div>
+
+            <div class="card card-azul" id="oracao">
+              <span class="tag">Pedido de oração</span>
+              <h3 style="margin-top:12px;font-size:20px">Precisa de aconselhamento ou oração?</h3>
+              <!-- ✏️ EDITE: texto de SUGESTÃO, escrito a partir do artigo 8 da Confissão de Fé — confirme com a liderança.
+                   Cuidado ao reescrever: o Google Ads não aceita promessa de cura ou de resultado. O aviso do
+                   segundo parágrafo (sem promessa; a oração não substitui o cuidado médico) precisa continuar aqui. -->
+              <p>
+                Cremos que Jesus é o mesmo ontem, hoje e para sempre (Hebreus 13:8) e oramos por quem nos
+                procura, com sobriedade, equilíbrio e amor ao próximo. Pedidos sensíveis são tratados com sigilo pastoral.
+              </p>
+              <div class="acoes">
+                <a class="btn btn-primary btn-sm" data-bind="wa:contato.whatsappUrl" data-wa-text="Olá! Gostaria de enviar um pedido de oração." href="https://wa.me/5511940648697" target="_blank" rel="noopener"><span data-ic="hands"></span> Enviar pedido de oração</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERGUNTAS FREQUENTES -->
+    <section class="sec" aria-labelledby="t-faq">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-title" id="t-faq">Perguntas <strong>Frequentes</strong></h2>
+        </div>
+        <!-- ✏️ EDITE: as respostas abaixo são sugestões — confirme cada uma com a liderança.
+             📜 Os trechos marcados com data-cita… são TEXTO OFICIAL da Confissão de Fé (o original fica em sobre.html). -->
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>A igreja é de qual linha?</h3>
+            <p>Somos uma <span data-cita-trecho="visao-teologica">igreja cristã evangélica de identidade carismática, fundamentada nas Escrituras Sagradas e guiada pelo Espírito Santo</span>. O que cremos está, ponto por ponto, na nossa <a href="sobre.html#cremos">Confissão de Fé</a>.</p>
+          </article>
+          <article class="card">
+            <h3>Que roupa devo usar?</h3>
+            <p>Venha com uma roupa em que você se sinta bem: não há traje obrigatório para visitar.</p>
+          </article>
+          <article class="card">
+            <h3>Preciso contribuir para participar?</h3>
+            <p>Não. Os cultos são gratuitos e abertos a todos. Os dízimos e as ofertas fazem parte do culto como ato de adoração: cremos em “<span data-cita-trecho="art-9">generosidade e fidelidade nos dízimos e ofertas, sem barganha ou engano</span>” (<a href="sobre.html#art-9">artigo 9 da Confissão de Fé</a>). Quem está visitando fica à vontade.</p>
+          </article>
+          <article class="card">
+            <h3>O que a igreja crê sobre cura e libertação?</h3>
+            <p>Diz o <a href="sobre.html#art-8">artigo 8 da nossa Confissão de Fé</a>: “<span data-cita="art-8">Cremos que Jesus é o mesmo ontem, hoje e para sempre, operando cura física, emocional e espiritual e libertação de opressões e prisões, com discernimento espiritual, sobriedade, equilíbrio e amor ao próximo <span class="ref">(Hb 13:8; Mc 16:17-18; Rm 12:2)</span>.</span>”</p>
+            <p>É uma declaração de fé!</p>
+          </article>
+          <article class="card">
+            <h3>Como faço para ser batizado(a)?</h3>
+            <p><span data-cita-trecho="art-6">Cremos no batismo nas águas por imersão, em nome do Pai, do Filho e do Espírito Santo, como confissão pública de fé após a conversão</span> (<a href="sobre.html#art-6">artigo 6 da Confissão de Fé</a>). Se você deseja dar esse passo, fale com a liderança: as datas são marcadas pela igreja.</p>
+          </article>
+          <article class="card">
+            <h3>Atendem pedidos de oração à distância?</h3>
+            <p>Sim. Envie o pedido pelo WhatsApp da igreja a qualquer hora: ele é recebido pela liderança e apresentado a Deus em oração. Se quiser um retorno pastoral, diga na mesma conversa — respondemos com sigilo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-inner">
+          <div>
+            <h2>Venha nos visitar</h2>
+            <p>Domingos às 10h e às 18h · quartas e sextas às 19h30, na Rua José Maria Lisboa, 283 — Jardim Paulista.</p>
+          </div>
+          <div class="cta-actions">
+            <div class="chegar"><span class="icon-orb"><span data-ic="rota"></span></span><h3>Como chegar</h3></div>
+            <a class="btn btn-light btn-lg" href="https://maps.app.goo.gl/oxneXcweUiTopgmt9" target="_blank" rel="noopener"><span data-ic="pin"></span> Ver o mapa aqui</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>
