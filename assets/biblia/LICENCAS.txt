@@ -16,3 +16,74 @@ Bíblia Livre Para Todos (BLT)
 
 O que foi adaptado para o site
   No site, o texto aparece sem as notas de rodapé e com um versículo por linha, e o título de cada salmo fica acima do versículo 1. As palavras do texto não foram alteradas.
+
+=====================================
+AS OUTRAS TRADUÇÕES EM PORTUGUÊS — LIDAS NO YOUVERSION, NÃO GUARDADAS AQUI
+=====================================
+
+Estas traduções têm dono: os direitos são das editoras e dos autores. O site NÃO guarda o texto
+delas — nem no servidor, nem no cache do aplicativo. Em vez disso, cada capítulo é aberto no
+YouVersion (bible.com), que tem a autorização das editoras; ou, quando a igreja tem a chave da
+Plataforma YouVersion e aceitou a licença da tradução, é pedido à API oficial e aparece dentro do
+site. O © de cada uma está na página dela no YouVersion (o endereço vai abaixo).
+
+Bíblia Almeida Século 21 (A21) — Edições Vida Nova
+  https://www.bible.com/pt/bible/2645
+
+Almeida Revista e Atualizada (ARA) — Sociedade Bíblica do Brasil (SBB)
+  https://www.bible.com/pt/bible/1608
+
+Almeida Revista e Corrigida (ARC) — Sociedade Bíblica do Brasil (SBB)
+  https://www.bible.com/pt/bible/212
+
+Almeida Revista e Corrigida (Portugal e Brasil) (ARC) — Sociedade Bíblica do Brasil (SBB)
+  https://www.bible.com/pt/bible/3407
+
+Bíblia Sagrada Ave-Maria (AVM) — Editora Ave-Maria
+  https://www.bible.com/pt/bible/4542
+
+Bíblia Livre Para Todos (BLT) — Free Bible Ministry
+  https://www.bible.com/pt/bible/3254
+  Atenção: a BLT também está guardada no site, com a licença livre dela (Creative Commons).
+
+Bíblia Portuguesa · Bíblia do Coração do Pai (FHB-PT) — editora detentora dos direitos (veja no YouVersion)
+  https://www.bible.com/pt/bible/4896
+
+Nova Versão Internacional, Português de Moçambique (MZNVI) — Biblica
+  https://www.bible.com/pt/bible/4094
+
+Nova Almeida Atualizada (NAA) — Sociedade Bíblica do Brasil (SBB)
+  https://www.bible.com/pt/bible/1840
+
+Nova Bíblia Viva Português (NBV-P) — Mundo Cristão
+  https://www.bible.com/pt/bible/1966
+
+Nova Tradução na Linguagem de Hoje (NTLH) — Sociedade Bíblica do Brasil (SBB)
+  https://www.bible.com/pt/bible/211
+
+Nova Tradução na Linguagem de Hoje — Edição Católica (NTLH CE) — Sociedade Bíblica do Brasil (SBB)
+  https://www.bible.com/pt/bible/4539
+
+O Novo Testamento: Vida do Pai (NTVDP) — editora detentora dos direitos (veja no YouVersion)
+  https://www.bible.com/pt/bible/4509
+
+Nova Versão Internacional — Português (NVI) — Biblica
+  https://www.bible.com/pt/bible/129
+
+Nova Versão Internacional 2011 (NVI) — Biblica
+  https://www.bible.com/pt/bible/4360
+
+Nova Versão Transformadora (NVT) — Mundo Cristão
+  https://www.bible.com/pt/bible/1930
+
+Tradução Brasileira (TB) — Sociedade Bíblica do Brasil (SBB)
+  https://www.bible.com/pt/bible/277
+
+Versão Fácil de Ler (VFL) — Bible League International
+  https://www.bible.com/pt/bible/200
+
+Por que as outras Bíblias em português que existem por aí na internet não entram aqui
+  Coleções de Bíblias em JSON (por exemplo, repositórios com "18 Bíblias em português") costumam
+  dizer que o código é livre, mas o texto continua sendo das editoras. Copiar de lá seria
+  redistribuir obra protegida sem autorização. As únicas que o site pode guardar são as de licença
+  livre ou de domínio público, com o crédito mantido.

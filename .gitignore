@@ -7,3 +7,6 @@ Thumbs.db
 
 # Arquivos baixados do Drive (material de trabalho, não faz parte do site)
 /google_drive/
+
+# cache do Python (geradores em tools/biblia)
+__pycache__/

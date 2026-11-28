@@ -200,20 +200,41 @@
     el.traducao.innerHTML = deFora ? '<optgroup label="Guardadas no site">' + doSite + '</optgroup><optgroup label="Pelo YouVersion">' + deFora + "</optgroup>" : doSite;
     el.traducao.value = estado.t;
   }
+  /* Uma tradução do YouVersion que também está guardada no site (caso da BLT) mostra o selo da licença livre */
+  function guardadaComSigla(sigla) {
+    for (var i = 0; i < (B.traducoes || []).length; i++) if (B.traducoes[i].sigla === sigla) return B.traducoes[i];
+    return null;
+  }
   function atalhosDoYouVersion() {
     var html = "";
     cada(B.youversion || [], function (v) {
-      html += '<li><a href="https://www.bible.com/pt/bible/' + v.id + "/" + estado.l + "." + estado.c + "." + encodeURIComponent(v.sigla) +
-        '" target="_blank" rel="noopener">' + esc(v.nome) + " <small>" + esc(v.sigla) + "</small></a></li>";
+      var aqui = guardadaComSigla(v.sigla),
+          donde = v.editora ? "© " + v.editora : "© da editora (veja no YouVersion)",
+          selo = aqui ? ' <span class="biblia-selo">também guardada aqui, com licença livre</span>' : "";
+      html += '<li class="biblia-outra">' +
+        '<a href="https://www.bible.com/pt/bible/' + v.id + "/" + estado.l + "." + estado.c + "." + encodeURIComponent(v.sigla) +
+        '" target="_blank" rel="noopener" title="Abrir ' + esc(v.nome) + " no YouVersion, em outra aba\">" +
+        esc(v.nome) + " <small>" + esc(v.sigla) + "</small></a>" +
+        '<span class="biblia-lic">' + esc(donde) + ' · <a href="https://www.bible.com/pt/bible/' + v.id +
+        '" target="_blank" rel="noopener">licença</a>' + selo + "</span></li>";
     });
     if (html && el.outras) el.outras.innerHTML = html;
     if (el.outrasOnde) el.outrasOnde.textContent = referencia([]);
+    /* a quantidade citada no texto vem da própria lista, para não ficar desatualizada */
+    cada(doc.querySelectorAll("[data-biblia-total]"), function (x) { x.textContent = String((B.youversion || []).length); });
+  }
+  function editoraDaSigla(sigla) {
+    var lista = B.youversion || [];
+    for (var i = 0; i < lista.length; i++) if (lista[i].sigla === sigla) return lista[i].editora || "";
+    return "";
   }
   function creditos(t) {
-    var html = "";
+    var html = "", dono;
     if (!t) return;
     if (t.yv) {
-      html = "<strong>" + esc(t.nome) + " (" + esc(t.sigla) + ")</strong> " + esc(t.credito) + " Texto fornecido pela Plataforma YouVersion.";
+      dono = editoraDaSigla(t.sigla);
+      html = "<strong>" + esc(t.nome) + " (" + esc(t.sigla) + ")</strong> " + (dono ? "© " + esc(dono) + ". " : "") +
+        esc(t.credito) + " Texto fornecido pela Plataforma YouVersion, com a licença da editora.";
     } else {
       html = "<strong>" + esc(t.nome) + " (" + esc(t.sigla) + ")</strong> " + esc(t.credito) + ' Licença: <a href="' + esc(t.licencaUrl) +
         '" target="_blank" rel="noopener">' + esc(t.licenca) + "</a>. " + esc(B.adaptacao || "");

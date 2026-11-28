@@ -113,6 +113,44 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
 13. **Ícones nas páginas** → `<span data-ic="pin"></span>` vira um desenho. Os nomes disponíveis
     estão na lista `ICONS`, no começo de `assets/app.js` (pin, calendar, oferta, hands, whatsapp…).
 
+## 📖 Bíblia: que traduções podem entrar (e quais não podem)
+
+O leitor de `biblia.html` trabalha com duas camadas, e a diferença entre elas é **licença**:
+
+| Camada | O texto fica no site? | Quais traduções | Licença |
+|---|---|---|---|
+| **Guardadas no site** (`assets/biblia/<sigla>/`) | Sim, um arquivo por livro | **NBV** (Bíblia toda) e **BLT** (Novo Testamento) | Creative Commons BY-SA 4.0 |
+| **Lidas no YouVersion** | Não — o capítulo é aberto em `bible.com` (ou pedido à API, se a igreja tiver a chave) | as 18 em português do Brasil | a licença de cada editora |
+
+**Regra prática:** só entra em `assets/biblia/` o texto cuja licença permita copiar e redistribuir
+(domínio público ou Creative Commons). ARA, ARC, NAA, NTLH, NVI, NVT, A21, AVM, VFL e as demais
+pertencem às editoras: guardar o texto delas no site — inclusive em coleções de JSON que circulam
+no GitHub dizendo “código livre” — é redistribuir obra protegida sem autorização.
+
+**Para acrescentar uma tradução de licença livre** (passo a passo):
+
+1. ache o código dela no eBible.org (ex.: `porblt` para a BLT — https://ebible.org/find/details.php?id=porblt);
+2. abra `tools/biblia/montar-biblia.py` e acrescente um bloco em `TRADUCOES` com `id`, `ebible`,
+   `sigla`, `nome`, `resumo`, `credito`, `licenca`, `licencaUrl` e `site` — copie um bloco vizinho;
+3. rode `python3 tools/biblia/montar-biblia.py` (ele baixa o texto, grava `assets/biblia/<id>/`,
+   atualiza `indice.js` e o `LICENCAS.txt` — não edite esses dois à mão);
+4. rode `python3 tools/validate.py` e `node tools/testar-biblia.js` para conferir.
+
+**Para acrescentar/ajustar uma tradução do YouVersion** (as que não podem ser guardadas):
+edite a lista `YOUVERSION` no mesmo arquivo — `(número no YouVersion, sigla, nome, editora)` — e
+rode o gerador (ou ajuste à mão o bloco `youversion` de `assets/biblia/indice.js`, mantendo os dois
+iguais). O número fica no endereço da tradução em `bible.com/pt/bible/<número>/…`. A coluna da
+editora aparece na seção “Outras traduções” e serve de crédito; se não se souber ao certo, deixe `""`
+e o site mostra “© da editora”.
+
+**Para ler as traduções do YouVersion dentro do site:** a igreja precisa de uma chave gratuita da
+Plataforma YouVersion (`https://platform.youversion.com`) e precisa aceitar, no painel, a licença de
+cada tradução que quiser liberar. A chave vai em `assets/site-data.js`, em `youversion.chave`. Sem a
+chave, o site continua funcionando: as 18 aparecem como atalhos que abrem no YouVersion.
+
+Os créditos de todas elas ficam em `assets/biblia/LICENCAS.txt` (gerado junto com a Bíblia), e o
+leitor mostra a licença da tradução logo abaixo do texto.
+
 ## 🚫 Palavras que o site não usa
 
 **1. “Doação”, “doações”, “donativos”, “doar”.** A igreja não é uma ONG: recebe **dízimos e
@@ -242,6 +280,9 @@ Depois de mexer, rode as conferencias (na pasta do site). Se aparecer
 - `node tools/runtime-test.js` — menu, rodapé, próximo culto, versículo do dia, vídeos,
   carrossel e formulário, com os scripts rodando de verdade
   (na primeira vez: `npm install jsdom`);
+- `node tools/testar-biblia.js` — sobe o servidor local e abre o leitor da Bíblia num
+  navegador simulado: os 66 livros, as traduções guardadas, as 18 do YouVersion com a
+  editora e o link da licença, e o texto dos capítulos (também precisa do `jsdom`);
 - `node tools/testar-videos.js` — o programa que mantém os vídeos em dia
   (com `--ao-vivo`, consulta também o YouTube de verdade).
 

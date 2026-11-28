@@ -923,11 +923,15 @@ main > .sec:last-child,.pagina > .sec:last-child{padding-bottom:64px} /* página
 .biblia-fechar{min-width:40px;min-height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
 .biblia-fechar .ic svg{width:16px;height:16px}
 .biblia-explica{max-width:780px;margin:0 0 22px}
-.biblia-outras{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
-.biblia-outras a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:10px 16px;border-radius:var(--raio-p);background:#fff;border:1px solid var(--linha);
-  color:var(--titulo);font-weight:600;font-size:14.5px;line-height:1.3;text-decoration:none;transition:border-color .15s ease, box-shadow .15s ease}
-.biblia-outras a:hover{border-color:var(--safira);box-shadow:var(--sombra)}
+.biblia-outras{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.biblia-outra{display:flex;flex-direction:column;gap:6px;padding:12px 16px;border-radius:var(--raio-p);background:#fff;border:1px solid var(--linha);
+  transition:border-color .15s ease, box-shadow .15s ease}
+.biblia-outra:hover{border-color:var(--safira);box-shadow:var(--sombra)}
+.biblia-outras a{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--titulo);font-weight:600;font-size:14.5px;line-height:1.3;text-decoration:none}
 .biblia-outras small{flex:none;font-size:11.5px;font-weight:800;color:var(--safira);background:var(--azul-50);border-radius:999px;padding:4px 10px}
+.biblia-lic{font-size:12px;line-height:1.5;color:var(--suave)}
+.biblia-lic a{display:inline;font-weight:700;font-size:12px;color:var(--safira);text-decoration:underline;text-underline-offset:2px}
+.biblia-selo{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--azul-50);color:var(--safira);font-weight:700;font-size:11px}
 .biblia-sobre p{margin:0 0 14px}
 @media (max-width:560px){
   .biblia-barra{padding:14px}
@@ -957,3 +961,5 @@ main > .sec:last-child,.pagina > .sec:last-child{padding-bottom:64px} /* página
 /* Página Testemunhos */
 .t-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
 .t-grade .v-card h3{font-size:16px;line-height:1.35}
+.biblia-dica{margin:0 0 14px;font-size:13.5px;line-height:1.6;color:var(--suave)}
+.biblia-dica a{color:var(--safira);font-weight:700;text-decoration:underline;text-underline-offset:2px}
