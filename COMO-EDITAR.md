@@ -187,6 +187,21 @@ cada editora. O site já conversa com ela (`assets/biblia.js`); falta só a chav
 6. **Enviar as mudanças** — a Vercel publica sozinha. No leitor, as traduções liberadas passam a
    aparecer em “Pelo YouVersion”, e o capítulo é pedido na hora.
 
+**O que o leitor aproveita de cada resposta da API** (nada disso fica guardado no site):
+
+| Na API | No leitor |
+|---|---|
+| `/v1/bibles?language_ranges[]=pt-BR` | a lista “Pelo YouVersion”, com o nome sem o prefixo “Português:” |
+| `publisher_name` | o crédito “© editora” abaixo do texto (não depende mais da lista fixa) |
+| `youversion_deep_link` | o link “licença” de cada tradução, apontando para a versão oficial |
+| `/v1/bibles/<n>/index` → `books`, `chapters` | a lista de livros e o número de capítulos **daquela** tradução (edição só do Novo Testamento aparece certa) |
+| `/index` → `text_direction` | `dir="rtl"` quando a tradução é da direita para a esquerda |
+| `/passages/<livro.capítulo>` | o texto do capítulo |
+
+Por isso as traduções do YouVersion não podem ter a lista de livros escrita à mão no site: quem diz
+o que a edição tem é o índice da plataforma, e ele é pedido uma vez por tradução (fica só na memória
+da página, não no `sw.js`).
+
 **O que a plataforma exige** (ler antes de ativar):
 
 - **uso não comercial**: o site precisa continuar gratuito — sem anúncio, sem assinatura, sem
@@ -357,6 +372,10 @@ Depois de mexer, rode as conferencias (na pasta do site). Se aparecer
 - `node tools/testar-biblia.js` — sobe o servidor local e abre o leitor da Bíblia num
   navegador simulado: os 66 livros, as traduções guardadas, as 18 do YouVersion com a
   editora e o link da licença, e o texto dos capítulos (também precisa do `jsdom`);
+- `node tools/testar-youversion.js` — abre o leitor com a API do YouVersion **simulada** (duas
+  traduções de teste, sem gastar consultas da chave): confere o nome limpo, os livros e os capítulos
+  vindos do índice, o `dir`, o crédito com a editora, o link da licença, o aviso de licença não aceita
+  e a volta para a NBV (também precisa do `jsdom`);
 - `node tools/conferir-youversion.js --chave SUA_CHAVE` — confere a chave da Plataforma
   YouVersion e mostra quais traduções liberadas abrem dentro do site (só precisa rodar quando
   a chave for criada ou trocada);

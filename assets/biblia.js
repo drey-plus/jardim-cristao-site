@@ -48,7 +48,8 @@
   function temLivro(t, codigo) {
     var info = livro(codigo);
     if (!t || !info) return false;
-    if (t.livros) return t.livros.indexOf(codigo) !== -1;        /* YouVersion: a lista vem de lá */
+    if (t.indice) return !!t.indice.livros[codigo];              /* o índice da tradução é a palavra final */
+    if (t.livros) return t.livros.indexOf(codigo) !== -1;        /* antes do índice: a lista de livros da API */
     return t.so !== "nt" || info[4] === "nt";
   }
 
@@ -88,12 +89,70 @@
       cada((r && r.data) || [], function (v) {
         if (!v || typeof v.id !== "number") return;
         juntas.push({ id: "yv" + v.id, yv: v.id, sigla: String(v.localized_abbreviation || v.abbreviation || v.id),
-          nome: String(v.localized_title || v.title || v.abbreviation || v.id), livros: v.books || null,
+          nome: limparNomeDaApi(v.localized_title || v.title, v.abbreviation || v.id), livros: v.books || null,
+          editora: String(v.publisher_name || "").trim(),
+          linkVersao: String(v.youversion_deep_link || "").trim(),
           credito: String(v.copyright || v.promotional_content || "").trim() });
       });
       return r && r.next_page_token && voltas < 5 ? listarDoYouVersion(r.next_page_token, juntas, voltas + 1) : juntas;
     });
   }
+  /* ---------- o que a própria API diz de cada tradução ----------
+     “publisher_name” é a editora (o crédito oficial), e “youversion_deep_link” é a página da
+     tradução. Os dois passam a ser usados no crédito e nos atalhos — deixando de depender
+     apenas da lista fixa de assets/biblia/indice.js. */
+  var infoDaApi = {};                        /* id do YouVersion → { editora, link } */
+
+  function limparNomeDaApi(texto, sigla) {
+    var nome = String(texto || sigla || "").trim();
+    /* “localized_title” costuma chegar como “Português: Nome da tradução” */
+    return nome.replace(/^(portuguese|portugu[êe]s(\s*\([^)]*\))?)\s*:\s*/i, "");
+  }
+  function guardarInfoDaApi(lista) {
+    cada(lista, function (x) {
+      if (x && x.yv) infoDaApi[x.yv] = { editora: x.editora || "", link: x.linkVersao || "" };
+    });
+  }
+  function editoraDe(id) { return (infoDaApi[id] && infoDaApi[id].editora) || ""; }
+  function linkDaVersao(id) { return (infoDaApi[id] && infoDaApi[id].link) || ("https://www.bible.com/pt/bible/" + id); }
+
+  /* ---------- o índice da tradução: quais livros, capítulos e versículos ela tem ----------
+     Vale pedir uma vez por tradução: há edições só do Novo Testamento, e livros com número de
+     capítulos diferente do habitual. Com o índice, a lista de livros e de capítulos mostra
+     exatamente o que existe naquela edição (em vez de supor o mesmo tamanho para todas). */
+  function lerIndiceDoYouVersion(r) {
+    var mapa = { livros: {}, direcao: (r && r.text_direction) || "ltr" }, livros = (r && r.books) || [];
+    if (!livros.length) return null;
+    cada(livros, function (b) {
+      var registro;
+      if (!b || !b.id) return;
+      registro = { capitulos: (b.chapters || []).length, versiculos: {} };
+      cada(b.chapters || [], function (c) {
+        if (c && c.id != null) registro.versiculos[String(c.id)] = (c.verses || []).length;
+      });
+      mapa.livros[b.id] = registro;
+    });
+    return mapa;
+  }
+  function buscarIndice(t, depois) {
+    if (!t || !t.yv || t.indice || t.indiceFalhou) { if (depois) depois(); return; }
+    if (t.indiceEspera) { t.indiceEspera.push(depois); return; }
+    t.indiceEspera = [depois];
+    pedirAoYouVersion("/bibles/" + t.yv + "/index").then(function (r) {
+      t.indice = lerIndiceDoYouVersion(r);
+      if (!t.indice) t.indiceFalhou = true;
+    })["catch"](function () { t.indiceFalhou = true; }).then(function () {
+      var fila = t.indiceEspera || [];
+      t.indiceEspera = null;
+      cada(fila, function (f) { if (f) f(); });
+    });
+  }
+  function capitulosDe(t, codigo) {
+    if (t && t.indice && t.indice.livros[codigo] && t.indice.livros[codigo].capitulos) return t.indice.livros[codigo].capitulos;
+    var info = livro(codigo);
+    return info ? info[3] : 1;
+  }
+
   /* O texto vem pronto do YouVersion. Por cuidado, fica só o que é texto: nada de programa, formulário ou moldura. */
   function limparHtml(html) {
     var caixa, proibidos, todos;
@@ -190,7 +249,7 @@
     el.livro.value = estado.l;
     info = livro(estado.l);
     html = "";
-    for (i = 1; i <= info[3]; i++) html += '<option value="' + i + '">' + i + "</option>";
+    for (i = 1; i <= capitulosDe(t, estado.l); i++) html += '<option value="' + i + '">' + i + "</option>";
     el.capitulo.innerHTML = html;
     el.capitulo.value = String(estado.c);
     cada(traducoes, function (x) {
@@ -239,14 +298,15 @@
   function atalhosDoYouVersion() {
     var html = "";
     cada(B.youversion || [], function (v) {
-      var aqui = guardadaComSigla(v.sigla),
-          donde = v.editora ? "© " + v.editora : "© da editora (veja no YouVersion)",
+      var editora = editoraDe(v.id) || v.editora,
+          aqui = guardadaComSigla(v.sigla),
+          donde = editora ? "© " + editora : "© da editora (veja no YouVersion)",
           selo = aqui ? ' <span class="biblia-selo">também guardada aqui, com licença livre</span>' : "";
       html += '<li class="biblia-outra">' +
         '<a href="https://www.bible.com/pt/bible/' + v.id + "/" + estado.l + "." + estado.c + "." + encodeURIComponent(v.sigla) +
         '" target="_blank" rel="noopener" title="Abrir ' + esc(v.nome) + " no YouVersion, em outra aba\">" +
         esc(v.nome) + " <small>" + esc(v.sigla) + "</small></a>" +
-        '<span class="biblia-lic">' + esc(donde) + ' · <a href="https://www.bible.com/pt/bible/' + v.id +
+        '<span class="biblia-lic">' + esc(donde) + ' · <a href="' + esc(linkDaVersao(v.id)) +
         '" target="_blank" rel="noopener">licença</a>' + selo + "</span></li>";
     });
     if (html && el.outras) el.outras.innerHTML = html;
@@ -263,7 +323,7 @@
     var html = "", dono;
     if (!t) return;
     if (t.yv) {
-      dono = editoraDaSigla(t.sigla);
+      dono = t.editora || editoraDaSigla(t.sigla) || editoraDe(t.yv);
       html = "<strong>" + esc(t.nome) + " (" + esc(t.sigla) + ")</strong> " + (dono ? "© " + esc(dono) + ". " : "") +
         esc(t.credito) + " Texto fornecido pela Plataforma YouVersion, com a licença da editora.";
     } else {
@@ -349,14 +409,22 @@
       estado.l = temLivro(t, "JHN") ? "JHN" : (function () { for (var i = 0; i < LIVROS.length; i++) if (temLivro(t, LIVROS[i][0])) return LIVROS[i][0]; return "JHN"; })();
       estado.c = 1; alvo = [];
     }
+    /* tradução nova do YouVersion: o índice (livros e capítulos que ela realmente tem) vem antes */
+    if (t.yv && !t.indice && !t.indiceFalhou) {
+      el.texto.innerHTML = '<p class="biblia-aviso">Preparando esta tradução…</p>';
+      buscarIndice(t, function () { if (traducao(estado.t) === t) mostrar(); });
+      return;
+    }
     info = livro(estado.l);
-    estado.c = Math.min(Math.max(estado.c, 1), info[3]);
+    estado.c = Math.min(Math.max(estado.c, 1), capitulosDe(t, estado.l));
     escolhidos = [];
     numero = ++pedido;
     preencherListas();
     el.titulo.textContent = info[1] + " " + estado.c;
     el.anterior.disabled = !vizinho(-1);
     el.proximo.disabled = !vizinho(1);
+    if (t.indice) el.texto.setAttribute("dir", t.indice.direcao === "rtl" ? "rtl" : "ltr");
+    else el.texto.removeAttribute("dir");
     el.texto.innerHTML = '<p class="biblia-aviso">Abrindo ' + esc(info[1] + " " + estado.c) + "…</p>";
     el.acoes.hidden = true;
     creditos(t);
@@ -369,9 +437,9 @@
   /* capítulo anterior (-1) ou seguinte (+1), passando de um livro para o outro */
   function vizinho(passo) {
     var t = traducao(estado.t), i, info = livro(estado.l);
-    if (estado.c + passo >= 1 && estado.c + passo <= info[3]) return { l: estado.l, c: estado.c + passo };
+    if (estado.c + passo >= 1 && estado.c + passo <= capitulosDe(t, estado.l)) return { l: estado.l, c: estado.c + passo };
     for (i = LIVROS.indexOf(info) + passo; i >= 0 && i < LIVROS.length; i += passo) {
-      if (temLivro(t, LIVROS[i][0])) return { l: LIVROS[i][0], c: passo > 0 ? 1 : LIVROS[i][3] };
+      if (temLivro(t, LIVROS[i][0])) return { l: LIVROS[i][0], c: passo > 0 ? 1 : capitulosDe(t, LIVROS[i][0]) };
     }
     return null;
   }
@@ -488,6 +556,7 @@
     if (!chaveYV || typeof window.fetch !== "function") return;
     listarDoYouVersion("", [], 0).then(function (lista) {
       if (!lista.length) return;
+      guardarInfoDaApi(lista);
       cada(lista, function (t) { if (!traducao(t.id)) traducoes.push(t); });
       if (traducao(antes.t) && antes.t !== estado.t && !daPagina) { estado.t = antes.t; mostrar(); }
       else preencherListas();
