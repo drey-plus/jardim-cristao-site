@@ -76,7 +76,7 @@
 
             <article class="slide slide--foto" role="group" aria-roledescription="slide" aria-label="1 de 3">
               <!-- ✏️ Foto do altar (troque o arquivo em assets/fotos/ se quiser outra foto) -->
-              <img class="slide-bg" src="assets/fotos/altar.jpg" alt="Altar da Igreja Evangélica Jardim Cristão, com parede de madeira e a frase “Ame ao Senhor teu Deus”" width="1600" height="886">
+              <img class="slide-bg" src="assets/fotos/altar.jpg" alt="Altar da Igreja Evangélica Jardim Cristão, com parede azul-safira, luzes âmbar e a frase “Ame ao Senhor teu Deus”" width="1600" height="886">
               <div class="slide-body">
                 <span class="tag">Seja bem-vindo</span>
                 <!-- ✏️ EDITE: frase principal da home -->
@@ -147,6 +147,33 @@
     </section>
 
     <!-- ═══════════════ MENSAGENS EM DESTAQUE + DÍZIMOS E OFERTAS ═══════════════ -->
+    <section class="sec" aria-labelledby="t-mensagens">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-title" id="t-mensagens">Mensagens <strong>em Destaque</strong></h2>
+          <a class="sec-link" href="sermoes.html">Ver todas as mensagens <span data-ic="seta"></span></a>
+        </div>
+        <div class="dest-row">
+          <!-- Os vídeos entram sozinhos a partir de assets/videos-data.js. Para atualizar: python3 tools/atualizar-videos.py -->
+          <div class="v-destaque" data-videos="destaque">
+            <p class="v-vazio">As mensagens do Pr. Diego Cotrim ficam no <a href="https://www.youtube.com/@PastorDiegoCotrim" target="_blank" rel="noopener">canal dele no YouTube</a>.</p>
+          </div>
+          <div class="v-lista" data-videos="lista" data-de="1" data-n="3">
+            <p style="margin:18px 0">Veja as mensagens mais recentes no <a href="https://www.youtube.com/@PastorDiegoCotrim/videos" target="_blank" rel="noopener">YouTube</a>.</p>
+          </div>
+          <aside class="ofertas-card" aria-labelledby="t-ofertas">
+            <span data-ic="oferta"></span>
+            <h3 id="t-ofertas">Dízimos e Ofertas</h3>
+            <p>Um ato de adoração a Deus, que mantém os cultos e as ações da igreja.</p>
+            <p class="pix-mini">Chave PIX (CNPJ)<code>48.053.320/0001-36</code></p>
+            <button class="btn btn-primary" type="button" data-copy="48.053.320/0001-36" data-copy-msg="pix-home" data-copy-ok="Chave PIX copiada"><span data-ic="copia"></span> Copiar chave PIX</button>
+            <p class="copy-ok" id="pix-home" aria-live="polite"></p>
+            <a class="sec-link" href="dizimos-e-ofertas.html">Outras formas de contribuir <span data-ic="seta"></span></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- ═══════════════ AGENDA SEMANAL ═══════════════ -->
     <section class="sec" id="cultos" aria-labelledby="t-agenda">
       <div class="container">
@@ -177,21 +204,12 @@
             <span class="agenda-dia">Sexta-feira</span><span class="agenda-hora">19h30</span><span class="agenda-nome">Culto de Sexta</span>
           </li>
         </ul>
-        <div class="agenda-pe quando">
-          <div class="quando-txt">
-            <h3>Quando nos encontrar</h3>
-            <ul class="quando-lista">
-              <li><strong>Domingos</strong>, 10h e 18h</li>
-              <li><strong>Quartas-feiras</strong>, 19h30</li>
-              <li><strong>Sextas-feiras</strong>, 19h30</li>
-            </ul>
-            <address>Rua José Maria Lisboa, 283 — Andar Térreo<br>Jardim Paulista, São Paulo — SP · CEP 01423-001</address>
-          </div>
+        <div class="agenda-pe">
+          <p><span data-proximo-frase>Cultos: <strong>Domingos, 10h e 18h · Quartas e sextas, 19h30</strong></span><br>Na sede: Rua José Maria Lisboa, 283 — Jardim Paulista. Horários sujeitos a ajustes — confirme pelo WhatsApp.</p>
           <div class="acoes">
-            <a class="btn btn-primary btn-sm" href="https://maps.app.goo.gl/oxneXcweUiTopgmt9" target="_blank" rel="noopener"><span data-ic="pin"></span> Ver no mapa</a>
-            <button class="btn btn-ghost btn-sm" type="button" data-copy="Rua José Maria Lisboa, 283 — Andar Térreo, Jardim Paulista, São Paulo — SP, CEP 01423-001" data-copy-msg="end-agenda" data-copy-ok="Endereço copiado"><span data-ic="copia"></span> Copiar endereço</button>
+            <a class="btn btn-primary btn-sm" href="contato.html#visita">Planeje sua visita</a>
+            <a class="btn btn-ghost btn-sm" href="contato.html#endereco">Como chegar</a>
           </div>
-          <p class="copy-ok" id="end-agenda" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -320,21 +338,123 @@
         <div class="sec-head">
           <h2 class="sec-title" id="t-onde">Nosso <strong>Endereço</strong></h2>
         </div>
-        <div class="mapa">
-          <img src="assets/fotos/altar-900.jpg" alt="" width="900" height="498" loading="lazy">
-          <div class="mapa-corpo">
-            <span class="tag">Nossa sede</span>
+        <div class="endereco">
+          <div class="endereco-foto">
+            <img src="assets/fotos/altar-900.jpg" alt="Interior da igreja: o altar com a parede azul-safira" width="900" height="498" loading="lazy">
+          </div>
+          <div class="endereco-corpo">
+            <p class="local">São Paulo · Jardim Paulista</p>
             <h3>Igreja Evangélica Jardim Cristão</h3>
-            <p>Rua José Maria Lisboa, 283 — Andar Térreo · Jardim Paulista, São Paulo</p>
-            <div class="chegar">
-              <span class="icon-orb"><span data-ic="rota"></span></span>
-              <h3>Como chegar</h3>
-            </div>
+            <address>Rua José Maria Lisboa, 283 — Andar Térreo<br>Jardim Paulista, São Paulo — SP · CEP 01423-001</address>
             <div class="acoes">
-              <a class="btn btn-light btn-sm" href="https://maps.app.goo.gl/oxneXcweUiTopgmt9" target="_blank" rel="noopener"><span data-ic="pin"></span> Ver o mapa aqui</a>
-              <button class="btn btn-outline-light btn-sm" type="button" data-copy="Rua José Maria Lisboa, 283 — Andar Térreo, Jardim Paulista, São Paulo — SP, CEP 01423-001" data-copy-msg="end-home" data-copy-ok="Endereço copiado"><span data-ic="copia"></span> Copiar endereço</button>
+              <button class="btn btn-ghost btn-sm" type="button" data-copy="Rua José Maria Lisboa, 283 — Andar Térreo, Jardim Paulista, São Paulo — SP, CEP 01423-001" data-copy-msg="end-home" data-copy-ok="Endereço copiado"><span data-ic="copia"></span> Copiar endereço</button>
+              <a class="btn btn-primary btn-sm" href="https://maps.app.goo.gl/oxneXcweUiTopgmt9" target="_blank" rel="noopener"><span data-ic="pin"></span> Ver no mapa</a>
+              <a class="btn btn-primary btn-sm" href="contato.html#endereco"><span data-ic="rota"></span> Como chegar</a>
             </div>
             <p class="copy-ok" id="end-home" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ VERSÍCULO DO DIA · MENSAGENS NO YOUTUBE · FALE COM A IGREJA ═══════════════ -->
+    <section class="sec" aria-label="Versículo do dia, vídeos e contato">
+      <div class="container">
+        <div class="trio">
+          <article class="trio-card">
+            <h2 class="sec-title">Versículo <strong>do Dia</strong></h2>
+            <!-- Muda sozinho a cada dia do ano. ✏️ A lista dos 366 dias fica em tools/biblia/versiculos-do-dia.txt -->
+            <blockquote class="versiculo">
+              <p data-versiculo-texto>O Senhor é o meu pastor. Ele me dá tudo de que preciso!</p>
+              <cite data-versiculo-ref>Salmos 23:1</cite>
+              <small class="versiculo-traducao" data-versiculo-traducao>Nova Bíblia Viva</small>
+            </blockquote>
+            <a class="btn btn-primary" href="biblia.html" data-versiculo-link>Ler a Bíblia</a>
+          </article>
+
+          <article class="trio-card trio-azul">
+            <h2 class="sec-title">Mensagens <strong>no YouTube</strong></h2>
+            <p>Novas mensagens toda semana nos canais dos nossos pastores.</p>
+            <div class="canais">
+              <a class="canal" href="https://www.youtube.com/@PastorDiegoCotrim" target="_blank" rel="noopener">
+                <img src="assets/fotos/pastor-diego-p.jpg" alt="" width="112" height="112" loading="lazy"><span>Pr. Diego Cotrim<small>Canal no YouTube</small></span><span data-ic="arrow"></span>
+              </a>
+              <a class="canal" href="https://www.youtube.com/@Pastoracarolinacotrim" target="_blank" rel="noopener">
+                <img src="assets/fotos/pastora-carolina-p.jpg" alt="" width="112" height="112" loading="lazy"><span>Pra. Carolina Cotrim<small>Canal no YouTube</small></span><span data-ic="arrow"></span>
+              </a>
+            </div>
+            <a class="btn btn-primary" href="sermoes.html">Ver as mensagens</a>
+          </article>
+
+          <article class="trio-card fale">
+            <h2 class="sec-title">Fale <strong>com a Igreja</strong></h2>
+            <p>Quer conversar, tirar uma dúvida ou deixar um pedido de oração? Escreva para o WhatsApp da igreja.</p>
+            <p class="forte">Você não precisa caminhar sozinho.</p>
+            <a class="btn btn-primary" data-bind="wa:contato.whatsappUrl" data-wa-text="Olá! Vim pelo site e gostaria de conversar." href="https://wa.me/5511940648697" target="_blank" rel="noopener"><span data-ic="whatsapp"></span> Chamar no WhatsApp</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ DEPOIMENTOS ═══════════════ -->
+    <section class="sec" id="depoimentos" aria-labelledby="t-depoimentos">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-title" id="t-depoimentos">Depoimentos <strong>da Nossa Família</strong></h2>
+          <div class="sec-acoes">
+            <a class="sec-link" href="https://www.instagram.com/igrejajardim_cristao/" target="_blank" rel="noopener">Mais no Instagram <span data-ic="arrow"></span></a>
+            <div class="rail-nav" data-rail-nav="trilho-depoimentos"></div>
+          </div>
+        </div>
+        <!-- ✏️ EDITE: para trocar/adicionar, copie um bloco <figure class="testi"> e coloque a foto em assets/depoimentos/ -->
+        <div class="rail" id="trilho-depoimentos" tabindex="0" role="region" aria-label="Depoimentos — deslize para o lado para ver todos">
+          <figure class="testi">
+            <blockquote>No Jardim Cristão, eu sinto intimidade com Deus e aqui ativei minha verdadeira identidade cristã.</blockquote>
+            <figcaption><img src="assets/depoimentos/larissa-souto.jpg" alt="Foto de Larissa Souto" width="280" height="280" loading="lazy"><span><strong>Larissa Souto</strong>Consultora no Mercado de Moda</span></figcaption>
+          </figure>
+          <figure class="testi">
+            <blockquote>Estar no Jardim Cristão é sentir a presença de Deus. É sentir paz, se reconectar com o céu e saber que Deus está sempre conosco.</blockquote>
+            <figcaption><img src="assets/depoimentos/ariane-noleto.jpg" alt="Foto de Ariane Noleto" width="280" height="280" loading="lazy"><span><strong>Ariane Noleto</strong>Estudante de Fonoaudiologia</span></figcaption>
+          </figure>
+          <figure class="testi">
+            <blockquote>No Jardim Cristão tenho o privilégio de reconciliar minha espiritualidade e servir a Deus com o amor de Cristo.</blockquote>
+            <figcaption><img src="assets/depoimentos/silvio-vieira.jpg" alt="Foto de Silvio Vieira" width="280" height="280" loading="lazy"><span><strong>Silvio Vieira</strong>Gestor de Pessoas</span></figcaption>
+          </figure>
+          <figure class="testi">
+            <blockquote>O Ministério Jardim Cristão representa para mim uma “Betel”. Uma igreja onde sinto amor, alegria e paz. Um lugar de caridade, união, fé e salvação.</blockquote>
+            <figcaption><img src="assets/depoimentos/silvio-iurk.jpg" alt="Foto de Silvio Iurk" width="280" height="280" loading="lazy"><span><strong>Silvio Iurk</strong>Empresário</span></figcaption>
+          </figure>
+          <figure class="testi">
+            <blockquote>Estar no Jardim Cristão significa sentir a presença do Senhor Espírito Santo falando conosco a todo momento, alimentando nossa alma com quem nos deu a vida!</blockquote>
+            <figcaption><img src="assets/depoimentos/frances-chiochetta.jpg" alt="Foto de Frances Chiochetta" width="280" height="280" loading="lazy"><span><strong>Frances Chiochetta</strong>Executiva</span></figcaption>
+          </figure>
+          <figure class="testi">
+            <blockquote>O Jardim Cristão é lugar de luz e verdade com base na Palavra de Deus. Um lugar onde encontramos consolo do Espírito Santo.</blockquote>
+            <figcaption><img src="assets/depoimentos/ricardo-mekitarian.jpg" alt="Foto de Ricardo Mekitarian" width="280" height="280" loading="lazy"><span><strong>Ricardo Mekitarian</strong>Arquiteto</span></figcaption>
+          </figure>
+          <figure class="testi">
+            <blockquote>O Jardim Cristão representa uma oportunidade de crescimento em todos os níveis, a partir do momento em que me entendo como um instrumento, por meio do qual o Senhor Jesus opera entre nós aqui na Terra.</blockquote>
+            <figcaption><img src="assets/depoimentos/rita-sousa.jpg" alt="Foto de Rita Sousa" width="280" height="280" loading="lazy"><span><strong>Rita Sousa</strong>Profissional de Vendas</span></figcaption>
+          </figure>
+          <figure class="testi">
+            <blockquote>O Jardim Cristão é meu lugar de paz, onde tonifico a musculatura da minha fé e da minha alma. É Betel, a casa do meu Pai, que me ama e não esquece de mim.</blockquote>
+            <figcaption><img src="assets/depoimentos/lena-geis.jpg" alt="Foto de Lena Geis" width="280" height="280" loading="lazy"><span><strong>Lena Geis</strong>Coordenadora Operacional</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ CHAMADA FINAL ═══════════════ -->
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-inner">
+          <div>
+            <h2>Pronto para dar o primeiro passo?</h2>
+            <p>Venha a um culto ou mande um “oi” no WhatsApp. Será uma alegria receber você.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-lg" href="contato.html#visita">Planeje sua visita</a>
+            <a class="btn btn-outline-light btn-lg" data-bind="wa:contato.whatsappUrl" data-wa-text="Olá! Vim pelo site da Igreja Jardim Cristão." href="https://wa.me/5511940648697" target="_blank" rel="noopener">Chamar no WhatsApp</a>
           </div>
         </div>
       </div>

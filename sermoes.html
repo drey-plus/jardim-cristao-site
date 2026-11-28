@@ -31,18 +31,44 @@
     <!-- Os vídeos desta página entram sozinhos a partir de assets/videos-data.js.
          Para trazer os mais novos do YouTube:  python3 tools/atualizar-videos.py  -->
 
-<!-- VÍDEOS CURTOS DO PASTOR -->
-    <section class="sec" aria-labelledby="t-curtos-pastor">
+    <!-- ASSISTIR AQUI -->
+    <section class="sec" aria-labelledby="t-recente">
       <div class="container">
         <div class="sec-head">
-          <h2 class="sec-title" id="t-curtos-pastor">Palavras <strong>do Pr. Diego Cotrim</strong></h2>
-          <div class="sec-acoes">
-            <a class="sec-link" href="https://www.youtube.com/@PastorDiegoCotrim/shorts" target="_blank" rel="noopener">Abrir o canal <span data-ic="arrow"></span></a>
-            <div class="rail-nav" data-rail-nav="trilho-curtos-pastor"></div>
+          <h2 class="sec-title" id="t-recente">Mensagens <strong>mais Recentes</strong></h2>
+          <a class="sec-link" href="https://www.youtube.com/@PastorDiegoCotrim/videos" target="_blank" rel="noopener">Abrir o canal no YouTube <span data-ic="arrow"></span></a>
+        </div>
+        <div class="assistir">
+          <div>
+            <!-- O vídeo só é carregado do YouTube depois que a pessoa toca no botão -->
+            <div class="player" data-embed="youtube" data-embed-titulo="Mensagens do Pr. Diego Cotrim no YouTube" data-embed-fora="https://www.youtube.com/@PastorDiegoCotrim/videos">
+              <img data-video-capa src="assets/fotos/altar-900.jpg" alt="" width="960" height="540">
+              <div class="player-corpo">
+                <button class="player-botao" type="button" data-embed-abrir aria-label="Assistir aqui às mensagens mais recentes"><span data-ic="tocar"></span></button>
+                <strong>Assistir aqui</strong>
+                <small>Ao tocar, o vídeo é carregado do YouTube.</small>
+              </div>
+            </div>
+            <p class="legenda">Se o vídeo não abrir aqui, <a href="https://www.youtube.com/@PastorDiegoCotrim/videos" target="_blank" rel="noopener">assista direto no YouTube</a>.</p>
+          </div>
+          <div class="v-lista" data-videos="lista" data-de="0" data-n="4">
+            <p style="margin:18px 0">Veja as mensagens mais recentes no <a href="https://www.youtube.com/@PastorDiegoCotrim/videos" target="_blank" rel="noopener">canal do Pr. Diego Cotrim</a>.</p>
           </div>
         </div>
-        <div class="rail" id="trilho-curtos-pastor" tabindex="0" role="region" aria-label="Vídeos curtos — deslize para o lado para ver todos" data-videos="curtos-pastor" data-n="6">
-          <p class="v-vazio">Os vídeos curtos ficam no <a href="https://www.youtube.com/@PastorDiegoCotrim/shorts" target="_blank" rel="noopener">canal do Pr. Diego Cotrim no YouTube</a>.</p>
+      </div>
+    </section>
+
+    <!-- TODAS AS MENSAGENS -->
+    <section class="sec" aria-labelledby="t-todas">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-title" id="t-todas">Pregações <strong>do Pr. Diego Cotrim</strong></h2>
+        </div>
+        <div class="grid grid-3" data-videos="grade" data-de="0" data-n="6">
+          <p class="v-vazio">As pregações ficam no <a href="https://www.youtube.com/@PastorDiegoCotrim/videos" target="_blank" rel="noopener">canal do Pr. Diego Cotrim no YouTube</a>.</p>
+        </div>
+        <div class="acoes centro">
+          <a class="btn btn-primary btn-lg" href="https://www.youtube.com/@PastorDiegoCotrim/videos" target="_blank" rel="noopener">Ver todas as mensagens no YouTube</a>
         </div>
       </div>
     </section>
@@ -70,17 +96,17 @@
           <h2 class="sec-title" id="t-canais">Nossos <strong>Canais</strong></h2>
         </div>
         <div class="grid grid-3">
-          <!-- ✏️ As frases são a descrição que cada pastor escreveu no próprio canal -->
+          <!-- ✏️ As frases entre aspas são a descrição que cada pastor escreveu no próprio canal -->
           <article class="card">
             <div class="icon-orb"><span data-ic="youtube"></span></div>
             <h3>Canal do Pr. Diego Cotrim</h3>
-            <p>Aqui você encontra uma palavra para atravessar os dias difíceis. Novos vídeos toda semana.</p>
+            <p>“Aqui você encontra uma palavra para atravessar os dias difíceis. Novos vídeos toda semana.”</p>
             <p><a class="link-more" href="https://www.youtube.com/@PastorDiegoCotrim" target="_blank" rel="noopener">Abrir o canal <span data-ic="arrow"></span></a></p>
           </article>
           <article class="card">
             <div class="icon-orb icon-orb--coral"><span data-ic="youtube"></span></div>
             <h3>Canal da Pra. Carolina Cotrim</h3>
-            <p>Ativando identidade e propósito em mulheres.</p>
+            <p>“Ativando identidade e propósito em mulheres.”</p>
             <p><a class="link-more" href="https://www.youtube.com/@Pastoracarolinacotrim" target="_blank" rel="noopener">Abrir o canal <span data-ic="arrow"></span></a></p>
           </article>
           <article class="card">

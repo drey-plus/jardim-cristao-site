@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bíblia — Igreja Evangélica Jardim Cristão | Leia a Bíblia online</title>
+  <meta name="description" content="Leia a Bíblia online no site da Igreja Evangélica Jardim Cristão: escolha o livro, o capítulo e a tradução, aumente a letra e compartilhe versículos. Veja também o mesmo capítulo em outras traduções no YouVersion.">
+  <meta name="theme-color" content="#0A2240">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/site-data.js" defer></script>
+  <script src="assets/biblia/indice.js" defer></script>
+  <script src="assets/biblia.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header" id="site-header" data-active="biblia"></header>
+
+    <main id="conteudo">
+    <section class="page-hero">
+      <div class="container">
+        <p class="crumbs"><a href="index.html">Início</a><span class="sep">›</span>Bíblia</p>
+        <!-- ✏️ EDITE: título e introdução da página -->
+        <h1>A Palavra, todos os dias</h1>
+        <p class="lede">Leia a Bíblia aqui mesmo, sem sair do site. Escolha o livro, o capítulo e a tradução, e toque nos versículos para copiar ou enviar a alguém.</p>
+      </div>
+    </section>
+
+    <!-- LEITOR — o texto entra sozinho (assets/biblia.js); as traduções guardadas no site ficam em assets/biblia/ -->
+    <section class="sec" aria-labelledby="biblia-titulo">
+      <div class="container biblia">
+        <div class="biblia-barra" id="biblia-barra" hidden>
+          <label class="biblia-campo"><span>Livro</span><select id="biblia-livro"></select></label>
+          <label class="biblia-campo biblia-campo--curto"><span>Capítulo</span><select id="biblia-capitulo"></select></label>
+          <label class="biblia-campo biblia-campo--largo"><span>Tradução</span><select id="biblia-traducao"></select></label>
+          <div class="biblia-letra" role="group" aria-label="Tamanho da letra">
+            <button type="button" id="biblia-menor" aria-label="Diminuir a letra">A−</button>
+            <button type="button" id="biblia-maior" aria-label="Aumentar a letra">A+</button>
+          </div>
+        </div>
+        <form class="biblia-ir" id="biblia-ir" hidden>
+          <label for="biblia-ir-campo">Ir direto para</label>
+          <input id="biblia-ir-campo" type="text" inputmode="text" autocomplete="off" placeholder="ex.: João 3:16">
+          <button class="btn btn-ghost" type="submit">Ir</button>
+          <span class="biblia-ir-aviso" id="biblia-ir-aviso" role="status"></span>
+        </form>
+
+        <h2 class="biblia-titulo" id="biblia-titulo" tabindex="-1">Bíblia</h2>
+        <article class="biblia-texto" id="biblia-texto" aria-live="polite">
+          <p class="biblia-aviso">O texto da Bíblia aparece aqui em instantes. Se não aparecer, o navegador pode estar com os recursos da página desligados.</p>
+          <p class="biblia-aviso"><a class="btn btn-ghost" href="https://www.bible.com/pt/bible" target="_blank" rel="noopener">Ler a Bíblia no YouVersion</a></p>
+        </article>
+        <div class="biblia-passos" id="biblia-passos" hidden>
+          <button class="btn btn-ghost" type="button" id="biblia-anterior"><span data-ic="esq"></span> Capítulo anterior</button>
+          <button class="btn btn-ghost" type="button" id="biblia-proximo">Próximo capítulo <span data-ic="dir"></span></button>
+        </div>
+        <p class="biblia-credito" id="biblia-credito"></p>
+
+        <!-- aparece quando a pessoa toca em um ou mais versículos -->
+        <div class="biblia-acoes" id="biblia-acoes" role="region" aria-label="Versículos escolhidos" hidden>
+          <strong id="biblia-acoes-onde"></strong>
+          <button class="btn btn-primary" type="button" id="biblia-copiar">Copiar</button>
+          <button class="btn btn-ghost" type="button" id="biblia-enviar">Compartilhar</button>
+          <button class="biblia-fechar" type="button" id="biblia-limpar" aria-label="Desmarcar os versículos"><span data-ic="close"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTRAS TRADUÇÕES — abrem o mesmo capítulo no YouVersion, em outra aba -->
+    <section class="sec band band-white" id="outras-traducoes" aria-labelledby="t-outras">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-title" id="t-outras">Outras <strong>traduções</strong></h2>
+        </div>
+        <!-- ✏️ EDITE: explicação. A lista de traduções fica em tools/biblia/montar-biblia.py (YOUVERSION) -->
+        <p class="biblia-explica">Prefere outra tradução? Abra <strong id="biblia-outras-onde">este capítulo</strong> no YouVersion, o aplicativo da Bíblia, na tradução que você costuma ler. O YouVersion abre em outra aba, e o site da igreja continua aberto aqui.</p>
+        <ul class="biblia-outras" id="biblia-outras">
+          <li><a href="https://www.bible.com/pt/bible" target="_blank" rel="noopener">Abrir a Bíblia no YouVersion</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SOBRE AS TRADUÇÕES -->
+    <section class="sec" aria-labelledby="t-sobre-traducoes">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-title" id="t-sobre-traducoes">Sobre as <strong>traduções</strong></h2>
+        </div>
+        <!-- ✏️ EDITE: texto de apresentação. Os créditos de cada tradução vêm de tools/biblia/montar-biblia.py e aparecem abaixo do texto bíblico -->
+        <div class="prose biblia-sobre">
+          <p>As traduções que abrem dentro do site são de uso livre: os responsáveis por elas autorizam a leitura, a cópia e a distribuição, desde que o crédito seja mantido. A <strong>Nova Bíblia Viva</strong> traz a Bíblia inteira em linguagem simples, e a <strong>Bíblia Livre Para Todos</strong> traz o Novo Testamento em linguagem atual. O crédito e a licença de cada uma aparecem logo abaixo do texto.</p>
+          <p>As demais traduções em português, como a Almeida, a NVI e a NTLH, pertencem às suas editoras. Por isso elas não ficam guardadas aqui: o site abre o capítulo no YouVersion, que tem a autorização de cada editora.</p>
+          <p>A leitura da Bíblia caminha junto com a vida na igreja. Se quiser conversar sobre o que leu, <a href="contato.html">fale com a gente</a> ou <a href="eventos.html">venha a um dos nossos cultos</a>.</p>
+        </div>
+      </div>
+    </section>
+    </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>
