@@ -119,14 +119,20 @@
           </div>
         </div>
 
-        <!-- Os dois cartões abaixo mostram sozinhos o vídeo mais recente de cada canal (assets/videos-data.js) -->
-        <div class="lado">
-          <a class="tile" data-videos="tile-pastor" href="https://www.youtube.com/@PastorDiegoCotrim" target="_blank" rel="noopener">
-            <span class="tile-body"><span class="tag">Pr. Diego Cotrim</span><span class="tile-title">Assista às mensagens no YouTube</span></span>
-          </a>
-          <a class="tile tile--alto" data-videos="tile-pastora" href="https://www.youtube.com/@Pastoracarolinacotrim" target="_blank" rel="noopener">
-            <span class="tile-body"><span class="tag">Pra. Carolina Cotrim</span><span class="tile-title">Assista às mensagens no YouTube</span></span>
-          </a>
+        <!-- Título das mensagens + os dois cartões (o vídeo mais recente de cada canal, vindo de assets/videos-data.js) -->
+        <div class="destaques-lado">
+          <div class="sec-head sec-head--lado">
+            <h2 class="sec-title" id="t-mensagens">Mensagens <strong>em Destaque</strong></h2>
+            <a class="sec-link" href="sermoes.html">Ver todas as mensagens <span data-ic="seta"></span></a>
+          </div>
+          <div class="lado">
+            <a class="tile" data-videos="tile-pastor" href="https://www.youtube.com/@PastorDiegoCotrim" target="_blank" rel="noopener">
+              <span class="tile-body"><span class="tag">Pr. Diego Cotrim</span><span class="tile-title">Assista às mensagens no YouTube</span></span>
+            </a>
+            <a class="tile tile--alto" data-videos="tile-pastora" href="https://www.youtube.com/@Pastoracarolinacotrim" target="_blank" rel="noopener">
+              <span class="tile-body"><span class="tag">Pra. Carolina Cotrim</span><span class="tile-title">Assista às mensagens no YouTube</span></span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -145,21 +151,11 @@
       </div>
     </section>
 
-    <!-- ═══════════════ MENSAGENS EM DESTAQUE + DÍZIMOS E OFERTAS ═══════════════ -->
-    <section class="sec" aria-labelledby="t-mensagens">
+    <!-- ═══════════════ DÍZIMOS E OFERTAS ═══════════════
+         As mensagens da home ficaram nos dois cartões dos canais (seção de destaques, no topo). -->
+    <section class="sec" aria-labelledby="t-ofertas">
       <div class="container">
-        <div class="sec-head">
-          <h2 class="sec-title" id="t-mensagens">Mensagens <strong>em Destaque</strong></h2>
-          <a class="sec-link" href="sermoes.html">Ver todas as mensagens <span data-ic="seta"></span></a>
-        </div>
-        <div class="dest-row">
-          <!-- Os vídeos entram sozinhos a partir de assets/videos-data.js. Para atualizar: python3 tools/atualizar-videos.py -->
-          <div class="v-destaque" data-videos="destaque">
-            <p class="v-vazio">As mensagens do Pr. Diego Cotrim ficam no <a href="https://www.youtube.com/@PastorDiegoCotrim" target="_blank" rel="noopener">canal dele no YouTube</a>.</p>
-          </div>
-          <div class="v-lista" data-videos="lista" data-de="1" data-n="3">
-            <p style="margin:18px 0">Veja as mensagens mais recentes no <a href="https://www.youtube.com/@PastorDiegoCotrim/videos" target="_blank" rel="noopener">YouTube</a>.</p>
-          </div>
+        <div class="ofertas-sozinha">
           <aside class="ofertas-card" aria-labelledby="t-ofertas">
             <span data-ic="oferta"></span>
             <h3 id="t-ofertas">Dízimos e Ofertas</h3>

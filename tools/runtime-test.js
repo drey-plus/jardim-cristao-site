@@ -251,12 +251,24 @@ async function testarVideosSempreEmDia() {
       "a quantidade de cartões de mensagem continua a mesma (" + linksMensagens(t.d).length + ") e o mais antigo sai");
     const capas = [...t.d.querySelectorAll("[data-videos] img, img[data-video-capa]")];
     const novas = capas.filter(i => /NOVO_/.test(decodeURIComponent(i.getAttribute("src")))), velhas = capas.filter(i => !novas.includes(i));
-    assert(novas.length >= 2 && novas.every(i => naVercel(i.getAttribute("src")) && naVercel(i.getAttribute("data-reserva"))),
-      "capas dos vídeos novos: vêm pelo próprio site, só com o que vercel.json libera (" + novas.length + ", cada uma com reserva)");
-    assert(velhas.length >= Math.min(3, Math.max(1, visiveisNaCopia.length - 1)) && velhas.every(i => !i.hasAttribute("data-reserva") && fs.existsSync(path.join(ROOT, i.getAttribute("src")))), "vídeos que já estavam na cópia: capas gravadas no site (" + velhas.length + ")");
     const cartoes = [...t.d.querySelectorAll("a.v-card")];
-    assert(cartoes.every(c => /NOVO_VIDEO1/.test(c.getAttribute("href")) ? !c.querySelector(".v-dur") : !!c.querySelector(".v-dur")), "o vídeo novo aparece sem a duração; os outros continuam com ela");
-    assert(/Vídeo que acabou de sair/.test(t.d.querySelector("[data-videos]").parentNode.parentNode.textContent + t.d.body.textContent) && !/outro nome/.test(t.d.body.textContent), "o título novo aparece; o nome do canal continua sendo o do site");
+    if (novas.length) assert(novas.every(i => naVercel(i.getAttribute("src")) && naVercel(i.getAttribute("data-reserva"))),
+      "capas dos vídeos novos: vêm pelo próprio site, só com o que vercel.json libera (" + novas.length + ", cada uma com reserva)");
+    if (cartoes.length) {
+      assert(cartoes.every(c => /NOVO_VIDEO1/.test(c.getAttribute("href")) ? !c.querySelector(".v-dur") : !!c.querySelector(".v-dur")), "o vídeo novo aparece sem a duração; os outros continuam com ela");
+      assert(velhas.length >= 3 && velhas.every(i => !i.hasAttribute("data-reserva") && fs.existsSync(path.join(ROOT, i.getAttribute("src")))), "vídeos que já estavam na cópia: capas gravadas no site (" + velhas.length + ")");
+      assert(/Vídeo que acabou de sair/.test(t.d.body.textContent), "o título novo aparece no cartão");
+    } else {
+      /* home sem cartões de vídeo: quem muda são os dois cartões dos canais */
+      const doPastor = t.d.querySelector('[data-videos="tile-pastor"]'), daPastora = t.d.querySelector('[data-videos="tile-pastora"]');
+      if (doPastor) assert(doPastor.getAttribute("href") === "https://www.youtube.com/watch?v=NOVO_VIDEO1" &&
+        /NOVO_VIDEO1/.test(decodeURIComponent((doPastor.querySelector("img") || {}).src || "")),
+        "o cartão do Pr. Diego na home passa a mostrar (e abrir) o vídeo novo");
+      if (daPastora) assert(daPastora.getAttribute("href") === "https://www.youtube.com/shorts/NOVO_CURTO1",
+        "o cartão da Pra. Carolina na home passa a mostrar o vídeo curto novo");
+      assert(velhas.every(i => fs.existsSync(path.join(ROOT, i.getAttribute("src")))), "capas que vêm da cópia continuam gravadas no site (" + velhas.length + ")");
+    }
+    assert(!/outro nome/.test(t.d.body.textContent), "o nome do canal continua sendo o do site");
     const guardado = JSON.parse(t.w.localStorage.getItem("jc-videos") || "null");
     assert(guardado && guardado.geradoEm === nova.geradoEm && guardado.pastor.videos[0].id === "NOVO_VIDEO1", "a lista nova fica guardada no aparelho para a próxima visita");
     const player = t.d.querySelector('[data-embed="youtube"]');
@@ -268,19 +280,23 @@ async function testarVideosSempreEmDia() {
 
     // 2) capa que não carrega
     const comReserva = novas.find(i => !i.hasAttribute("data-video-capa") && i.getAttribute("data-reserva") !== i.getAttribute("src"));
-    const reserva = comReserva.getAttribute("data-reserva");
-    comReserva.dispatchEvent(new t.w.Event("error"));
-    const trocou = comReserva.getAttribute("src") === reserva && !comReserva.hasAttribute("data-reserva");
-    comReserva.dispatchEvent(new t.w.Event("error"));
-    assert(trocou && comReserva.style.visibility === "hidden", "capa que não carrega: tenta a de reserva; se ela também falhar, some só a imagem");
+    if (comReserva) {
+      const reserva = comReserva.getAttribute("data-reserva");
+      comReserva.dispatchEvent(new t.w.Event("error"));
+      const trocou = comReserva.getAttribute("src") === reserva && !comReserva.hasAttribute("data-reserva");
+      comReserva.dispatchEvent(new t.w.Event("error"));
+      assert(trocou && comReserva.style.visibility === "hidden", "capa que não carrega: tenta a de reserva; se ela também falhar, some só a imagem");
+    }
     const cartaz = t.d.querySelector("img[data-video-capa]");
     if (cartaz) {
       cartaz.dispatchEvent(new t.w.Event("error")); cartaz.dispatchEvent(new t.w.Event("error"));
       assert(cartaz.getAttribute("src") === base.w.document.querySelector("img[data-video-capa]").getAttribute("data-capa-da-pagina") && fs.existsSync(path.join(ROOT, cartaz.getAttribute("src"))), "capa do player que não carrega: volta a foto que já estava na página");
     }
     const local = velhas.find(i => !i.hasAttribute("data-video-capa"));
-    local.dispatchEvent(new t.w.Event("error"));
-    assert(local.style.visibility !== "hidden", "imagens gravadas no site não são escondidas por esse cuidado");
+    if (local) {
+      local.dispatchEvent(new t.w.Event("error"));
+      assert(local.style.visibility !== "hidden", "imagens gravadas no site não são escondidas por esse cuidado");
+    }
 
     // 3) quando não há resposta boa, tudo fica como estava
     const quietos = [
@@ -337,7 +353,7 @@ async function testarVideosSempreEmDia() {
 
 /* Assistir aqui: o cartão abre o vídeo por cima da página, sem sair do site */
 async function testarAssistirAqui() {
-  for (const { page, seletor } of [{ page: "index.html", seletor: "a.v-card" }, { page: "sermoes.html", seletor: "a.v-short" }]) {
+  for (const { page, seletor } of [{ page: "sermoes.html", seletor: "a.v-short" }]) {
     console.log("▶ " + page + " — assistir aqui");
     const { w, d, errors } = await abrirComVideos(page);
     const clicar = (el, extra) => {

@@ -75,7 +75,7 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
    - O botão “Assistir aqui” da página Mensagens sempre abre o vídeo mais novo do canal — ou,
      se houver vídeos na lista `videosOcultos`, o mais novo que ficou no site.
    - **Assistir sem sair do site**: um toque em qualquer cartão de vídeo (mensagem, lista,
-     destaque ou vídeo curto) abre o vídeo numa janela por cima da página, no
+     ou vídeo curto) abre o vídeo numa janela por cima da página, no
      `youtube-nocookie`. Nada é carregado do YouTube antes do toque, então a página continua
      leve; ao fechar (X ou Esc), o vídeo para e o foco volta para o cartão. O cartão continua
      sendo um link de verdade: com Ctrl/Cmd, com o botão do meio ou sem o programa, o YouTube
@@ -94,7 +94,10 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
      vídeos ao lado dele saiu a pedido da igreja; para voltar, o bloco
      `<div class="v-lista" data-videos="lista" data-de="0" data-n="6">` está no histórico
      do git e a div do player perde a classe `assistir--video`). A página **inicial** mostra
-     o destaque + 3 na seção de mensagens.
+     as mensagens em **dois cartões** — um do canal do Pr. Diego (o vídeo mais recente) e um da
+     Pra. Carolina (o vídeo curto mais recente) —, com o título “Mensagens em Destaque” e o
+     link “Ver todas as mensagens” logo acima deles, dentro da seção de destaques. O cartão de
+     Dízimos e Ofertas fica sozinho na seção seguinte, com o mesmo desenho de antes.
    - **Para tirar um vídeo do site** (sem apagar nada do canal): cole o código dele em
      `videosOcultos`, em `assets/site-data.js` — é o trecho depois de `watch?v=` no endereço
      do vídeo. O vídeo some dos cartões, do destaque e do player, tanto na lista que vem do
