@@ -99,7 +99,9 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
      mais recente, com o título dele). Não há título de seção em cima deles — a página Mensagens
      é que reúne os vídeos. A home **não** tem mais o cartão de Dízimos e Ofertas: quem quiser
      contribuir vai pela aba “Dízimos e Ofertas” (a chave PIX e o QR estão lá). Na Agenda, os
-     botões embaixo dos cultos são **Ver no mapa** e **Copiar endereço**.
+     botões embaixo dos cultos são **Ver no mapa** e **Copiar endereço**. No cartão “Nosso
+     Endereço” (foto do altar), os botões são **Como chegar** (abre o Google Maps) e
+     **Copiar endereço** — não há mais o rótulo “Como chegar” solto acima deles.
    - **Para tirar um vídeo do site** (sem apagar nada do canal): cole o código dele em
      `videosOcultos`, em `assets/site-data.js` — é o trecho depois de `watch?v=` no endereço
      do vídeo. O vídeo some dos cartões, do destaque e do player, tanto na lista que vem do

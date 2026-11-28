@@ -409,10 +409,7 @@ a.card:hover{transform:translateY(-4px);box-shadow:var(--sombra-forte)}
 .endereco-capa-corpo{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:38px 40px}
 .endereco-capa-corpo h3{font-size:23px;font-weight:800;margin:8px 0 2px;color:#fff}
 .endereco-capa-corpo address{font-style:normal;font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.9)}
-.endereco-como{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-weight:800;font-size:15px;color:#fff}
-.endereco-como-ic{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff}
-.endereco-como-ic .ic svg{width:18px;height:18px}
-.endereco-capa .acoes{margin-top:14px;gap:12px}
+.endereco-capa .acoes{margin-top:20px;gap:12px}
 .endereco-capa .btn-primary{background:#fff;color:var(--titulo);box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .endereco-capa .btn-primary:hover{background:var(--azul-50);color:var(--safira)}
 .endereco-capa .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
