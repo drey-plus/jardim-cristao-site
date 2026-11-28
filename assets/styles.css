@@ -402,14 +402,22 @@ a.card:hover{transform:translateY(-4px);box-shadow:var(--sombra-forte)}
 .app-hint{font-size:13px;color:rgba(255,255,255,.78);max-width:250px;margin:0}
 
 /* --- Endereço --- */
-.endereco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff;border-radius:var(--raio-g);overflow:hidden;box-shadow:var(--sombra)}
-.endereco-foto{position:relative;min-height:320px;background:var(--azul-800)}
-.endereco-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.endereco-corpo{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:34px 38px}
-.endereco-corpo .local{color:var(--suave);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0}
-.endereco-corpo h3{font-size:22px;font-weight:800;margin:0 0 4px}
-.endereco-corpo address{font-style:normal;font-size:15.5px;line-height:1.6;color:var(--texto)}
-.endereco-corpo .acoes{margin-top:16px}
+/* Nosso Endereço (página inicial): a foto do altar como fundo e os dados por cima */
+.endereco-capa{position:relative;display:flex;align-items:flex-end;min-height:430px;border-radius:var(--raio-g);overflow:hidden;background:var(--azul-900);box-shadow:var(--sombra-forte);color:#fff}
+.endereco-capa-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.endereco-capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,26,54,.16) 0%,rgba(6,26,54,.52) 45%,rgba(6,26,54,.9) 100%)}
+.endereco-capa-corpo{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:38px 40px}
+.endereco-capa-corpo h3{font-size:23px;font-weight:800;margin:8px 0 2px;color:#fff}
+.endereco-capa-corpo address{font-style:normal;font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.9)}
+.endereco-como{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-weight:800;font-size:15px;color:#fff}
+.endereco-como-ic{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff}
+.endereco-como-ic .ic svg{width:18px;height:18px}
+.endereco-capa .acoes{margin-top:14px;gap:12px}
+.endereco-capa .btn-primary{background:#fff;color:var(--titulo);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.endereco-capa .btn-primary:hover{background:var(--azul-50);color:var(--safira)}
+.endereco-capa .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.endereco-capa .btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff;border-color:#fff}
+.endereco-capa .copy-ok{color:#fff}
 .copy-ok{color:var(--folha-escura);font-weight:700;font-size:13.5px;min-height:1.5em;margin:8px 0 0}
 
 /* --- Versículo do dia · Mensagens · Fale com a igreja --- */
@@ -722,9 +730,8 @@ main > .sec:last-child,.pagina > .sec:last-child{padding-bottom:64px} /* página
   .pastor-foto{width:104px;height:104px;border-radius:18px}
   .app-band{grid-template-columns:1fr;padding:28px 24px;border-radius:var(--raio)}
   .app-band img.app-ic{width:76px;height:76px;border-radius:20px}
-  .endereco{grid-template-columns:1fr;border-radius:var(--raio)}
-  .endereco-foto{min-height:210px}
-  .endereco-corpo{padding:24px 22px 26px}
+  .endereco-capa{min-height:360px;border-radius:var(--raio)}
+  .endereco-capa-corpo{padding:26px 22px 28px}
   .trio{grid-template-columns:1fr;gap:16px}
   .trio-card{padding:26px 22px 28px;border-radius:var(--raio)}
   .rail{margin:0 -18px;padding-inline:18px;scroll-padding-inline:18px;gap:14px}

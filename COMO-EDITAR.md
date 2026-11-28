@@ -12,7 +12,7 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
 | Arquivo | O que controla |
 |---|---|
 | `assets/site-data.js` | **Painel principal**: nome da igreja, telefone/WhatsApp, endereço, redes sociais, menu, **horários dos cultos** e a lista do **versículo do dia**. Mudou aqui → mudou em TODAS as páginas. |
-| `index.html` | Página inicial: carrossel de destaques, mensagens, agenda semanal, quem somos, ação social, pastores, endereço, versículo do dia, depoimentos |
+| `index.html` | Página inicial: carrossel de destaques, os dois cartões dos canais, agenda semanal, quem somos, ação social, pastores, app, endereço, versículo do dia |
 | `sobre.html` | **Confissão de Fé** (visão teológica, missão, visão, valores e os 12 artigos — texto oficial), história, liderança e dados de registro (CNPJ etc.) |
 | `sermoes.html` | Mensagens: os vídeos dos canais dos pastores no YouTube |
 | `eventos.html` | Agenda: cultos da semana e encontros mensais |
@@ -139,9 +139,11 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
    “Copiar”. O QR Code é `assets/qr-pix.png`. Teste uma transferência pequena antes de divulgar!
 
 10. **Depoimentos**
-    → `index.html` (seção `#depoimentos`) e `sobre.html`: copie um bloco
+    → `sobre.html` e `testemunhos.html`: copie um bloco
     `<figure class="testi">…</figure>`, troque texto, nome, profissão e a foto
-    (salve em `assets/depoimentos/`, quadrada, ~280×280 px).
+    (salve em `assets/depoimentos/`, quadrada, ~280×280 px). A página inicial
+    não tem mais a seção de depoimentos: o link “Ver todos os depoimentos” do
+    `sobre.html` leva para `testemunhos.html`.
 
 11. **Menu com ícones** → `assets/site-data.js`, lista `nav` (nome, página e desenho de cada item).
 
@@ -354,8 +356,8 @@ linha de qualquer citação diferente de `sobre.html`.
 - Quando um texto de exemplo for confirmado pela igreja, tire-o da lista
   `SUGESTOES` (e, se for o caso, acrescente em `DADOS_REAIS`) no começo do
   arquivo `tools/previa-pdf/gerar_pdf.py` — é essa lista que aparece na página 3 do PDF.
-- No PDF, o carrossel e os depoimentos aparecem inteiros (um item abaixo do outro),
-  para a liderança ver todo o conteúdo.
+- No PDF, o carrossel e os depoimentos do `sobre.html` aparecem inteiros (um item abaixo
+  do outro), para a liderança ver todo o conteúdo.
 - O Google Drive **não abre sites**, só guarda arquivos: por isso o que vai para
   o Drive é este PDF. Para um link navegável é preciso publicar o site (veja abaixo).
 
