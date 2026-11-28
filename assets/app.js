@@ -272,6 +272,8 @@
     videos = pastor.videos || []; curtos = pastora.shorts || [];
     cada(doc.querySelectorAll("[data-videos]"), function (el) {
       var tipo = el.getAttribute("data-videos"), html = "", destino = "";
+      /* guarda o que a página já trazia, para poder voltar a ele se a lista ficar vazia */
+      if (!el.hasOwnProperty("__original")) el.__original = el.innerHTML;
       if (tipo === "destaque" && videos[0]) {
         html = cartaoVideo(videos[0], true);
       } else if (tipo === "grade") {
@@ -296,7 +298,11 @@
         html = capa(c, c.capaGrande || c.capa, 540, 960) + '<span class="tile-play">' + icon("tocar") + "</span>" +
           '<span class="tile-body"><span class="tag">' + esc(pastora.nome || "Mensagem") + '</span><span class="tile-title">' + esc(c.titulo) + "</span></span>";
       }
-      if (!html || html === el.__videos) return;       /* sem vídeos, fica o conteúdo que já está na página */
+      if (!html) {                                     /* lista vazia: volta o que a página trazia, sem deixar vídeo velho */
+        if (el.__videos) { el.innerHTML = el.__original; el.__videos = ""; }
+        return;
+      }
+      if (html === el.__videos) return;
       if (destino) el.setAttribute("href", destino);
       el.innerHTML = html;
       el.__videos = html;
@@ -318,6 +324,92 @@
       if (pastor.canal) el.setAttribute("data-embed-fora", pastor.canal + "/videos");
     });
   }
+
+  /* =========================================================
+     ASSISTIR AQUI — o vídeo abre numa janela por cima da página
+     Cada cartão continua sendo um link de verdade para o YouTube: sem este programa, com
+     Ctrl/Cmd, com o botão do meio ou com “abrir em nova aba”, o YouTube abre normalmente.
+     Com o programa, um toque abre o vídeo dentro do site, no youtube-nocookie — e nada é
+     pedido ao YouTube antes disso, então a página continua leve. Ao fechar, o vídeo para.
+     ========================================================= */
+  var janelaVideo = null, quemAbriuVideo = null;
+
+  function idDoYouTube(endereco) {
+    var m = /(?:watch\?v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/.exec(String(endereco || ""));
+    return m ? m[1] : "";
+  }
+
+  function fecharVideo() {
+    if (!janelaVideo) return;
+    if (janelaVideo.parentNode) janelaVideo.parentNode.removeChild(janelaVideo);
+    janelaVideo = null;
+    doc.documentElement.classList.remove("jc-com-video");
+    if (quemAbriuVideo && quemAbriuVideo.focus) { try { quemAbriuVideo.focus(); } catch (erro) {} }
+    quemAbriuVideo = null;
+  }
+
+  function abrirVideo(id, titulo, vertical, endereco) {
+    var caixa, moldura, iframe, fechar, foco = [];
+    if (!id || janelaVideo) return;
+    janelaVideo = doc.createElement("div");
+    janelaVideo.className = "jc-video" + (vertical ? " jc-video--alto" : "");
+    janelaVideo.setAttribute("role", "dialog");
+    janelaVideo.setAttribute("aria-modal", "true");
+    janelaVideo.setAttribute("aria-label", (vertical ? "Vídeo curto: " : "Vídeo: ") + (titulo || "YouTube"));
+    janelaVideo.innerHTML = '<div class="jc-video-caixa">' +
+      '<button type="button" class="jc-video-fechar" aria-label="Fechar o vídeo">' + icon("close") + "</button>" +
+      '<div class="jc-video-moldura"></div>' +
+      '<p class="jc-video-pe"><a href="' + esc(endereco) + '" target="_blank" rel="noopener">Abrir no YouTube</a></p></div>';
+    caixa = janelaVideo.firstChild;
+    moldura = caixa.querySelector(".jc-video-moldura");
+    fechar = caixa.querySelector(".jc-video-fechar");
+    iframe = doc.createElement("iframe");
+    iframe.setAttribute("src", "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&autoplay=1&modestbranding=1");
+    iframe.setAttribute("title", titulo || "Vídeo do YouTube");
+    iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    moldura.appendChild(iframe);
+    doc.body.appendChild(janelaVideo);
+    doc.documentElement.classList.add("jc-com-video");
+    /* o teclado fica dentro da janela enquanto ela está aberta */
+    foco = [fechar].concat([].slice.call(caixa.querySelectorAll("a[href]")));
+    janelaVideo.addEventListener("keydown", function (ev) {
+      var de, passo;
+      if (ev.key !== "Tab" || !foco.length) return;
+      de = foco.indexOf(ev.target);
+      passo = ev.shiftKey ? -1 : 1;
+      ev.preventDefault();
+      if (de === -1) { foco[0].focus(); return; }
+      foco[(de + passo + foco.length) % foco.length].focus();
+    });
+    try { fechar.focus(); } catch (erro) {}
+  }
+
+  doc.addEventListener("click", function (ev) {
+    var alvo = ev.target, link, id, href;
+    if (janelaVideo) {                                  /* com a janela aberta, o resto não responde */
+      if (alvo === janelaVideo || (alvo.closest && alvo.closest(".jc-video-fechar"))) {
+        ev.preventDefault();
+        fecharVideo();
+      }
+      return;
+    }
+    if (ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;   /* deixa o navegador abrir no YouTube */
+    if (!alvo || !alvo.closest) return;
+    link = alvo.closest('a[href*="youtube.com/watch"], a[href*="youtube.com/shorts/"]');
+    if (!link || !link.closest('[data-videos], .v-destaque, .v-lista, .rail, .tile')) return;
+    href = link.getAttribute("href");
+    id = idDoYouTube(href);
+    if (!id) return;
+    ev.preventDefault();
+    quemAbriuVideo = link;
+    abrirVideo(id, (link.querySelector("h3, .titulo, .tile-title") || {}).textContent || link.getAttribute("title") || "",
+      /\/shorts\//.test(href), href);
+  });
+  doc.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && janelaVideo) { ev.preventDefault(); fecharVideo(); }
+  });
 
   /* =========================================================
      VÍDEOS SEMPRE EM DIA (só no site publicado na Vercel)

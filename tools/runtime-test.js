@@ -127,8 +127,9 @@ for (const page of PAGES) {
     cadaBloco(d, "lista", n => n >= 3, "lista de vídeos");
     cadaBloco(d, "grade", n => n >= 3, "grade de vídeos");
     cadaBloco(d, "curtos", n => n >= 3, "vídeos curtos");
-    const linksVideo = [...d.querySelectorAll("[data-videos] a[href], a[data-videos]")].map(a => a.getAttribute("href"));
-    assert(linksVideo.length > 0 && linksVideo.every(h => /^https:\/\/www\.youtube\.com\/(watch\?v=|shorts\/)[\w-]{11}$/.test(h)), "cada vídeo leva ao vídeo certo no YouTube (" + linksVideo.length + " links)");
+    const linksVideo = [...d.querySelectorAll("[data-videos] a[href], a[data-videos]")].filter(a => !(a.closest && a.closest(".v-vazio")))
+      .map(a => a.getAttribute("href"));
+    assert(linksVideo.length > 0 && linksVideo.every(h => /^https:\/\/www\.youtube\.com\/(watch\?v=|shorts\/)[\w-]{11}$/.test(h)), "cada vídeo leva ao vídeo certo no YouTube (" + linksVideo.length + " links; o aviso “fica no canal” não conta)");
     const player = d.querySelector('[data-embed="youtube"]');
     if (player) assert(/^https:\/\/www\.youtube-nocookie\.com\/embed\//.test(player.getAttribute("data-embed-src") || ""), "player: endereço do vídeo preparado (só carrega ao tocar)");
   }
@@ -201,22 +202,28 @@ async function testarVideosSempreEmDia() {
     const so = (v) => ({ id: v.id, titulo: v.titulo, tituloOriginal: v.tituloOriginal, data: v.data, referencia: v.referencia });
     const nova = {
       geradoEm: "2099-01-01T12:00:00.000Z", avisos: [],
-      pastor: { nome: "outro nome", videos: [{ id: "NOVO_VIDEO1", titulo: "Vídeo que acabou de sair", data: "2098-12-31" }].concat(V.pastor.videos.slice(0, 6).map(so)), shorts: [] },
+      pastor: { nome: "outro nome", videos: [{ id: "NOVO_VIDEO1", titulo: "Vídeo que acabou de sair", data: "2098-12-31" }].concat(V.pastor.videos.slice(0, 6).map(so)),
+        shorts: [{ id: "NOVO_CURTO2", titulo: "Curto novo do Pr. Diego", referencia: "Salmo 1:1" }] },
       pastora: { videos: [], shorts: [{ id: "NOVO_CURTO1", titulo: "Curto que acabou de sair", referencia: "Salmo 23:1" }].concat(V.pastora.shorts.slice(0, 5).map(so)) },
     };
 
     // 1) a lista nova chega
     let pedidos = [];
     let t = await abrirComVideos(page, w => { w.fetch = (u) => { pedidos.push(u); return responde(nova)(); }; });
-    let links = [...t.d.querySelectorAll("[data-videos] a[href], a[data-videos]")].map(a => a.getAttribute("href"));
     assert(pedidos.length === 1 && pedidos[0] === "api/videos", "a página pergunta uma vez ao próprio site (api/videos)");
-    const primeiros = ["destaque", "grade", "lista", "tile-pastor"].map(tipo => t.d.querySelector('[data-videos="' + tipo + '"]')).filter(el => el && !(el.getAttribute("data-de") > 0))
-      .map(el => (el.matches("a") ? el : el.querySelector("a")).getAttribute("href"));
-    assert(primeiros.length >= 2 && primeiros.every(h => h === "https://www.youtube.com/watch?v=NOVO_VIDEO1"), "o vídeo novo passa a ser o primeiro em " + primeiros.length + " blocos");
-    const curtosNovos = ["curtos", "tile-pastora"].map(tipo => t.d.querySelector('[data-videos="' + tipo + '"]')).filter(Boolean).map(el => (el.matches("a") ? el : el.querySelector("a")).getAttribute("href"));
-    assert(curtosNovos.length >= 1 && curtosNovos.every(h => h === "https://www.youtube.com/shorts/NOVO_CURTO1"), "o vídeo curto novo passa a ser o primeiro");
-    assert(links.length === [...base.d.querySelectorAll("[data-videos] a[href], a[data-videos]")].length && !links.includes("https://www.youtube.com/watch?v=" + V.pastor.videos[6].id),
-      "a quantidade de cartões continua a mesma (" + links.length + ") e o mais antigo sai");
+    const blocos = (doc) => [...doc.querySelectorAll('[data-videos="destaque"], [data-videos="grade"], [data-videos="lista"], [data-videos="tile-pastor"]')].filter(el => !(Number(el.getAttribute("data-de")) > 0));
+    const primeiros = blocos(t.d).map(el => (el.matches("a") ? el : el.querySelector("a")).getAttribute("href"));
+    assert(primeiros.length === blocos(base.d).length && primeiros.length >= 1 && primeiros.every(h => h === "https://www.youtube.com/watch?v=NOVO_VIDEO1"),
+      "o vídeo novo passa a ser o primeiro em " + primeiros.length + " bloco(s) de mensagens");
+    const primeiroCurto = (doc, tipo) => { const el = doc.querySelector('[data-videos="' + tipo + '"]'), a = el && (el.matches("a") ? el : el.querySelector("a")); return a ? a.getAttribute("href") : ""; };
+    const curtosNovos = ["curtos", "tile-pastora"].map(tipo => primeiroCurto(t.d, tipo)).filter(Boolean);
+    assert(curtosNovos.length >= 1 && curtosNovos.every(h => h === "https://www.youtube.com/shorts/NOVO_CURTO1"), "o vídeo curto novo da pastora passa a ser o primeiro");
+    if (t.d.querySelector('[data-videos="curtos-pastor"]')) {
+      assert(primeiroCurto(t.d, "curtos-pastor") === "https://www.youtube.com/shorts/NOVO_CURTO2", "os vídeos curtos do Pr. Diego vêm do canal dele, do mais novo para o mais antigo");
+    }
+    const linksMensagens = (doc) => [...doc.querySelectorAll('a[href*="youtube.com/watch?v="]')].map(a => a.getAttribute("href"));
+    assert(linksMensagens(t.d).length === linksMensagens(base.d).length && !linksMensagens(t.d).includes("https://www.youtube.com/watch?v=" + V.pastor.videos[6].id),
+      "a quantidade de cartões de mensagem continua a mesma (" + linksMensagens(t.d).length + ") e o mais antigo sai");
     const capas = [...t.d.querySelectorAll("[data-videos] img, img[data-video-capa]")];
     const novas = capas.filter(i => /NOVO_/.test(decodeURIComponent(i.getAttribute("src")))), velhas = capas.filter(i => !novas.includes(i));
     assert(novas.length >= 2 && novas.every(i => naVercel(i.getAttribute("src")) && naVercel(i.getAttribute("data-reserva"))),
@@ -300,7 +307,57 @@ async function testarVideosSempreEmDia() {
   assert(pedidos.length === 0 && t.errors.length === 0, "página sem vídeos não consulta nada");
 }
 
-testarVideosSempreEmDia().catch(e => { console.log("   FALHOU — teste dos vídeos sempre em dia parou: " + ((e && e.stack) || e)); failures++; }).then(() => {
-  console.log(failures === 0 ? "\nRUNTIME TUDO OK ✅" : "\n" + failures + " FALHAS ❌");
-  process.exit(failures ? 1 : 0);
-});
+/* Assistir aqui: o cartão abre o vídeo por cima da página, sem sair do site */
+async function testarAssistirAqui() {
+  for (const { page, seletor } of [{ page: "index.html", seletor: "a.v-card" }, { page: "sermoes.html", seletor: "a.v-item" }]) {
+    console.log("▶ " + page + " — assistir aqui");
+    const { w, d, errors } = await abrirComVideos(page);
+    const clicar = (el, extra) => {
+      const ev = new w.MouseEvent("click", Object.assign({ bubbles: true, cancelable: true, button: 0 }, extra || {}));
+      el.dispatchEvent(ev);
+      return ev;
+    };
+    const cartao = d.querySelector(seletor);
+    assert(cartao && /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(cartao.getAttribute("href")), "há um cartão de mensagem com o endereço do vídeo (" + seletor + ")");
+    const id = /v=([\w-]{11})/.exec(cartao.getAttribute("href"))[1];
+
+    const ev = clicar(cartao);
+    const janela = d.querySelector(".jc-video");
+    const iframe = janela && janela.querySelector("iframe");
+    assert(ev.defaultPrevented && janela && iframe, "um toque no cartão abre o vídeo dentro do site (sem sair da página)");
+    assert(janela.getAttribute("role") === "dialog" && janela.getAttribute("aria-modal") === "true", "a janela se anuncia como diálogo");
+    assert(/^https:\/\/www\.youtube-nocookie\.com\/embed\//.test(iframe.getAttribute("src")) && iframe.getAttribute("src").includes(id) && /autoplay=1/.test(iframe.getAttribute("src")),
+      "o vídeo aberto é o do cartão (" + id + "), no youtube-nocookie");
+    assert(d.activeElement === janela.querySelector(".jc-video-fechar"), "o foco vai para o botão de fechar");
+    assert(janela.querySelector('a[href="' + cartao.getAttribute("href") + '"]'), "há o atalho “Abrir no YouTube” para quem preferir");
+    assert(d.documentElement.classList.contains("jc-com-video"), "a página de trás não rola com o vídeo aberto");
+
+    d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    assert(!d.querySelector(".jc-video") && !d.documentElement.classList.contains("jc-com-video"), "a tecla Esc fecha o vídeo");
+    assert(d.activeElement === cartao, "ao fechar, o foco volta para o cartão de onde veio");
+
+    const evCtrl = clicar(cartao, { ctrlKey: true });
+    assert(!evCtrl.defaultPrevented && !d.querySelector(".jc-video"), "Ctrl+clique continua abrindo no YouTube, em outra aba");
+    assert(cartao.getAttribute("target") === "_blank", "o cartão continua sendo um link de verdade (funciona sem o programa)");
+
+    const curto = d.querySelector("a.v-short");
+    if (curto) {
+      clicar(curto);
+      const alta = d.querySelector(".jc-video--alto iframe");
+      assert(alta && alta.getAttribute("src").includes(curto.getAttribute("href").split("/").pop()), "vídeo curto abre na janela alta (formato 9:16)");
+      clicar(d.querySelector(".jc-video-fechar"));
+      assert(!d.querySelector(".jc-video"), "o botão de fechar também fecha");
+    }
+    assert(errors.length === 0, "nenhum erro de script" + (errors.length ? " → " + errors[0].slice(0, 200) : ""));
+    w.close();
+  }
+}
+
+testarVideosSempreEmDia()
+  .catch(e => { console.log("   FALHOU — teste dos vídeos sempre em dia parou: " + ((e && e.stack) || e)); failures++; })
+  .then(testarAssistirAqui)
+  .catch(e => { console.log("   FALHOU — teste do assistir aqui parou: " + ((e && e.stack) || e)); failures++; })
+  .then(() => {
+    console.log(failures === 0 ? "\nRUNTIME TUDO OK ✅" : "\n" + failures + " FALHAS ❌");
+    process.exit(failures ? 1 : 0);
+  });

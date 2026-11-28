@@ -63,6 +63,17 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
      (a lista pública do YouTube não informa a duração). A capa dele vem pelo serviço de
      imagens da Vercel, liberado em `vercel.json`.
    - O botão “Assistir aqui” da página Mensagens sempre abre o vídeo mais novo do canal.
+   - **Assistir sem sair do site**: um toque em qualquer cartão de vídeo (mensagem, lista,
+     destaque ou vídeo curto) abre o vídeo numa janela por cima da página, no
+     `youtube-nocookie`. Nada é carregado do YouTube antes do toque, então a página continua
+     leve; ao fechar (X ou Esc), o vídeo para e o foco volta para o cartão. O cartão continua
+     sendo um link de verdade: com Ctrl/Cmd, com o botão do meio ou sem o programa, o YouTube
+     abre normalmente em outra aba. Quem preferir, tem o atalho “Abrir no YouTube” na janela.
+   - **Vídeos curtos (Shorts)** aparecem na página Mensagens em dois trilhos: “Palavras do
+     Pr. Diego Cotrim” (os do canal dele) e “Palavras da Pra. Carolina Cotrim”. Ambos saem de
+     `pastor.shorts` e `pastora.shorts` — do `api/videos.js` no site publicado e da cópia
+     fora dele. Se a cópia estiver sem os curtos de alguém, o trilho mostra o aviso
+     “ficam no canal”; rode `python3 tools/atualizar-videos.py` com internet para gravá-los.
    - Os títulos vêm do YouTube; o site só troca as MAIÚSCULAS por maiúscula no começo da
      frase. Com a atualização automática, um título novo entra no site sem ninguém revisar
      (veja “Títulos dos vídeos” no `CHECKLIST-GOOGLE-AD-GRANTS.md`).
