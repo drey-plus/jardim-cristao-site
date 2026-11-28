@@ -243,8 +243,6 @@ a.card:hover{transform:translateY(-4px);box-shadow:var(--sombra-forte)}
 /* --- Destaques: carrossel grande + dois cartões ao lado --- */
 .destaques{padding:34px 0 10px}
 .destaques-grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);gap:26px}
-/* Home: cartão de Dízimos e Ofertas sozinho, com o mesmo desenho */
-.ofertas-sozinha{max-width:560px;margin:0 auto}
 .carousel{position:relative;border-radius:var(--raio-g);overflow:hidden;background:var(--azul-900);box-shadow:var(--sombra-forte);min-height:var(--car-h);display:flex}
 .car-track{display:flex;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none}
 .car-track::-webkit-scrollbar{display:none}
