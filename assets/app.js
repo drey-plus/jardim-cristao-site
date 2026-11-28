@@ -162,8 +162,12 @@
           icon(r.icone) + "<span>" + esc(curto) + "</span></a>";
       }).join("");
 
+    var textoWhats = "Olá! Vim pelo site da Igreja Jardim Cristão e gostaria de falar com a igreja.";
+    var numeroWhats = get("contato.telefone") || "";
     var redesTopo = botaoRede("instagram", "Instagram") + botaoRede("youtube", "YouTube") +
-      '<a class="top-rede" href="' + esc(waUrl) + '" target="_blank" rel="noopener" aria-label="WhatsApp da igreja (abre em nova aba)">' + icon("whatsapp") + "</a>";
+      '<a class="top-rede" href="' + esc(comTexto(waUrl, textoWhats)) + '" target="_blank" rel="noopener"' +
+        ' title="WhatsApp da igreja' + (numeroWhats ? ": " + esc(numeroWhats) : "") + '"' +
+        ' aria-label="Falar no WhatsApp da igreja' + (numeroWhats ? " (" + esc(numeroWhats) + ")" : "") + ' — abre em nova aba">' + icon("whatsapp") + "</a>";
 
     headerEl.innerHTML =
       '<a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>' +
@@ -183,7 +187,7 @@
           '<p class="m-titulo">Nossas redes</p>' +
           '<div class="m-redes">' + redesCelular + "</div>" +
           '<a class="btn btn-primary" href="contato.html#visita">Planeje sua visita</a>' +
-          '<a class="btn btn-outline-light" href="' + esc(waUrl) + '" target="_blank" rel="noopener">' + icon("whatsapp") + " WhatsApp</a>" +
+          '<a class="btn btn-outline-light" href="' + esc(comTexto(waUrl, textoWhats)) + '" target="_blank" rel="noopener">' + icon("whatsapp") + " WhatsApp</a>" +
         "</div>" +
       "</div>";
 
