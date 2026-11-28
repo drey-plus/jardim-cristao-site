@@ -83,7 +83,25 @@ for (const page of PAGES) {
 
   // rodapé
   assert(footer && /CNPJ 48\.053\.320\/0001-36/.test(footer.textContent), "rodapé: CNPJ correto");
-  assert(footer && footer.querySelectorAll(".social-row a").length === 6, "rodapé: 6 redes sociais");
+  /* rodapé: um ícone por rede, com a escolha de perfil igual à do topo */
+  const social = footer && footer.querySelector(".social-row");
+  const fIg = footer && footer.querySelector('[aria-controls="f-rede-instagram"]');
+  const fYt = footer && footer.querySelector('[aria-controls="f-rede-youtube"]');
+  const listFIg = d.getElementById("f-rede-instagram"), listFYt = d.getElementById("f-rede-youtube");
+  assert(social && social.querySelectorAll(".rede-menu").length === 2, "rodapé: Instagram e YouTube são ícones que abrem a lista de perfis");
+  assert(social && [...social.children].filter(el => el.matches("a.f-rede")).length === 1, "rodapé: TikTok vai direto (só um perfil)");
+  assert(fIg && fYt && listFIg && listFYt && listFIg.hidden && listFYt.hidden, "rodapé: as listas de perfis começam fechadas");
+  if (fIg && listFIg && fYt && listFYt) {
+    fIg.click();
+    assert(!listFIg.hidden && fIg.getAttribute("aria-expanded") === "true" && listFIg.querySelectorAll("a").length === 3,
+      "rodapé: Instagram abre com os 3 perfis");
+    fYt.click();
+    assert(listFIg.hidden && !listFYt.hidden && listFYt.querySelectorAll("a").length === 2,
+      "rodapé: YouTube abre com os 2 canais e fecha o Instagram");
+    d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    assert(listFYt.hidden && fYt.getAttribute("aria-expanded") === "false" && d.activeElement === fYt,
+      "rodapé: Esc fecha a lista e devolve o foco ao ícone");
+  }
   assert(footer && /Rua José Maria Lisboa, 283/.test(footer.textContent), "rodapé: endereço");
   assert(footer && footer.querySelector('a[href="privacidade.html"]') && footer.querySelector('a[href="termos.html"]'), "rodapé: links Política + Termos");
   assert(footer && /Domingos, 10h e 18h/.test(footer.textContent), "rodapé: horários vêm do site-data");

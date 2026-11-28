@@ -102,6 +102,86 @@
   var resumoHorarios = get("contato.horarioRodape") || "";
 
   /* =========================================================
+     REDES SOCIAIS — UM ÍCONE POR REDE (topo e rodapé)
+     Cada ícone é um botão: abre a lista de perfis daquela rede para a pessoa
+     escolher (Igreja, Pr. Diego, Pra. Carolina). Rede com um perfil só vira
+     link direto. Os links vêm de assets/site-data.js → redes.
+     ========================================================= */
+  var gruposRede = {};
+  cada(D.redes || [], function (r) {
+    if (!r || !r.url) return;
+    if (!gruposRede[r.icone]) gruposRede[r.icone] = [];
+    gruposRede[r.icone].push(r);
+  });
+  function rotuloRede(nome) {
+    if (/da igreja/i.test(nome || "")) return "Igreja Jardim Cristão";
+    return String(nome || "").replace(/^(YouTube|Instagram|TikTok)\s*[—–-]\s*/i, "")
+      .replace(/^Pastora\s+/i, "Pra. ").replace(/^Pastor\s+/i, "Pr. ").trim();
+  }
+  /* onde = "topo" (barra azul) ou "rodape" (rodapé, lista abre para cima) */
+  function botaoRede(icone, titulo, onde) {
+    var lista = gruposRede[icone] || [];
+    var rodape = onde === "rodape";
+    var classeBotao = rodape ? "f-rede" : "top-rede";
+    var id = (rodape ? "f-rede-" : "rede-") + icone;
+    if (!lista.length) return "";
+    if (lista.length === 1) {                 /* só um perfil: vai direto */
+      return '<a class="' + classeBotao + '" href="' + esc(lista[0].url) + '" target="_blank" rel="noopener" aria-label="' + esc(lista[0].nome) + ' (abre em nova aba)">' + icon(icone) + "</a>";
+    }
+    var itens = lista.map(function (r) {
+      return '<a role="menuitem" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + icon(icone) + "<span>" + esc(rotuloRede(r.nome)) + "</span></a>";
+    }).join("");
+    return '<div class="rede-menu ' + classeBotao + '-menu">' +
+      '<button class="' + classeBotao + '" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="' + id + '" aria-label="' + esc(titulo) + ' — escolha o perfil (abre a lista)">' + icon(icone) + "</button>" +
+      '<div class="rede-lista' + (rodape ? " rede-lista--cima" : "") + '" id="' + id + '" role="menu" aria-label="' + esc(titulo) + ' — escolha o perfil" hidden>' + itens + "</div>" +
+      "</div>";
+  }
+
+  /* Listas das redes (topo e rodapé): uma aberta por vez; fecha ao escolher um
+     perfil, no clique fora e com Esc (o foco volta para o ícone). */
+  var menusRede = [];
+  function ligarMenusRede(raiz) {
+    if (!raiz) return;
+    cada(raiz.querySelectorAll(".rede-menu"), function (caixa) {
+      var botao = caixa.querySelector("button"), lista = caixa.querySelector(".rede-lista");
+      if (!botao || !lista) return;
+      menusRede.push({ botao: botao, lista: lista });
+      botao.addEventListener("click", function () {
+        var abrir = lista.hidden;
+        fecharMenusRede(null);
+        lista.hidden = !abrir;
+        botao.setAttribute("aria-expanded", abrir ? "true" : "false");
+        if (abrir) {
+          var primeiro = lista.querySelector("a");
+          if (primeiro) primeiro.focus();
+        }
+      });
+      cada(lista.querySelectorAll("a"), function (a) {
+        a.addEventListener("click", function () { fecharMenusRede(null); });
+      });
+    });
+  }
+  function fecharMenusRede(menos) {
+    cada(menusRede, function (m) {
+      if (m === menos) return;
+      m.lista.hidden = true;
+      m.botao.setAttribute("aria-expanded", "false");
+    });
+  }
+  doc.addEventListener("click", function (e) {
+    var alvo = e.target;
+    if (!alvo || !alvo.closest || !alvo.closest(".rede-menu")) fecharMenusRede(null);
+  });
+  doc.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var aberto = null;
+    cada(menusRede, function (m) { if (!m.lista.hidden) aberto = m; });
+    if (!aberto) return;
+    fecharMenusRede(null);
+    aberto.botao.focus();
+  });
+
+  /* =========================================================
      CABEÇALHO
      ========================================================= */
   var headerEl = doc.getElementById("site-header");
@@ -119,34 +199,6 @@
       return '<a class="m-link' + (atual ? " is-active" : "") + '" href="' + esc(n.href) + '">' + icon(n.icone || "seta") + esc(n.label) + "</a>";
     }).join("");
 
-    /* Redes do topo: cada ícone é um botão que abre a lista daquela rede, para a pessoa
-       escolher o perfil (Igreja, Pr. Diego, Pra. Carolina). O WhatsApp vai direto — só existe um.
-       A ordem e os links vêm de assets/site-data.js → redes. */
-    var gruposRede = {};
-    cada(D.redes || [], function (r) {
-      if (!r || !r.url) return;
-      if (!gruposRede[r.icone]) gruposRede[r.icone] = [];
-      gruposRede[r.icone].push(r);
-    });
-    function rotuloRede(nome) {
-      if (/da igreja/i.test(nome || "")) return "Igreja Jardim Cristão";
-      return String(nome || "").replace(/^(YouTube|Instagram|TikTok)\s*[—–-]\s*/i, "")
-        .replace(/^Pastora\s+/i, "Pra. ").replace(/^Pastor\s+/i, "Pr. ").trim();
-    }
-    function botaoRede(icone, titulo) {
-      var lista = gruposRede[icone] || [], id = "rede-" + icone;
-      if (!lista.length) return "";
-      if (lista.length === 1) {                 /* só um perfil: vai direto */
-        return '<a class="top-rede" href="' + esc(lista[0].url) + '" target="_blank" rel="noopener" aria-label="' + esc(lista[0].nome) + ' (abre em nova aba)">' + icon(icone) + "</a>";
-      }
-      var itens = lista.map(function (r) {
-        return '<a role="menuitem" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + icon(icone) + "<span>" + esc(rotuloRede(r.nome)) + "</span></a>";
-      }).join("");
-      return '<div class="top-rede-menu">' +
-        '<button class="top-rede" type="button" aria-expanded="false" aria-controls="' + id + '" aria-label="' + esc(titulo) + ' — escolha o perfil (abre a lista)">' + icon(icone) + "</button>" +
-        '<div class="rede-lista" id="' + id + '" role="menu" aria-label="' + esc(titulo) + ' — escolha o perfil" hidden>' + itens + "</div>" +
-        "</div>";
-    }
     /* No celular estreito a barra azul mostra só o WhatsApp: os perfis de cada um
        ficam aqui, dentro do menu ☰ (igreja primeiro, depois as pessoas). */
     var ordemRede = { instagram: 1, youtube: 2, tiktok: 3 };
@@ -164,7 +216,7 @@
 
     var textoWhats = "Olá! Vim pelo site da Igreja Jardim Cristão e gostaria de falar com a igreja.";
     var numeroWhats = get("contato.telefone") || "";
-    var redesTopo = botaoRede("instagram", "Instagram") + botaoRede("youtube", "YouTube") +
+    var redesTopo = botaoRede("instagram", "Instagram", "topo") + botaoRede("youtube", "YouTube", "topo") +
       '<a class="top-rede" href="' + esc(comTexto(waUrl, textoWhats)) + '" target="_blank" rel="noopener"' +
         ' title="WhatsApp da igreja' + (numeroWhats ? ": " + esc(numeroWhats) : "") + '"' +
         ' aria-label="Falar no WhatsApp da igreja' + (numeroWhats ? " (" + esc(numeroWhats) + ")" : "") + ' — abre em nova aba">' + icon("whatsapp") + "</a>";
@@ -191,45 +243,7 @@
         "</div>" +
       "</div>";
 
-    /* Listas das redes: uma aberta por vez; fecha com Esc, com o clique fora e ao escolher */
-    var menusRede = [];
-    cada(headerEl.querySelectorAll(".top-rede-menu"), function (caixa) {
-      var botao = caixa.querySelector("button"), lista = caixa.querySelector(".rede-lista");
-      if (!botao || !lista) return;
-      menusRede.push({ botao: botao, lista: lista });
-      botao.addEventListener("click", function () {
-        var abrir = lista.hidden;
-        fecharMenusRede(null);
-        lista.hidden = !abrir;
-        botao.setAttribute("aria-expanded", abrir ? "true" : "false");
-        if (abrir) {
-          var primeiro = lista.querySelector("a");
-          if (primeiro) primeiro.focus();
-        }
-      });
-      cada(lista.querySelectorAll("a"), function (a) {
-        a.addEventListener("click", function () { fecharMenusRede(null); });
-      });
-    });
-    function fecharMenusRede(menos) {
-      cada(menusRede, function (m) {
-        if (m === menos) return;
-        m.lista.hidden = true;
-        m.botao.setAttribute("aria-expanded", "false");
-      });
-    }
-    doc.addEventListener("click", function (e) {
-      var alvo = e.target;
-      if (!alvo || !alvo.closest || !alvo.closest(".top-rede-menu")) fecharMenusRede(null);
-    });
-    doc.addEventListener("keydown", function (e) {
-      if (e.key !== "Escape") return;
-      var aberto = null;
-      cada(menusRede, function (m) { if (!m.lista.hidden) aberto = m; });
-      if (!aberto) return;
-      fecharMenusRede(null);
-      aberto.botao.focus();
-    });
+    ligarMenusRede(headerEl);
 
     var botaoMenu = doc.getElementById("nav-toggle");
     var menu = doc.getElementById("mobile-menu");
@@ -257,8 +271,11 @@
      ========================================================= */
   var footerEl = doc.getElementById("site-footer");
   if (footerEl) {
-    var redesRodape = (D.redes || []).map(function (r) {
-      return '<a href="' + esc(r.url) + '" target="_blank" rel="noopener" aria-label="' + esc(r.nome) + ' (abre em nova aba)">' + icon(r.icone) + "</a>";
+    /* Rodapé: um ícone por rede, igual ao topo — clicar abre a lista de perfis.
+       TikTok tem um perfil só, então vai direto. */
+    var nomeRede = { instagram: "Instagram", youtube: "YouTube", tiktok: "TikTok", whatsapp: "WhatsApp" };
+    var redesRodape = ["instagram", "youtube", "tiktok", "whatsapp"].map(function (ic) {
+      return botaoRede(ic, nomeRede[ic], "rodape");
     }).join("");
     var paginas = (D.nav || []).filter(function (n) { return !n.atalho; }).map(function (n) {
       return '<li><a href="' + esc(n.href) + '">' + esc(n.label) + "</a></li>" +
@@ -300,6 +317,7 @@
           "</span>" +
         "</div></div>" +
       "</div>";
+    ligarMenusRede(footerEl);
   }
 
   /* =========================================================

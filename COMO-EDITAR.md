@@ -149,10 +149,11 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
 
 11. **Menu com ícones** → `assets/site-data.js`, lista `nav` (nome, página e desenho de cada item).
 
-12. **Redes sociais do topo** → `assets/site-data.js`, lista `redes`. Cada ícone do topo abre a
-    lista dos perfis daquela rede (Instagram: igreja, Pr. Diego e Pra. Carolina; YouTube: os dois
-    canais), para a pessoa escolher; o WhatsApp vai direto para a conversa da igreja. Quem tem um
-    perfil só vai direto, sem lista. O botão “Planeje sua visita” saiu do topo — ele continua no
+12. **Redes sociais (topo e rodapé)** → `assets/site-data.js`, lista `redes`. Tem **um ícone por
+    rede** nos dois lugares — no topo e no rodapé — e o ícone abre a lista dos perfis daquela rede
+    (Instagram: igreja, Pr. Diego e Pra. Carolina; YouTube: os dois canais), para a pessoa escolher.
+    Rede com um perfil só (TikTok) vai direto, sem lista. No rodapé a lista abre para cima, para
+    não sair da tela. O WhatsApp do topo vai direto para a conversa da igreja. O botão “Planeje sua visita” saiu do topo — ele continua no
     carrossel da home, no menu do celular e no fim das páginas.
     Os três círculos aparecem no computador e no tablet; no celular bem estreito (até 560px de
     largura) a barra azul fica só com o WhatsApp e o ☰, e os perfis viram fichas dentro do menu.

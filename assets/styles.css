@@ -653,10 +653,15 @@ main > .sec:last-child,.pagina > .sec:last-child{padding-bottom:64px} /* página
 .f-contact .ic svg{width:17px;height:17px}
 .f-contact a{color:#fff;text-decoration:none}
 .f-contact a:hover{text-decoration:underline}
-.social-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
-.social-row a{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);color:#fff;transition:background .18s ease, transform .18s ease, color .18s ease}
-.social-row a:hover{background:var(--folha);color:var(--azul-900);transform:translateY(-2px)}
-.social-row .ic svg{width:18px;height:18px}
+.social-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;align-items:center}
+.social-row > a,.social-row .f-rede{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.1);color:#fff;border:0;padding:0;cursor:pointer;transition:background .18s ease, transform .18s ease, color .18s ease}
+.social-row > a:hover,.social-row .f-rede:hover,.social-row .f-rede[aria-expanded="true"]{background:var(--folha);color:var(--azul-900);transform:translateY(-2px)}
+.social-row > a .ic svg,.social-row .f-rede .ic svg{width:18px;height:18px}
+/* No rodapé o ícone também abre a lista de perfis — e ela abre para cima, para não sair da tela */
+.social-row .f-rede-menu{position:relative;display:flex}
+.social-row .rede-lista--cima{top:auto;bottom:calc(100% + 12px);right:auto;left:0}
+.social-row .rede-lista a{width:auto;height:auto;border-radius:10px;background:transparent;color:var(--titulo)}
 .legal-bar{border-top:1px solid rgba(255,255,255,.13);padding:20px 0}
 .legal-inner{display:flex;justify-content:space-between;gap:12px 22px;flex-wrap:wrap;align-items:center;font-size:13px}
 .legal-inner a{color:rgba(255,255,255,.82)}

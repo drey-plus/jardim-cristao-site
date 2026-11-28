@@ -4,7 +4,7 @@
      - arquivos do site (css, js, imagens, letras): mostra a cópia guardada e atualiza em segundo plano;
      - /api/… e outros endereços: não passam por aqui (a resposta é sempre a do servidor, sem cache velho).
    Ao trocar o nome de CACHE, as cópias antigas são apagadas na próxima visita. */
-var CACHE = "jardim-v31";
+var CACHE = "jardim-v32";
 
 /* Só arquivos que existem no site. Se um deles faltar, o service worker instala
    mesmo assim (o que faltar simplesmente não fica disponível offline). */
