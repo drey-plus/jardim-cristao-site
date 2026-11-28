@@ -1,10 +1,12 @@
 /* Service worker: permite instalar o site como app e abrir offline as páginas já visitadas.
    Regras:
      - páginas (navegação): sempre tenta a internet primeiro; offline usa a cópia guardada;
-     - arquivos do site (css, js, imagens, letras): mostra a cópia guardada e atualiza em segundo plano;
+     - texto do site (html, css, js, dados): também vem da internet primeiro — assim uma alteração
+       aparece na visita seguinte, sem ficar presa em cópia velha;
+     - imagens e fontes: mostra a cópia guardada e atualiza em segundo plano (abre mais rápido);
      - /api/… e outros endereços: não passam por aqui (a resposta é sempre a do servidor, sem cache velho).
    Ao trocar o nome de CACHE, as cópias antigas são apagadas na próxima visita. */
-var CACHE = "jardim-v32";
+var CACHE = "jardim-v33";
 
 /* Só arquivos que existem no site. Se um deles faltar, o service worker instala
    mesmo assim (o que faltar simplesmente não fica disponível offline). */
@@ -69,7 +71,24 @@ self.addEventListener("fetch", function (e) {
     return;
   }
 
-  /* Demais arquivos: entrega a cópia guardada na hora e busca a versão nova para a próxima visita. */
+  /* Texto (css, js, dados): internet primeiro — o que você mudou no site aparece já na
+     próxima visita. Sem internet, usa a cópia guardada. */
+  if (/\.(html|css|js|json|webmanifest)$/i.test(endereco.pathname)) {
+    e.respondWith(
+      fetch(pedido).then(function (resposta) {
+        guardar(pedido, resposta);
+        return resposta;
+      })["catch"](function () {
+        return caches.match(pedido).then(function (guardada) {
+          return guardada || new Response("", { status: 504, statusText: "Sem conexão" });
+        });
+      })
+    );
+    return;
+  }
+
+  /* Demais arquivos (fotos, fontes): entrega a cópia guardada na hora e busca a versão nova
+     para a próxima visita. */
   e.respondWith(
     caches.match(pedido).then(function (guardada) {
       if (guardada) {

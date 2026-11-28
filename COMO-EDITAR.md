@@ -31,7 +31,7 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
 | `assets/depoimentos/` | Fotos dos depoimentos |
 | `assets/qr-pix.png` | QR Code do PIX (página de dízimos e ofertas) |
 | `assets/fonts/` | A letra do site (Montserrat) e a licença dela |
-| `manifest.webmanifest` + `sw.js` | Permitem “instalar” o site como app no celular |
+| `manifest.webmanifest` + `sw.js` | Permitem “instalar” o site como app no celular. O `sw.js` guarda as páginas para abrir sem internet: as fotos e fontes vêm da cópia guardada, e o texto (html, css, js) vem sempre da internet — é o que faz uma alteração aparecer na visita seguinte |
 | `site-em-arquivo-unico/index.html` | O site inteiro em **um arquivo só**, para ver ou enviar. É gerado automaticamente — **não edite** (veja abaixo). |
 
 ## 🔁 O que muda onde — receita rápida
@@ -417,6 +417,11 @@ Depois de mexer, rode as conferencias (na pasta do site). Se aparecer
   a chave for criada ou trocada);
 - `node tools/testar-videos.js` — o programa que mantém os vídeos em dia
   (com `--ao-vivo`, consulta também o YouTube de verdade).
+
+**Alterou algo e o site continua igual?** É o navegador guardando a versão antiga. Ao publicar
+uma mudança, troque o número no topo do `sw.js` (`var CACHE = "jardim-v33";` → `v34`) e, na
+primeira visita depois disso, a página se atualiza sozinha. Se ainda assim algo ficar velho,
+recarregue com **Ctrl+Shift+R** (no Mac: **⌘+Shift+R**).
 
 O que sobe para o ar está listado no `.vercelignore`: páginas `.html`, `assets/`
 (inclusive `assets/biblia/`), `api/`, `sw.js`, `manifest.webmanifest`, `robots.txt` e

@@ -983,6 +983,17 @@
   }
 
   if (!ESTATICO && "serviceWorker" in navigator && window.location.protocol === "https:") {
+    /* Quando o site muda, o service worker novo assume o comando. Nesse momento a página
+       se atualiza sozinha (uma vez por sessão), para ninguém continuar vendo a versão antiga. */
+    var jaTinhaSW = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!jaTinhaSW) return;                      /* primeira instalação: nada a recarregar */
+      try {
+        if (sessionStorage.getItem("jc-atualizou") === "1") return;
+        sessionStorage.setItem("jc-atualizou", "1");
+      } catch (erro) {}
+      window.location.reload();
+    });
     navigator.serviceWorker.register("sw.js").catch(function () {});
   }
 })();
