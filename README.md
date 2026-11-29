@@ -16,7 +16,7 @@ hospedagem. O que está na raiz é exatamente o que o visitante recebe.
 |---|---|
 | `*.html` (11 páginas) | O site: `index`, `sobre`, `sermoes`, `biblia`, `eventos`, `dizimos-e-ofertas`, `contato`, `testemunhos`, `privacidade`, `termos` e `404` |
 | `assets/` | Estilos, JavaScript, imagens, fontes, Bíblia (`assets/biblia/`), vídeos e dados (`site-data.js`, `versiculos-data.js`, `videos-data.js`) |
-| `api/` | Duas funções da Vercel: `/api/videos` (lista dos canais) e `/api/testemunhos` (playlist) |
+| `api/` | Três funções da Vercel: `/api/videos` (canais do YouTube), `/api/testemunhos` (playlist) e `/api/instagram` (reels dos pastores — precisa de token da Meta, veja `COMO-CONECTAR-INSTAGRAM.md`) |
 | `manifest.webmanifest`, `sw.js` | Instalar como app e abrir sem internet |
 | `vercel.json` | Cabeçalhos (segurança e cache) — **não** tem build |
 | `robots.txt`, `sitemap.xml`, `404.html` | Busca no Google e página de erro |

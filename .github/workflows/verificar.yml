@@ -55,3 +55,6 @@ jobs:
 
       - name: Testar a atualização dos vídeos
         run: node tools/testar-videos.js
+
+      - name: Testar o Instagram (api/instagram.js)
+        run: node tools/testar-instagram.js
