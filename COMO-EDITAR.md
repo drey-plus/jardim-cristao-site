@@ -179,6 +179,13 @@ O Instagram **não permite** ler nem mostrar os *destaques* (highlights) de um p
 destaque mudar de endereço, troque o link nos três lugares — procure por
 `instagram.com/stories/highlights/`.
 
+**Se a igreja quiser os vídeos dentro do site (sem YouTube):** o caminho é hospedar o arquivo —
+o Pr. Diego tem os originais no celular (são vídeos dele). Nesse caso, mande os MP4 e eles entram em
+`assets/videos/`, com uma linha cada em `assets/testemunhos-data.js`
+(`{ titulo: "…", data: "AAAA-MM-DD", video: "assets/videos/nome.mp4" }`). Antes de subir, comprima
+para ~1 MB por minuto (vertical de 60 s fica entre 1 e 2 MB) — vídeo grande deixa o site lento e
+pesa no Git. **Não é automático**: cada testemunho novo precisa do arquivo + da linha.
+
 **O caminho automático de verdade é o YouTube.** Quando o testemunho é publicado como vídeo (ou
 Short) no canal do pastor com “testemunho”/“depoimento” no título, ou entra na playlist
 `TESTEMUNHOS_PLAYLIST`, ele aparece no site sozinho em poucos minutos. Na prática: gravar/baixar o
