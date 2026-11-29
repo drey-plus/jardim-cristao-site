@@ -490,6 +490,9 @@ Depois de mexer, rode as conferencias (na pasta do site). Se aparecer
 - `node tools/verificar.js` — todo arquivo chamado pelas páginas, `url()` do CSS,
   lista do `sw.js`, sintaxe de cada `.js` e os JSON (`manifest`, `vercel.json`);
   esse roda sozinho no GitHub a cada envio (`.github/workflows/verificar.yml`);
+- `python3 tools/empacotar-publicacao.py` — monta o **zip de publicação** (`jardim-cristao-publicar-AAAA-MM-DD.zip`,
+  com `index.html` na raiz) para arrastar na Vercel quando o projeto não está ligado ao GitHub.
+  A lista de arquivos vem do `conferir-vercel.js`, então o zip nunca fica diferente do site publicado;
 - `node tools/conferir-vercel.js` — **o mais importante antes de publicar**: compara o que a
   Vercel vai publicar (arquivos versionados menos o `.vercelignore`) com o que as páginas pedem.
   Pega o erro que só aparece no ar — uma imagem, folha de estilo ou dado que ficou preso numa pasta
