@@ -74,6 +74,13 @@ try {
 const publicados = new Set(versionados.filter(f => !padraoIgnora(f)));
 const naoPublicados = versionados.filter(f => padraoIgnora(f));
 
+/* --listar: só a lista do que vai para o ar, um caminho por linha (usado pelo
+   tools/empacotar-publicacao.py para montar o .zip de publicação). */
+if (process.argv.includes("--listar")) {
+  [...publicados].sort().forEach(f => process.stdout.write(f + "\n"));
+  process.exit(0);
+}
+
 console.log("▶ Conferindo a publicação na Vercel\n");
 console.log("   arquivos versionados: " + versionados.length +
   " · vão para o ar: " + publicados.size + " · ficam de fora: " + naoPublicados.length + "\n");

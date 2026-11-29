@@ -52,6 +52,19 @@ Ou tudo de uma vez: `cd tools && npm run conferir`.
 
 ## 4. Publicar
 
+**Pelo GitHub (recomendado — publica sozinho a cada envio):** Vercel → **Add New → Project →
+Import Git Repository** → `drey-plus/jardim-cristao-site` → **Deploy**. A partir daí, todo merge na
+`main` cai no ar sem ninguém apertar nada.
+
+**Pelo arquivo (quando não dá para conectar o GitHub):**
+
+```bash
+python3 tools/empacotar-publicacao.py     # gera jardim-cristao-publicar-AAAA-MM-DD.zip
+```
+
+O zip traz só o que vai para o ar (183 arquivos, ~4 MB), com `index.html` na raiz. Vercel →
+**Add New → Project** → arraste o zip. Depois, em **Settings → Domains**, ligue o domínio.
+
 1. trabalhe nesta branch e envie (`git push`);
 2. abra o Pull Request e espere as conferências ficarem verdes (**Actions → Verificar site**);
 3. faça o merge na `main` → a Vercel publica sozinha em poucos segundos;
