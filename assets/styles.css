@@ -592,6 +592,11 @@ main > .sec:last-child,.pagina > .sec:last-child{padding-bottom:64px} /* página
 .field input[aria-invalid="true"]{border-color:#C62828}
 .form-note{font-size:13px;color:var(--suave);margin:14px 0 0}
 .form-note + .form-note{margin-top:8px}
+/* Avisos embaixo do botão “Enviar” (Contato → Planeje sua visita) */
+.form-notas{display:grid;gap:7px;margin:16px 0 0;font-size:13px;line-height:1.6;color:var(--suave)}
+.form-notas p{margin:0}
+.form-notas strong{color:var(--titulo);font-weight:800}
+.form-notas a{font-weight:700}
 /* Mini agenda dentro de um cartão (Contato → “Quando nos encontrar”) */
 .agenda-caixa{background:var(--azul-50);border-radius:16px;padding:12px;margin-top:6px}
 .info-card .mini-pe{margin:14px 0 0}
