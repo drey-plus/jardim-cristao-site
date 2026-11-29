@@ -1117,20 +1117,17 @@ main > .sec:last-child,.pagina > .sec:last-child{padding-bottom:64px} /* página
 .jc-video-pe a{color:#dbe8f7;font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .jc-video-pe .jc-video-dica{display:block;margin-bottom:6px;color:#eaf1fa;font-size:13px}
 .jc-video-pe .jc-video-dica strong{font-weight:800}
-/* Reel do Instagram: o player é o bloco oficial (⋯ → Incorporar), mais alto que 9:16 —
-   por isso a moldura cresce conforme o player e rola dentro da janela, sem cortar nada. */
-.jc-video--alto .jc-video-moldura--insta{aspect-ratio:auto;background:transparent;box-shadow:none;
-  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;max-height:calc(100vh - 130px)}
-.jc-video-moldura--insta blockquote{margin:0 auto !important;min-width:0 !important;max-width:100% !important;width:100% !important}
-.jc-video-moldura--insta > iframe{position:static;inset:auto;width:100%;height:auto;display:block;
-  border-radius:var(--raio);background:#000}
-.jc-video-moldura--insta > iframe.jc-insta-plano-b{aspect-ratio:9/16}
 .jc-video--alto .jc-video-caixa{width:min(430px,100%)}
 .jc-video--alto .jc-video-moldura{aspect-ratio:9/16;max-height:calc(100vh - 140px);margin:0 auto}
+/* Reel do Instagram: a janela fica alta (o cartão do Instagram põe o cabeçalho do perfil em cima
+   do vídeo) e o player preenche a moldura — sem barras de rolagem no meio. */
+.jc-video--alto .jc-video-moldura--insta{aspect-ratio:auto;height:calc(100vh - 150px);
+  max-height:860px;background:#000}
 @media (max-width:560px){
   .jc-video{padding-top:66px}
   .jc-video-fechar{top:-56px}
   .jc-video--alto .jc-video-moldura{max-height:calc(100vh - 190px)}
+  .jc-video--alto .jc-video-moldura--insta{height:calc(100vh - 230px);max-height:calc(100vh - 230px)}
 }
 
 /* TRADUÇÕES EM BOTÕES — ficam na própria barra do leitor, lado a lado */

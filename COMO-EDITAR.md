@@ -202,11 +202,13 @@ uma linha em `assets/testemunhos-data.js`, na lista `TESTEMUNHOS.instagram`:
 { code: "DceAjEXxlq9", data: "2026-08-25" }   // data = dia em que o vídeo foi publicado
 ```
 
-O clique abre o reel **dentro do site**, com “Abrir no Instagram” no rodapé. O player é o **mesmo
-código que o menu “⋯ → Incorporar” do Instagram gera** (o bloco `instagram-media` + o script
-`embed.js`) — com um plano B: se esse script for bloqueado, entra o player direto do Instagram. O
-Instagram só é chamado nesse momento (a página abre sem falar com ele), e é por isso que a Política
-de Privacidade cita o Instagram junto do YouTube e do mapa.
+O clique abre o reel **dentro do site**, com “Abrir no Instagram” no rodapé. O player é o endereço
+que o próprio Instagram usa nas incorporações (`instagram.com/reel/CODE/embed/`), dentro de uma
+janela alta que a gente controla. **De propósito, sem o script `embed.js`**: ele mede a página e
+devolve um cartão largo (cabeçalho do perfil + vídeo + rodapé), que fica espremido e com barras de
+rolagem dentro de uma janela em pé — foi o que aconteceu na primeira tentativa. O Instagram só é
+chamado no clique (a página abre sem falar com ele), e é por isso que a Política de Privacidade cita
+o Instagram junto do YouTube e do mapa.
 
 **O que o Instagram não deixa fazer:** o vídeo **começar sozinho**. Não existe “autoplay” no player
 do Instagram (o do YouTube tem) — quem abre precisa tocar no ▶. Por isso a janela mostra a linha
