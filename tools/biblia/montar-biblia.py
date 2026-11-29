@@ -62,6 +62,7 @@ TRADUCOES = [
     {
         "id": "nbv", "ebible": "poronbv", "sigla": "NBV", "nome": "Nova Bíblia Viva",
         "resumo": "Bíblia completa, em linguagem simples, de hoje.",
+        "dono": "Biblica, Inc.",
         "credito": "Biblica® Open Nova Bíblia Viva™ Copyright © 2007, 2010 by Biblica, Inc. “Biblica” é uma marca registrada na Oficina de "
                    "Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão. "
                    "A obra original está disponível gratuitamente em www.biblica.com e open.bible.",
@@ -71,6 +72,7 @@ TRADUCOES = [
     {
         "id": "blt", "ebible": "porblt", "sigla": "BLT", "nome": "Bíblia Livre Para Todos",
         "resumo": "Só o Novo Testamento, em linguagem atual.",
+        "dono": "Free Bible Ministry, Inc.",
         "credito": "Bíblia Livre Para Todos, Copyright © 2022 Free Bible Ministry, Inc.",
         "licenca": "Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional", "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
         "site": "https://ebible.org/porblt/",
@@ -210,7 +212,8 @@ def principal():
         if len(codigos) == 66 and not contagem:
             contagem = por_livro
         traducoes.append({"id": trad["id"], "sigla": trad["sigla"], "nome": trad["nome"], "resumo": trad["resumo"],
-                          "so": "" if len(codigos) == 66 else "nt", "credito": trad["credito"], "licenca": trad["licenca"],
+                          "so": "" if len(codigos) == 66 else "nt", "dono": trad.get("dono", ""),
+                          "credito": trad["credito"], "licenca": trad["licenca"],
                           "licencaUrl": trad["licencaUrl"], "site": trad["site"]})
     if not contagem:
         sys.exit("❌ É preciso ter ao menos uma tradução com a Bíblia inteira (ela dá o tamanho dos livros).")
@@ -225,8 +228,8 @@ def principal():
         "   Arquivo gravado por tools/biblia/montar-biblia.py (as listas são ajustadas lá).\n"
         "   ========================================================= */\n"
         "window.SITE_BIBLIA = " + json.dumps(indice, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
-    linhas = ["BÍBLIA DO SITE — CRÉDITOS E LICENÇAS", "=" * 37, "",
-              "O texto bíblico desta pasta vem do eBible.org (https://ebible.org), que distribui", "traduções de uso livre. Cada tradução tem a sua licença:", ""]
+    linhas = ["CRÉDITOS E LICENÇAS DO TEXTO BÍBLICO", "=" * 39, "",
+              "O texto bíblico deste site vem de duas traduções de uso livre, publicadas pelo", "eBible.org (https://ebible.org). As duas permitem ler, copiar e distribuir o texto,", "desde que o crédito e a licença sejam mantidos — é o que está abaixo:", ""]
     for t in TRADUCOES:
         linhas += [f"{t['nome']} ({t['sigla']})", f"  {t['credito']}", f"  Licença: {t['licenca']} — {t['licencaUrl']}",
                    f"  Origem: https://ebible.org/{t['ebible']}/ · {t['site']}", ""]

@@ -1,8 +1,9 @@
-BÍBLIA DO SITE — CRÉDITOS E LICENÇAS
-=====================================
+CRÉDITOS E LICENÇAS DO TEXTO BÍBLICO
+=======================================
 
-O texto bíblico desta pasta vem do eBible.org (https://ebible.org), que distribui
-traduções de uso livre. Cada tradução tem a sua licença:
+O texto bíblico deste site vem de duas traduções de uso livre, publicadas pelo
+eBible.org (https://ebible.org). As duas permitem ler, copiar e distribuir o texto,
+desde que o crédito e a licença sejam mantidos — é o que está abaixo:
 
 Nova Bíblia Viva (NBV)
   Biblica® Open Nova Bíblia Viva™ Copyright © 2007, 2010 by Biblica, Inc. “Biblica” é uma marca registrada na Oficina de Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão. A obra original está disponível gratuitamente em www.biblica.com e open.bible.

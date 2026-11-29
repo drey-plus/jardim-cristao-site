@@ -294,16 +294,30 @@
     for (var i = 0; i < lista.length; i++) if (lista[i].sigla === sigla) return lista[i].editora || "";
     return "";
   }
+  /* Crédito: uma linha curta abaixo do texto (nome, ©, licença e os créditos completos).
+     O texto legal inteiro — que a licença pede — fica em assets/biblia/LICENCAS.txt. */
+  function licencaCurta(t) {
+    var l = String(t.licenca || "");
+    if (/Atribuição-CompartilhaIgual 4\.0/.test(l)) return "Creative Commons BY-SA 4.0";
+    if (/Atribuição 4\.0/.test(l)) return "Creative Commons BY 4.0";
+    return l;
+  }
   function creditos(t) {
-    var html = "", dono;
+    var html = "", dono, lic;
     if (!t) return;
     if (t.yv) {
-      dono = t.editora || editoraDaSigla(t.sigla) || editoraDe(t.yv);
-      html = "<strong>" + esc(t.nome) + " (" + esc(t.sigla) + ")</strong> " + (dono ? "© " + esc(dono) + ". " : "") +
-        esc(t.credito) + " Texto fornecido pela Plataforma YouVersion, com a licença da editora.";
+      dono = t.credito || t.editora || editoraDaSigla(t.sigla) || editoraDe(t.yv);
+      if (dono && dono.charAt(0) !== "©") dono = "© " + dono;
+      html = "<strong>" + esc(t.nome + " (" + t.sigla + ")") + "</strong>" +
+        (dono ? " · " + esc(dono) : "") + " · pela Plataforma YouVersion";
     } else {
-      html = "<strong>" + esc(t.nome) + " (" + esc(t.sigla) + ")</strong> " + esc(t.credito) + ' Licença: <a href="' + esc(t.licencaUrl) +
-        '" target="_blank" rel="noopener">' + esc(t.licenca) + "</a>. " + esc(B.adaptacao || "");
+      dono = t.dono || "";
+      lic = licencaCurta(t);
+      html = "<strong>" + esc(t.nome + " (" + t.sigla + ")") + "</strong>" +
+        (dono ? " · © " + esc(dono) : "") +
+        (lic ? ' · <a href="' + esc(t.licencaUrl) + '" target="_blank" rel="noopener">' + esc(lic) + "</a>" : "") +
+        " · versão sem notas de rodapé" +
+        ' · <a href="assets/biblia/LICENCAS.txt">créditos completos</a>';
     }
     el.credito.innerHTML = html;
   }

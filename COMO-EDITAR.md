@@ -349,7 +349,9 @@ da página, não no `sw.js`).
   continua sendo das editoras. Copiar dali é exatamente o tipo de uso que gera notificação e processo.
 
 Os créditos das duas traduções guardadas ficam em `assets/biblia/LICENCAS.txt` (gerado junto com a
-Bíblia), e o leitor mostra a licença da tradução logo abaixo do texto.
+Bíblia). Abaixo do texto o leitor mostra só **uma linha**: tradução, © da editora, a licença com o
+link e “créditos completos” — o texto legal inteiro vive no arquivo, para não empurrar a leitura
+para baixo. Quem diz o que aparece ali é `creditos()`, em `assets/biblia.js`.
 
 No leitor, as traduções guardadas aparecem como **botões na própria barra** (ao lado de Livro e
 Capítulo), não numa lista suspensa. Se algum dia houver mais de oito traduções disponíveis — o que

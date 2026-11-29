@@ -477,7 +477,8 @@ window.SITE_BIBLIA = {
    "credito": "Biblica® Open Nova Bíblia Viva™ Copyright © 2007, 2010 by Biblica, Inc. “Biblica” é uma marca registrada na Oficina de Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão. A obra original está disponível gratuitamente em www.biblica.com e open.bible.",
    "licenca": "Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional",
    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
-   "site": "https://open.bible/"
+   "site": "https://open.bible/",
+   "dono": "Biblica, Inc."
   },
   {
    "id": "blt",
@@ -488,7 +489,8 @@ window.SITE_BIBLIA = {
    "credito": "Bíblia Livre Para Todos, Copyright © 2022 Free Bible Ministry, Inc.",
    "licenca": "Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional",
    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br",
-   "site": "https://ebible.org/porblt/"
+   "site": "https://ebible.org/porblt/",
+   "dono": "Free Bible Ministry, Inc."
   }
  ],
  "adaptacao": "No site, o texto aparece sem as notas de rodapé e com um versículo por linha, e o título de cada salmo fica acima do versículo 1. As palavras do texto não foram alteradas."

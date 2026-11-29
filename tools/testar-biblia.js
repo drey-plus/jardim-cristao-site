@@ -109,7 +109,11 @@ function subirServidor() {
     // 4) créditos e licenças junto do texto
     const credito = d.querySelector("#biblia-credito");
     conferir(credito && /Creative Commons/.test(credito.textContent), "o crédito abaixo do texto mostra a licença Creative Commons da tradução guardada");
-    conferir(d.querySelector('a[href="assets/biblia/LICENCAS.txt"]'), "a página aponta para o arquivo LICENCAS.txt");
+    conferir(credito.textContent.length < 160 && !/marca registrada|Copyright ©/.test(credito.textContent),
+      "o crédito é uma linha curta, não o texto legal inteiro (" + credito.textContent.length + " letras)");
+    conferir(!!credito.querySelector('a[href="' + "https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" + '"]') &&
+      !!credito.querySelector('a[href="assets/biblia/LICENCAS.txt"]'),
+      "o crédito tem o link da licença e o dos créditos completos");
 
     conferir(erros.length === 0, "nenhum erro de script" + (erros.length ? ": " + erros.join(" | ") : ""));
     w.close();

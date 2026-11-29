@@ -1056,7 +1056,9 @@ main > .sec:last-child,.pagina > .sec:last-child{padding-bottom:64px} /* página
 .biblia-aviso{font-family:var(--fonte);font-size:16px;line-height:1.6;text-align:center;color:var(--suave);margin:18px 0}
 .biblia-passos{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:34px 0 0}
 .biblia-passos .btn[disabled]{opacity:.4;cursor:default;pointer-events:none}
-.biblia-credito{margin:26px 0 0;padding-top:18px;border-top:1px solid var(--linha);font-size:12.5px;line-height:1.6;color:var(--suave)}
+.biblia-credito{margin:26px 0 0;padding-top:18px;border-top:1px solid var(--linha);font-size:12.5px;line-height:1.7;color:var(--suave);text-align:center}
+.biblia-credito strong{color:var(--titulo);font-weight:700}
+.biblia-credito a{color:var(--safira);font-weight:600;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 .biblia-credito:empty{display:none}
 .biblia-acoes{position:fixed;z-index:60;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
   width:max-content;max-width:calc(100vw - 24px);padding:12px 14px 12px 20px;border-radius:999px;background:#fff;box-shadow:0 14px 40px rgba(10,34,64,.28);border:1px solid var(--linha)}
