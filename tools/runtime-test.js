@@ -235,7 +235,12 @@ for (const page of PAGES) {
         "player: não usa a lista do canal, para não abrir um vídeo escondido");
     }
   }
-  assert(d.querySelectorAll("iframe").length === 0, "nada de fora é carregado ao abrir a página (sem iframe)");
+  /* A única exceção são os cartões dos reels do Instagram (página Testemunhos): eles já aparecem
+     com o player e carregam com loading="lazy", quando o trilho chega perto da tela. */
+  const iframesDeFora = [...d.querySelectorAll("iframe")].filter(f => !f.closest("[data-insta-lista]"));
+  assert(iframesDeFora.length === 0, "nada de fora é carregado ao abrir a página (sem iframe)");
+  assert([...d.querySelectorAll("[data-insta-lista] iframe, [data-insta-lista] .t-insta-quadro iframe")]
+    .every(f => f.getAttribute("loading") === "lazy"), "reels do Instagram: os players só carregam perto da tela (lazy)");
 
   /* Mapa “sob demanda”: abre dentro do cartão e o botão “Voltar” devolve tudo como era,
      sem recarregar a página (era a sensação de não conseguir voltar) */
@@ -252,32 +257,21 @@ for (const page of PAGES) {
     assert(d.activeElement === abrirMapa, "mapa: ao voltar, o cursor do teclado fica no botão “Ver o mapa aqui”");
   }
 
-  /* Testemunhos no Instagram (página Testemunhos): a lista abre o reel dentro do site */
-  const listaInsta = d.querySelector("[data-insta-lista]");
-  if (listaInsta) {
-    const itens = [...listaInsta.querySelectorAll("a[data-insta]")];
-    assert(itens.length >= 3, "testemunhos do Instagram: a lista tem os reels (" + itens.length + ")");
-    assert(!!d.querySelector("main #lista-insta") && !d.getElementById("t-insta-lista"),
-      "testemunhos do Instagram: os reels ficam na mesma seção dos testemunhos, sem título próprio");
-    assert(itens.every(a => /^https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/$/.test(a.getAttribute("href")) && a.querySelector(".t-insta-titulo")),
-      "testemunhos do Instagram: cada linha tem título e o endereço do reel");
-    const primeiro = itens[0];
-    if (primeiro) {
-      primeiro.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true, view: w, button: 0 }));
-      const janela = d.querySelector(".jc-video");
-      const ifr = janela && janela.querySelector(".jc-video-moldura--insta iframe");
-      assert(janela && janela.classList.contains("jc-video--alto") && ifr &&
-        /^https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/embed\/\?(?:.*&)?wp=\d+/.test(ifr.getAttribute("src")),
-        "testemunhos do Instagram: o clique abre o player do reel aqui dentro, em pé");
-      assert(!d.querySelector("blockquote.instagram-media") && !d.querySelector('script[src*="instagram.com/embed.js"]'),
-        "testemunhos do Instagram: sem o cartão do embed.js (que ficava espremido na janela)");
-      assert(janela && /Toque no/.test((janela.querySelector(".jc-video-dica") || {}).textContent || ""),
-        "testemunhos do Instagram: a janela avisa que o play é o do player do Instagram");
-      if (janela) {
-        janela.querySelector(".jc-video-fechar").click();
-        assert(!d.querySelector(".jc-video"), "testemunhos do Instagram: a janela fecha e o vídeo sai da página");
-      }
-    }
+  /* Testemunhos no Instagram (página Testemunhos): trilho com os players, um ao lado do outro */
+  const trilhoInsta = d.querySelector("[data-insta-lista]");
+  if (trilhoInsta) {
+    const cartoes = [...trilhoInsta.querySelectorAll(".t-insta-card")];
+    assert(cartoes.length >= 3, "testemunhos do Instagram: um cartão por reel (" + cartoes.length + ")");
+    assert(cartoes.every(c => {
+      const i = c.querySelector(".t-insta-quadro iframe");
+      const link = c.querySelector('.t-insta-base a[href*="instagram.com/reel/"]');
+      return i && /^https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/embed\/\?(?:.*&)?wp=\d+/.test(i.getAttribute("src")) &&
+        i.getAttribute("loading") === "lazy" && i.getAttribute("title") && !!link;
+    }), "testemunhos do Instagram: cada cartão tem o player do reel (carregado só quando aparece) e o “Abrir no Instagram”");
+    assert(trilhoInsta.classList.contains("rail") && !d.getElementById("t-insta-lista"),
+      "testemunhos do Instagram: os cartões ficam num trilho, dentro da seção dos testemunhos");
+    assert(d.querySelectorAll('[data-rail-nav="lista-insta"] button').length === 2,
+      "testemunhos do Instagram: setas para ver os anteriores e os próximos");
   }
 
   /* Redes no cartão (Contato): UM ícone por rede; clicar abre a lista de perfis para escolher */

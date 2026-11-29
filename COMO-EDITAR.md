@@ -202,18 +202,18 @@ uma linha em `assets/testemunhos-data.js`, na lista `TESTEMUNHOS.instagram`:
 { code: "DceAjEXxlq9", data: "2026-08-25" }   // data = dia em que o vídeo foi publicado
 ```
 
-O clique abre o reel **dentro do site**, com “Abrir no Instagram” no rodapé. O player é o endereço
-que o próprio Instagram usa nas incorporações (`instagram.com/reel/CODE/embed/`), dentro de uma
-janela alta que a gente controla. **De propósito, sem o script `embed.js`**: ele mede a página e
-devolve um cartão largo (cabeçalho do perfil + vídeo + rodapé), que fica espremido e com barras de
-rolagem dentro de uma janela em pé — foi o que aconteceu na primeira tentativa. O Instagram só é
-chamado no clique (a página abre sem falar com ele), e é por isso que a Política de Privacidade cita
-o Instagram junto do YouTube e do mapa.
+Cada reel aparece **já com o player do Instagram**, num trilho com setas (um cartão ao lado do
+outro): a pessoa toca no play do vídeo que quiser, sem sair da página. O endereço é o da
+incorporação oficial (`instagram.com/reel/CODE/embed/?cr=1&v=14&wp=…`); o quadro é montado com 430 px
+e encolhido com `transform` para caber no cartão, então o player aparece inteiro, com o botão de
+play. **De propósito, sem o script `embed.js`**: ele devolve um cartão largo que fica espremido numa
+janela em pé (foi o que aconteceu na primeira tentativa). Os players levam `loading="lazy"` — só
+carregam quando o trilho chega perto da tela, e é por isso que a Política de Privacidade diz que o
+Instagram é chamado quando a pessoa chega à seção de testemunhos.
 
 **O que o Instagram não deixa fazer:** o vídeo **começar sozinho**. Não existe “autoplay” no player
-do Instagram (o do YouTube tem) — quem abre precisa tocar no ▶. Por isso a janela mostra a linha
-“Toque no ▶ do player para começar”. Para tocar sem toque nenhum, só com o vídeo hospedado (MP4) ou
-no YouTube. Para tirar um, apague a linha. **Nada entra sozinho**: o Instagram não
+do Instagram (o do YouTube tem) — a pessoa precisa tocar no ▶. Para tocar sem toque nenhum, só com o
+vídeo hospedado (MP4) ou no YouTube. Para tirar um, apague a linha. **Nada entra sozinho**: o Instagram não
 tem um feed público como o do YouTube, então a lista é sempre à mão.
 
 11. **Menu com ícones** → `assets/site-data.js`, lista `nav` (nome, página e desenho de cada item).
