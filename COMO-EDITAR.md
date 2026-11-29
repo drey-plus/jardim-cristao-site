@@ -200,7 +200,13 @@ uma linha em `assets/testemunhos-data.js`, na lista `TESTEMUNHOS.instagram`:
 
 ```js
 { code: "DceAjEXxlq9", data: "2026-08-25" }   // data = dia em que o vídeo foi publicado
+{ code: "DafophcR4Ic", data: "2026-07-07", semPlayer: true }   // post que não toca no Instagram
 ```
+
+**Se um post não tocar no player do Instagram** (foto com áudio, restrição da Meta, post antigo),
+acrescente `semPlayer: true` naquela linha: o cartão passa a ser um convite colorido “Ver no
+Instagram”, em vez de um player que não responde. Para voltar a tentar o player, apague o
+`semPlayer`.
 
 Cada reel aparece **já com o player do Instagram**, num trilho com setas (um cartão ao lado do
 outro): a pessoa toca no play do vídeo que quiser, sem sair da página. O endereço é o da

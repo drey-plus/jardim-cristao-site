@@ -263,11 +263,13 @@ for (const page of PAGES) {
     const cartoes = [...trilhoInsta.querySelectorAll(".t-insta-card")];
     assert(cartoes.length >= 3, "testemunhos do Instagram: um cartão por reel (" + cartoes.length + ")");
     assert(cartoes.every(c => {
-      const i = c.querySelector(".t-insta-quadro iframe");
       const link = c.querySelector('.t-insta-base a[href*="instagram.com/reel/"]');
-      return i && /^https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/embed\/\?(?:.*&)?wp=\d+/.test(i.getAttribute("src")) &&
-        i.getAttribute("loading") === "lazy" && i.getAttribute("title") && !!link;
-    }), "testemunhos do Instagram: cada cartão tem o player do reel (carregado só quando aparece) e o “Abrir no Instagram”");
+      if (!link) return false;
+      const i = c.querySelector(".t-insta-quadro iframe");
+      if (!i) return !!c.querySelector(".t-insta-quadro--link");   /* post que não toca no Instagram */
+      return /^https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/embed\/\?(?:.*&)?wp=\d+/.test(i.getAttribute("src")) &&
+        i.getAttribute("loading") === "lazy" && !!i.getAttribute("title");
+    }), "testemunhos do Instagram: cada cartão tem o player do reel (carregado só quando aparece) ou o convite “Ver no Instagram”");
     assert(trilhoInsta.classList.contains("rail") && !d.getElementById("t-insta-lista"),
       "testemunhos do Instagram: os cartões ficam num trilho, dentro da seção dos testemunhos");
     assert(d.querySelectorAll('[data-rail-nav="lista-insta"] button').length === 2,

@@ -24,6 +24,8 @@ window.TESTEMUNHOS = {
      code   = o pedaço do endereço: instagram.com/reel/<CODE>/
      data   = AAAA-MM-DD
      titulo = (opcional) como aparece na lista; sem ele fica “Testemunho no culto”
+     semPlayer = (opcional) true = mostra o cartão “Ver no Instagram” em vez do player
+                 (para posts que não tocam dentro do Instagram incorporado)
    O clique abre o reel DENTRO do site (o Instagram só é chamado nesse momento) e o
    rodapé da janela tem “Abrir no Instagram”. Para tirar um, apague a linha.
    ========================================================= */
@@ -33,6 +35,6 @@ window.TESTEMUNHOS.instagram = [
   { code: "DbgouY_pHXX", data: "2026-08-01" },
   { code: "Da5egx6xyrQ", data: "2026-07-17" },
   { code: "DavHFJCxn-_", data: "2026-07-13" },
-  { code: "DafophcR4Ic", data: "2026-07-07" },
+  { code: "DafophcR4Ic", data: "2026-07-07", semPlayer: true },   // o player do Instagram não toca este post → cartão “Ver no Instagram”
   { code: "DZnICbMRl4v", data: "2026-06-15" }
 ];
