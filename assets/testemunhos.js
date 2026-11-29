@@ -21,19 +21,63 @@
   }
   function cartao(v) {
     var meta = [v.nome ? esc(v.nome) : "", data(v.data)].filter(Boolean).join('<span class="ponto"></span>');
-    return '<a class="v-card" href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + '" target="_blank" rel="noopener">' +
-      '<span class="v-thumb"><img src="' + esc(capa(v.id)) + '" alt="" width="480" height="270" loading="lazy">' +
+    var foto = v.imagem ? esc(v.imagem) : esc(capa(v.id));
+    var selo = v.exemplo ? '<span class="v-exemplo">exemplo</span>' : "";
+    var dentro = '<span class="v-thumb"><img src="' + foto + '" alt="" width="480" height="270" loading="lazy">' + selo +
       '<span class="v-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6 L18.5 12 L8.5 18 Z" fill="currentColor"/></svg></span></span>' +
-      '<span class="v-body"><h3>' + esc(titulo(v.titulo)) + '</h3><span class="v-meta">' + meta + "</span></span></a>";
+      '<span class="v-body"><h3>' + esc(titulo(v.titulo)) + '</h3><span class="v-meta">' + meta + "</span></span>";
+    /* Na prévia os cartões são exemplos: não são links (não abrem vídeo nenhum) */
+    return v.exemplo
+      ? '<div class="v-card v-card--exemplo">' + dentro + "</div>"
+      : '<a class="v-card" href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + '" target="_blank" rel="noopener">' + dentro + "</a>";
   }
   function desenhar(lista) {
-    var ok = (lista || []).filter(function (v) { return v && /^[A-Za-z0-9_-]{11}$/.test(String(v.id)) && v.titulo; });
+    var ok = (lista || []).filter(function (v) {
+      if (!v || !v.titulo) return false;
+      return v.exemplo ? !!v.imagem : /^[A-Za-z0-9_-]{11}$/.test(String(v.id));
+    });
     if (!ok.length) return false;
     alvo.className = "t-grade";
     alvo.innerHTML = ok.map(cartao).join("");
     return true;
   }
   doc.addEventListener("error", function (ev) { if (ev.target && ev.target.nodeName === "IMG" && alvo.contains(ev.target)) ev.target.style.visibility = "hidden"; }, true);
+
+  /* =========================================================
+     PRÉVIA DO VISUAL (para aprovar antes de existir vídeo)
+     Abra a página com ?previa=1 no endereço — por exemplo:
+       testemunhos.html?previa=1
+     Aparecem cartões de EXEMPLO, com uma faixa avisando. Sem esse “?previa=1”,
+     nada disto aparece: a página continua só com os vídeos de verdade.
+     ========================================================= */
+  var EXEMPLOS = [
+    { exemplo: true, titulo: "Deus restaurou o meu casamento", data: "2026-11-08", imagem: "assets/fotos/altar-900.jpg" },
+    { exemplo: true, titulo: "Encontrei uma família na igreja", data: "2026-10-25", imagem: "assets/fotos/pastora-carolina.jpg" },
+    { exemplo: true, titulo: "Aprendi a confiar em Deus nas dificuldades", data: "2026-10-11", imagem: "assets/fotos/pastor-diego.jpg" },
+    { exemplo: true, titulo: "Voltei a ter esperança", data: "2026-09-27", imagem: "assets/fotos/altar.jpg" },
+    { exemplo: true, titulo: "Deus mudou a história da minha família", data: "2026-09-13", imagem: "assets/fotos/pastora-carolina-p.jpg" },
+    { exemplo: true, titulo: "O melhor lugar para recomeçar", data: "2026-08-30", imagem: "assets/fotos/pastor-diego-p.jpg" }
+  ];
+  function previaLigada() { return /(?:^|[?&])previa=1(?:&|$)/.test(String(location.search || "")); }
+  function faixaPrevia() {
+    var aviso = doc.createElement("p");
+    aviso.className = "previa-aviso";
+    aviso.innerHTML = "<strong>Prévia do visual:</strong> os cartões abaixo são <strong>exemplos</strong> e aparecem só com " +
+      "<code>?previa=1</code> no endereço. No site publicado eles vêm sozinhos do YouTube — e abrem o vídeo aqui dentro.";
+    alvo.parentNode.insertBefore(aviso, alvo);
+    var meta = doc.createElement("meta");
+    meta.setAttribute("name", "robots");
+    meta.setAttribute("content", "noindex");
+    doc.head.appendChild(meta);
+    doc.title = "Prévia — " + doc.title;
+  }
+
+  if (previaLigada()) {
+    faixaPrevia();
+    desenhar(EXEMPLOS);
+    return;
+  }
+
   desenhar(reserva);
   if (window.__JC_ARQUIVO_UNICO || !/^https?:$/.test(String(location.protocol)) || typeof fetch !== "function") return;
   fetch("api/testemunhos").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {

@@ -562,6 +562,38 @@ async function testarAssistirAqui() {
   }
 }
 
+/* ▶ Prévia do visual dos Testemunhos (testemunhos.html?previa=1) e a mesma página sem a prévia */
+function testarPreviaTestemunhos() {
+  const html = ler("testemunhos.html");
+  const vc = new VirtualConsole();
+  vc.on("jsdomError", () => {});
+  const montar = (url) => {
+    const dom = new JSDOM(html, { url: url, runScripts: "outside-only", pretendToBeVisual: true, virtualConsole: vc });
+    const w = dom.window;
+    [...w.document.querySelectorAll("script[src]")].map(s => s.getAttribute("src")).filter(src => !/^https?:/.test(src))
+      .forEach(src => { try { w.eval(ler(src)); } catch (e) {} });
+    return w;
+  };
+
+  console.log("▶ testemunhos.html?previa=1 (prévia do visual)");
+  const w = montar("http://localhost/testemunhos.html?previa=1");
+  const d = w.document;
+  const exemplos = [...d.querySelectorAll(".v-card--exemplo")];
+  assert(exemplos.length >= 3, "prévia: cartões de exemplo aparecem (" + exemplos.length + ")");
+  assert(exemplos.every(c => c.tagName !== "A" && c.querySelector(".v-exemplo") && c.querySelector("img")),
+    "prévia: cada exemplo é marcado e não abre vídeo nenhum");
+  assert(d.querySelector(".previa-aviso") && d.querySelector('meta[name="robots"][content="noindex"]'),
+    "prévia: faixa avisando que é exemplo e página fora do Google");
+  w.close();
+
+  console.log("▶ testemunhos.html (sem ?previa=1)");
+  const normal = montar("http://localhost/testemunhos.html").document;
+  assert(normal.querySelectorAll(".v-card--exemplo").length === 0 && !normal.querySelector(".previa-aviso"),
+    "sem a prévia, nenhum cartão de exemplo aparece para o visitante");
+}
+
+testarPreviaTestemunhos();
+
 testarVideosSempreEmDia()
   .catch(e => { console.log("   FALHOU — teste dos vídeos sempre em dia parou: " + ((e && e.stack) || e)); failures++; })
   .then(testarAssistirAqui)

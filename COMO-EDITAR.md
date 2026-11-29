@@ -157,6 +157,11 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
     - o clique abre o vídeo **dentro do site**, igual à aba Mensagens. Sem nada publicado, a
       página mostra os relatos de `assets/testemunhos-data.js` e um convite aos destaques do
       Instagram do Pr. Diego.
+    - **quer ver como os cartões vão ficar antes de existir vídeo?** abra a página com
+      `testemunhos.html?previa=1` no endereço. Aparecem seis cartões de exemplo, com a capa das
+      fotos do site, uma faixa avisando que são exemplos e o selo “exemplo” em cada um. Essa
+      visualização não é indexada pelo Google e **não aparece** para quem abrir a página sem o
+      `?previa=1` — serve só para aprovar o visual.
 
 11. **Menu com ícones** → `assets/site-data.js`, lista `nav` (nome, página e desenho de cada item).
 
