@@ -585,7 +585,6 @@ main > .sec:last-child,.pagina > .sec:last-child{padding-bottom:64px} /* página
 .info-card p{font-size:14.5px;color:var(--texto);margin:0}
 .info-card p + p{margin-top:8px}
 .info-card a{font-weight:700}
-.dir-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .field{margin-bottom:16px}
 .field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px;color:var(--titulo)}
 .field input,.field textarea,.field select{width:100%;border:1.6px solid #CBD6E6;border-radius:var(--raio-p);padding:12px 15px;font:inherit;font-size:15.5px;background:#fff;color:var(--tinta);transition:border-color .18s ease, box-shadow .18s ease}
@@ -1010,10 +1009,15 @@ main > .sec:last-child,.pagina > .sec:last-child{padding-bottom:64px} /* página
   .biblia-passos .btn{flex:1 1 100%}
 }
 
-/* Bloco "Como chegar" dentro de "Nossa sede" (contato) e "Quando nos encontrar" (home) */
-.mapa-corpo .chegar{display:flex;align-items:center;gap:10px;margin-top:12px}
+/* “Nossa sede” (Contato) — um cartão só: rótulo “Endereço”, nome da igreja,
+   o título “Como chegar” com ícone, o endereço com CEP e os botões */
+.mapa-corpo .sede-rotulo{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin:6px 0 0}
+.mapa-corpo .sede-nome{font-size:17.5px;font-weight:800;color:#fff;margin:0}
+.mapa-corpo .chegar{display:flex;align-items:center;gap:10px;margin-top:14px}
 .mapa-corpo .chegar .icon-orb{width:36px;height:36px;margin:0;background:rgba(255,255,255,.18);color:#fff}
-.mapa-corpo .chegar h3{font-size:16px}
+.mapa-corpo .chegar .icon-orb .ic svg{width:19px;height:19px}
+.mapa-corpo .chegar h3{font-size:16px;margin:0}
+.mapa-corpo .endereco{font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.88);margin:0}
 .quando h3{margin:0 0 8px;font-size:18px}
 .quando-lista{list-style:none;margin:0 0 10px;padding:0;font-size:15px;color:var(--suave)}
 .quando-lista li{margin:2px 0}

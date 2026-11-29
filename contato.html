@@ -35,31 +35,24 @@
           <div class="pilha">
             <!-- ✏️ EDITE os dados abaixo em conjunto com assets/site-data.js -->
             <div class="pilha" id="endereco">
-              <!-- O mapa do Google só é carregado depois que a pessoa toca em “Ver o mapa aqui” -->
+              <!-- O mapa do Google só é carregado depois que a pessoa toca em “Ver o mapa aqui”.
+                   UM cartão só para o endereço: rótulo, nome da igreja, “Como chegar” (com ícone),
+                   o endereço com CEP e os botões. Não repita o endereço em outro lugar. -->
               <div class="mapa" data-embed="mapa" data-embed-titulo="Mapa: Igreja Evangélica Jardim Cristão, Rua José Maria Lisboa, 283" data-embed-src="https://www.google.com/maps?q=Igreja+Evang%C3%A9lica+Jardim+Crist%C3%A3o%2C+Rua+Jos%C3%A9+Maria+Lisboa%2C+283%2C+S%C3%A3o+Paulo&amp;z=17&amp;hl=pt-BR&amp;output=embed" data-embed-fora="https://maps.app.goo.gl/oxneXcweUiTopgmt9">
                 <img src="assets/fotos/altar-900.jpg" alt="" width="900" height="498">
                 <div class="mapa-corpo">
                   <span class="tag">Nossa sede</span>
-                  <h2 class="visually-hidden">Endereço</h2>
-                  <h3>Igreja Evangélica Jardim Cristão</h3>
-                  <p>Rua José Maria Lisboa, 283 — Andar Térreo · Jardim Paulista, São Paulo</p>
+                  <h2 class="sede-rotulo">Endereço</h2>
+                  <p class="sede-nome">Igreja Evangélica Jardim Cristão</p>
+                  <div class="chegar">
+                    <span class="icon-orb"><span data-ic="rota"></span></span>
+                    <h3>Como chegar</h3>
+                  </div>
+                  <p class="endereco">Rua José Maria Lisboa, 283 — Andar Térreo<br>Jardim Paulista · São Paulo — SP<br>CEP 01423-001</p>
                   <div class="acoes">
                     <button class="btn btn-light btn-sm" type="button" data-embed-abrir><span data-ic="pin"></span> Ver o mapa aqui</button>
                     <a class="btn btn-outline-light btn-sm" href="https://maps.app.goo.gl/oxneXcweUiTopgmt9" target="_blank" rel="noopener">Abrir no Google Maps</a>
-                  </div>
-                </div>
-              </div>
-              <div class="card info-card">
-                <div class="icon-orb"><span data-ic="rota"></span></div>
-                <div>
-                  <h3>Como chegar</h3>
-                  <p>Rua José Maria Lisboa, 283 — Andar Térreo<br>Jardim Paulista · São Paulo — SP<br>CEP 01423-001</p>
-                  <p>Escolha o aplicativo para traçar a rota:</p>
-                  <div class="dir-btns">
-                    <a class="btn btn-primary btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=-23.5704389,-46.655575" target="_blank" rel="noopener">Google Maps</a>
-                    <a class="btn btn-ghost btn-sm" href="https://waze.com/ul?ll=-23.5704389,-46.655575&amp;navigate=yes" target="_blank" rel="noopener">Waze</a>
-                    <a class="btn btn-ghost btn-sm" href="https://maps.apple.com/?daddr=-23.5704389,-46.655575&amp;q=Igreja%20Jardim%20Crist%C3%A3o" target="_blank" rel="noopener">Apple Maps</a>
-                    <button class="btn btn-suave btn-sm" type="button" data-copy="Rua José Maria Lisboa, 283 — Andar Térreo, Jardim Paulista, São Paulo — SP, CEP 01423-001" data-copy-msg="end-msg" data-copy-ok="Endereço copiado"><span data-ic="copia"></span> Copiar endereço</button>
+                    <button class="btn btn-outline-light btn-sm" type="button" data-copy="Rua José Maria Lisboa, 283 — Andar Térreo, Jardim Paulista, São Paulo — SP, CEP 01423-001" data-copy-msg="end-msg" data-copy-ok="Endereço copiado"><span data-ic="copia"></span> Copiar endereço</button>
                   </div>
                   <p class="copy-ok" id="end-msg" aria-live="polite"></p>
                 </div>
