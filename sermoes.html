@@ -25,7 +25,9 @@
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/site-data.js" defer></script>
   <script src="assets/videos-data.js" defer></script>
+  <script src="assets/instagram-data.js" defer></script>
   <script src="assets/app.js" defer></script>
+  <script src="assets/instagram.js" defer></script>
   <script src="assets/analytics.js" defer></script>
 </head>
 <body>
@@ -81,6 +83,37 @@
         <div class="rail" id="trilho-curtos" tabindex="0" role="region" aria-label="Vídeos curtos — deslize para o lado para ver todos" data-videos="curtos" data-n="6">
           <p class="v-vazio">Os vídeos curtos ficam no <a href="https://www.youtube.com/@Pastoracarolinacotrim" target="_blank" rel="noopener">canal da Pra. Carolina Cotrim no YouTube</a>.</p>
         </div>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM DOS PASTORES
+         No Instagram os pastores publicam quase todo dia. Os vídeos entram sozinhos:
+         no site publicado, api/instagram.js lê os perfis pela API oficial da Meta
+         (precisa de INSTAGRAM_TOKEN e INSTAGRAM_USER_ID na Vercel — passo a passo em
+         COMO-CONECTAR-INSTAGRAM.md). Enquanto isso não estiver ligado, aparece a lista
+         de reserva de assets/instagram-data.js. Cada cartão abre o vídeo no Instagram. -->
+    <section class="sec" aria-labelledby="t-instagram">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="sec-title" id="t-instagram">Também <strong>no Instagram</strong></h2>
+          <p class="sec-sub">É no Instagram que eles publicam quase todo dia. Toque em um vídeo para assistir no perfil.</p>
+        </div>
+
+        <div class="insta-sub">
+          <span class="ic" data-ic="instagram"></span>Pr. Diego Cotrim
+          <a href="https://www.instagram.com/pastordiegocotrim/" target="_blank" rel="noopener">@pastordiegocotrim</a>
+          <div class="rail-nav" data-rail-nav="trilho-insta-pastor"></div>
+        </div>
+        <div class="rail" id="trilho-insta-pastor" tabindex="0" role="region" data-insta="pastor" data-n="6"
+             aria-label="Vídeos do Pr. Diego Cotrim no Instagram — deslize para o lado para ver todos"></div>
+
+        <div class="insta-sub">
+          <span class="ic" data-ic="instagram"></span>Pra. Carolina Cotrim
+          <a href="https://www.instagram.com/carolinagcotrim/" target="_blank" rel="noopener">@carolinagcotrim</a>
+          <div class="rail-nav" data-rail-nav="trilho-insta-pastora"></div>
+        </div>
+        <div class="rail" id="trilho-insta-pastora" tabindex="0" role="region" data-insta="pastora" data-n="6"
+             aria-label="Vídeos da Pra. Carolina Cotrim no Instagram — deslize para o lado para ver todos"></div>
       </div>
     </section>
 

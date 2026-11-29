@@ -231,9 +231,16 @@ do Instagram (o do YouTube tem) — a pessoa precisa tocar no ▶. Para tocar se
 vídeo hospedado (MP4) ou no YouTube. Para tirar um, apague a linha. **Nada entra sozinho**: o Instagram não
 tem um feed público como o do YouTube, então a lista é sempre à mão.
 
-11. **Menu com ícones** → `assets/site-data.js`, lista `nav` (nome, página e desenho de cada item).
+11. **Instagram dos pastores** (aba Mensagens → “Também no Instagram”)
+    → entra sozinho pelo programa `api/instagram.js`, que lê os perfis pela API oficial da Meta.
+    Para ligar, siga **`COMO-CONECTAR-INSTAGRAM.md`** (uma vez só: conta profissional + Página do
+    Facebook + token na Vercel). Enquanto não estiver ligado, aparecem os cartões de
+    `assets/instagram-data.js` e o botão “Ver os vídeos no Instagram”.
+    Termina em **55 dias**: renove o token para os vídeos não pararem de atualizar.
 
-12. **Redes sociais (topo e rodapé)** → `assets/site-data.js`, lista `redes`. Tem **um ícone por
+12. **Menu com ícones** → `assets/site-data.js`, lista `nav` (nome, página e desenho de cada item).
+
+13. **Redes sociais (topo e rodapé)** → `assets/site-data.js`, lista `redes`. Tem **um ícone por
     rede** nos dois lugares — no topo e no rodapé — e o ícone abre a lista dos perfis daquela rede
     (Instagram: igreja, Pr. Diego e Pra. Carolina; YouTube: os dois canais), para a pessoa escolher.
     Rede com um perfil só (TikTok) vai direto, sem lista. No rodapé a lista abre para cima, para
@@ -247,11 +254,11 @@ tem um feed público como o do YouTube, então a lista é sempre à mão.
     Para mudar em que largura eles somem, procure em `assets/styles.css` os blocos
     `@media (max-width:1180px)`, `@media (max-width:1080px)` e `@media (max-width:560px)`.
 
-13. **Cores** → topo de `assets/styles.css` (`:root`). Paleta atual: azul-safira do altar
+14. **Cores** → topo de `assets/styles.css` (`:root`). Paleta atual: azul-safira do altar
     (`--safira` e os tons `--azul-…`), verde-folha do logo (`--folha`, usado nos traços e
     etiquetas) e âmbar das luzes do altar (`--ambar`, usado nos botões sobre o azul).
 
-14. **Ícones nas páginas** → `<span data-ic="pin"></span>` vira um desenho. Os nomes disponíveis
+15. **Ícones nas páginas** → `<span data-ic="pin"></span>` vira um desenho. Os nomes disponíveis
     estão na lista `ICONS`, no começo de `assets/app.js` (pin, calendar, oferta, hands, whatsapp…).
 
 ## 📖 Bíblia: que traduções podem entrar (e quais não podem)
