@@ -625,19 +625,28 @@ main > .sec:last-child,.pagina > .sec:last-child{padding-bottom:64px} /* página
 .outras-formas{background:var(--azul-50);border:1px dashed #A9C3EE;border-radius:var(--raio-p);padding:20px 20px 16px;margin-top:18px}
 .outras-formas h3{font-size:16.5px;margin:0 0 4px;color:var(--titulo)}
 .outras-formas .ajuda{font-size:13.5px;color:var(--azul-700);margin:0 0 16px}
-.agenda--mini{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.agenda--mini .agenda-item{padding:16px 8px 12px;gap:2px;border-radius:14px;box-shadow:0 2px 10px rgba(10,34,64,.07)}
-.agenda--mini .agenda-bola{width:44px;height:44px;margin-bottom:6px}
-.agenda--mini .agenda-bola .ic svg{width:20px;height:20px}
-.agenda--mini .agenda-dia{font-size:12.5px}
-.agenda--mini .agenda-hora{font-size:19px}
-.agenda--mini .agenda-nome{font-size:11px;line-height:1.25}
-.agenda--mini .agenda-selo{font-size:9.5px;padding:3px 8px;top:-9px}
+.agenda--mini{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.agenda--mini .agenda-item{padding:14px 4px 10px;gap:1px;border-radius:12px;box-shadow:0 2px 8px rgba(10,34,64,.07)}
+.agenda--mini .agenda-bola{width:34px;height:34px;margin-bottom:5px}
+.agenda--mini .agenda-bola .ic svg{width:16px;height:16px}
+.agenda--mini .agenda-dia{font-size:11px}
+.agenda--mini .agenda-hora{font-size:16.5px}
+.agenda--mini .agenda-nome{font-size:9.5px;line-height:1.2}
+.agenda--mini .agenda-selo{font-size:8px;padding:2px 6px;top:-8px;letter-spacing:.02em}
 .outras-formas .wa-linha{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:13.5px;color:var(--azul-700)}
 .outras-formas .wa-linha strong{color:var(--titulo)}
 .outras-formas .wa-linha .rede-icone{flex:none;margin:0}
 .outras-formas .nota-fina{font-size:12.5px;color:var(--suave);margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(59,125,224,.2)}
-@media (max-width:520px){.agenda--mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* No celular os quatro não cabem lado a lado: voltam a ficar dois por linha */
+@media (max-width:560px){
+  .agenda--mini{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .agenda--mini .agenda-item{padding:16px 8px 12px}
+  .agenda--mini .agenda-bola{width:40px;height:40px}
+  .agenda--mini .agenda-bola .ic svg{width:19px;height:19px}
+  .agenda--mini .agenda-dia{font-size:12px}
+  .agenda--mini .agenda-hora{font-size:18px}
+  .agenda--mini .agenda-nome{font-size:10.5px}
+}
 .pix-card p{font-size:13.5px;color:var(--suave);margin:0}
 .pix-key{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:10px 0 12px}
 .pix-key code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:19px;font-weight:700;white-space:nowrap;color:var(--titulo);background:var(--azul-50);padding:9px 15px;border-radius:12px}
