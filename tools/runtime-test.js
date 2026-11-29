@@ -303,14 +303,36 @@ for (const page of PAGES) {
   // formulário
   const form = d.getElementById("form-visita");
   if (form) {
+    const botao = form.querySelector('button[type="submit"]');
+    const erro = d.getElementById("f-nome-erro");
+    assert(botao && /Falar com a igreja no WhatsApp/.test(botao.textContent) && botao.getAttribute("data-evento") === "lead_visita",
+      "formulário: botão diz o que faz e avisa a conversão (data-evento)");
+
     let opened = null;
     w.open = (u) => { opened = u; };
+
+    /* sem nome: mostra o aviso e não abre nada */
+    form.elements.nome.value = "";
+    form.dispatchEvent(new w.Event("submit", { cancelable: true }));
+    assert(opened === null && erro && !erro.hidden && form.elements.nome.getAttribute("aria-invalid") === "true",
+      "formulário: sem nome, aparece o aviso e o WhatsApp não abre");
+
+    /* com nome: abre o WhatsApp já com nome e culto escolhido, e a conversão é avisada */
+    const avisos = [];
+    w.dataLayer = { push: (o) => avisos.push(o) };
+    w.fbq = (a, b) => avisos.push(a + ":" + b);
     form.elements.nome.value = "Maria Teste";
+    form.elements.quando.value = "Domingo, 18h — Culto da noite";
     form.elements.mensagem.value = "Vamos no domingo!";
     form.dispatchEvent(new w.Event("submit", { cancelable: true }));
     assert(opened && opened.startsWith("https://wa.me/5511940648697?text="), "formulário: abre o WhatsApp");
     assert(opened && opened.includes("Maria%20Teste"), "formulário: nome vai na mensagem");
     assert(opened && opened.includes("domingo"), "formulário: recado vai na mensagem");
+    const mensagem = decodeURIComponent((opened.split("text=")[1] || ""));
+    assert(/Culto que pretendo visitar: Domingo, 18h/.test(mensagem), "formulário: o culto escolhido vai na mensagem pronta");
+    assert(erro.hidden && !form.elements.nome.getAttribute("aria-invalid"), "formulário: o aviso vermelho some depois de preencher");
+    assert(avisos.some(a => a && a.event === "lead_whatsapp") && avisos.some(a => a === "track:Lead"),
+      "formulário: a conversão é avisada para o dataLayer/GA4 e para o Pixel (quando existirem)");
   }
 
   assert(errors.length === 0, "nenhum erro de script" + (errors.length ? " → " + errors[0].slice(0, 260) : ""));

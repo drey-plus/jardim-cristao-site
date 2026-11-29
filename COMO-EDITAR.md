@@ -449,6 +449,25 @@ Quando o site estiver no seu domínio (ex.: `jardimcristao.org.br`), adicione em
 
 (use a URL exata de cada página; na home fica só `.../`). Isso é recomendado para o Google Ads/Ad Grants.
 
+## 📈 Medir o clique do formulário (conversão)
+
+O botão **“Falar com a igreja no WhatsApp”** (página Contato → Planeja sua visita) já avisa
+a conversão para quem estiver na página, **sem carregar nenhum script de terceiros**:
+
+- `dataLayer.push({ event: "lead_whatsapp", formulario: "formulario_visita" })` — serve para o Google Tag Manager;
+- `gtag("event", "generate_lead", …)` — GA4 / Google Ads;
+- `fbq("track", "Lead")` — Meta Pixel;
+- `window.JC_LEAD({ origem })` — se um dia quiser um gancho próprio.
+
+Enquanto **nenhum** desses códigos estiver na página, nada sai do navegador (e nada fica guardado —
+é o que a Política de Privacidade promete). Para medir de verdade, cole no `<head>` o código do
+Google Tag Manager (ou do GA4/Pixel) e crie o evento de conversão com o nome `lead_whatsapp`
+(ou `generate_lead` / `Lead`). A partir daí os cliques no botão passam a ser contados; o botão
+também tem `data-evento="lead_visita"`, que serve de gatilho no GTM sem mexer em código.
+
+⚠️ Se um dia entrarem scripts de terceiros (Analytics, Pixel, mapa embutido de verdade), atualize a
+Política de Privacidade para dizer isso — ela hoje afirma que o site não guarda dados.
+
 ## 🚀 Como publicar (gratuito ou quase)
 
 O Google Ad Grants **exige domínio próprio + HTTPS**. Opções:

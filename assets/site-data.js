@@ -39,7 +39,8 @@ window.SITE_DATA = {
     telefoneLink: "+5511940648697",
     whatsappUrl: "https://wa.me/5511940648697",
     email: "", // ✏️ Quando tiver e-mail oficial (ex.: contato@seudominio.org.br), preencha aqui
-    horarioRodape: "Domingos, 10h e 18h · Quartas e sextas, 19h30", // ✏️ resumo dos horários (barra do topo e rodapé)
+    horarioRodape: "Domingos, 10h e 18h · Quartas e sextas, 19h30",
+    atendimento: "de segunda a sexta, das 9h às 17h", // ✏️ resumo dos horários (barra do topo e rodapé)
     endereco: {
       rua: "Rua José Maria Lisboa, 283 — Andar Térreo",
       bairro: "Jardim Paulista",

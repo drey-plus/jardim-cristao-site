@@ -947,24 +947,55 @@
      (nenhum dado é gravado em servidor: a conversa abre no próprio
      WhatsApp do visitante — ver Política de Privacidade)
      ========================================================= */
+  /* =========================================================
+     AVISO DE CONVERSÃO (botão do formulário → WhatsApp)
+     Nada de script de terceiros é carregado daqui: o aviso só vale para quem já
+     estiver na página. No dia em que a igreja colar o código do Google Tag Manager,
+     do GA4, do Google Ads ou do Meta Pixel, estes avisos passam a contar a conversão
+     sem precisar mexer no site. Sem nenhum deles, nada é enviado para fora.
+     ========================================================= */
+  function avisarConversao(origem) {
+    try {
+      if (window.dataLayer && typeof window.dataLayer.push === "function") {
+        window.dataLayer.push({ event: "lead_whatsapp", formulario: origem });
+      }
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "generate_lead", { metodo: "whatsapp", formulario: origem });
+      }
+      if (typeof window.fbq === "function") window.fbq("track", "Lead");
+      if (typeof window.JC_LEAD === "function") window.JC_LEAD({ origem: origem });
+    } catch (erro) {}
+  }
+
   var form = doc.getElementById("form-visita");
   if (form) {
+    var erroNome = doc.getElementById("f-nome-erro");
+    var mostrarErro = function (mostrar) {
+      if (erroNome) erroNome.hidden = !mostrar;
+      if (mostrar) form.elements.nome.setAttribute("aria-invalid", "true");
+      else form.elements.nome.removeAttribute("aria-invalid");
+    };
+    /* enquanto a pessoa digita o nome, o aviso vermelho sai */
+    form.elements.nome.addEventListener("input", function () { mostrarErro(false); });
+
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var nome = (form.elements.nome.value || "").trim();
       var quando = form.elements.quando ? form.elements.quando.value : "";
       var msg = (form.elements.mensagem.value || "").trim();
       if (nome.length < 2) {
+        mostrarErro(true);
         form.elements.nome.focus();
-        form.elements.nome.setAttribute("aria-invalid", "true");
         return;
       }
-      form.elements.nome.removeAttribute("aria-invalid");
+      mostrarErro(false);
+      /* A mensagem já vai com o nome e o culto escolhido: a equipe responde com contexto. */
       var texto = "Olá! Vim pelo site da Igreja Jardim Cristão.\n" +
         "Meu nome é " + nome + ".\n" +
-        (quando ? "Gostaria de visitar no próximo culto: " + quando + ".\n" : "") +
+        (quando ? "Culto que pretendo visitar: " + quando + ".\n" : "Gostaria de saber os horários dos cultos.\n") +
         (msg ? "Recado: " + msg + "\n" : "") +
         "Podem me passar mais informações? Obrigado(a)!";
+      avisarConversao("formulario_visita");
       window.open(comTexto(waUrl, texto), "_blank", "noopener");
     });
   }

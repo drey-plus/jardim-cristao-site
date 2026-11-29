@@ -61,7 +61,7 @@
               <div class="icon-orb icon-orb--gold"><span data-ic="whatsapp"></span></div>
               <div>
                 <h3>Telefone &amp; WhatsApp</h3>
-                <p>Secretaria: seg. a sex., 9h–17h <em>(confirme o horário de atendimento)</em></p>
+                <p>Atendimento: <span data-bind="text:contato.atendimento">de segunda a sexta, das 9h às 17h</span>.</p>
                 <p><a class="link-more" href="https://wa.me/5511940648697" target="_blank" rel="noopener">Chamar no WhatsApp agora <span data-ic="arrow"></span></a></p>
               </div>
             </div>
@@ -113,12 +113,14 @@
           <!-- COLUNA 2: formulário de visita e pedido de oração -->
           <div class="pilha">
             <div class="form-card" id="visita">
-              <span class="eyebrow">Planeje sua visita</span>
-              <h2>Preencha, e a conversa abre no WhatsApp</h2>
+              <span class="eyebrow">Sua primeira visita</span>
+              <h2>Planeje sua visita em 1 minuto</h2>
+              <p class="form-sub">Conte seu nome e a gente cuida do resto.</p>
               <form id="form-visita" novalidate>
               <div class="field">
-                <label for="f-nome">Seu nome *</label>
-                <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="80" placeholder="Como podemos te chamar?">
+                <label for="f-nome">Seu nome <span class="obrig" aria-hidden="true">*</span></label>
+                <input id="f-nome" name="nome" type="text" autocomplete="name" required maxlength="80" placeholder="Como podemos te chamar?" aria-describedby="f-nome-erro">
+                <p class="field-erro" id="f-nome-erro" role="alert" hidden>Escreva seu nome para a gente saber com quem falar.</p>
               </div>
               <div class="field">
                 <label for="f-quando">Qual culto você pretende visitar?</label>
@@ -130,22 +132,19 @@
                   <option>Sexta, 19h30 — Culto de Sexta</option>
                 </select>
               </div>
-              <div class="field">
-                <label for="f-msg">Quer contar algo antes? (opcional)</label>
-                <textarea id="f-msg" name="mensagem" rows="4" maxlength="500" placeholder="Ex.: vou com meu cônjuge e dois filhos; temos dúvidas sobre o ministério infantil."></textarea>
+              <div class="field field--opc">
+                <label for="f-msg">Quer contar algo antes? <span class="opc">opcional</span></label>
+                <textarea id="f-msg" name="mensagem" rows="3" maxlength="500" placeholder="Ex.: vou com meu cônjuge e dois filhos; temos dúvidas sobre o ministério infantil."></textarea>
               </div>
-              <button class="btn btn-primary btn-lg btn-bloco" type="submit">
+              <button class="btn btn-primary btn-lg btn-bloco" type="submit" data-evento="lead_visita">
                 <span data-ic="whatsapp"></span>
-                Enviar pelo WhatsApp
+                Falar com a igreja no WhatsApp
               </button>
-              <!-- ✏️ Avisos do formulário: o que é obrigatório, o que acontece ao enviar e o que fazemos com os dados -->
-              <div class="form-notas">
-                <p>Campos obrigatórios.</p>
-                <p>Ao enviar o formulário, você autoriza a abertura de uma conversa pelo WhatsApp com a <strong>equipe da igreja</strong>.</p>
-                <p><strong>Clicando</strong> em “Enviar”, o WhatsApp será aberto com sua mensagem preparada para revisão e envio por você.</p>
-                <p><strong>Privacidade e segurança:</strong> este site não armazena as informações preenchidas.</p>
-                <p>Para mais informações, consulte nossa <a href="privacidade.html">Política de Privacidade</a>.</p>
-              </div>
+              <p class="form-espera">Respondemos <span data-bind="text:contato.atendimento">de segunda a sexta, das 9h às 17h</span>.</p>
+              <!-- ✏️ Um aviso só: o que acontece ao clicar e o que fazemos com os dados.
+                   O asterisco no nome já diz o que é obrigatório. -->
+              <p class="form-notas">Ao enviar, abrimos o WhatsApp com a sua mensagem pronta — nada fica salvo
+                neste site. <a href="privacidade.html">Política de Privacidade</a>.</p>
               </form>
             </div>
 
