@@ -481,7 +481,9 @@ eles que mantêm os vídeos em dia). **Não publique** as pastas `site-em-arquiv
 está feita pelo arquivo `.vercelignore`.)
 
 Só no site publicado (com endereço `https://…`) o mapa aparece **dentro**
-da página ao tocar em “Ver no mapa aqui”.
+da página ao tocar em “Ver no mapa aqui”. Enquanto ele está aberto, um botão
+**Voltar** (no canto do cartão, e a tecla Esc) tira o mapa e devolve o cartão
+como era — ninguém precisa recarregar a página.
 
 ## ⚠️ Antes de publicar, revise sempre
 

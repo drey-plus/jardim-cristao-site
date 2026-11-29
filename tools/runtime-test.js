@@ -237,6 +237,21 @@ for (const page of PAGES) {
   }
   assert(d.querySelectorAll("iframe").length === 0, "nada de fora é carregado ao abrir a página (sem iframe)");
 
+  /* Mapa “sob demanda”: abre dentro do cartão e o botão “Voltar” devolve tudo como era,
+     sem recarregar a página (era a sensação de não conseguir voltar) */
+  const abrirMapa = d.querySelector("[data-embed-abrir]");
+  if (abrirMapa) {
+    const caixa = abrirMapa.closest("[data-embed]");
+    abrirMapa.click();
+    const quadro = caixa && caixa.querySelector("iframe");
+    const voltar = caixa && caixa.querySelector(".embed-voltar");
+    assert(!!quadro && !!voltar, "mapa: abre dentro do cartão e mostra o botão “Voltar”");
+    if (voltar) voltar.click();
+    assert(!caixa.querySelector("iframe") && !caixa.querySelector(".embed-voltar") && !caixa.hasAttribute("data-embed-ligado"),
+      "mapa: “Voltar” devolve o cartão igual ao de antes (sem recarregar a página)");
+    assert(d.activeElement === abrirMapa, "mapa: ao voltar, o cursor do teclado fica no botão “Ver o mapa aqui”");
+  }
+
   // menu do celular
   const toggle = d.getElementById("nav-toggle");
   if (toggle) {

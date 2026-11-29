@@ -1009,10 +1009,16 @@ main > .sec:last-child,.pagina > .sec:last-child{padding-bottom:64px} /* página
   .biblia-passos .btn{flex:1 1 100%}
 }
 
-/* “Nossa sede” (Contato) — um cartão só: rótulo “Endereço”, nome da igreja,
+/* “Nossa sede” (Contato) — um cartão só: nome da igreja,
    o título “Como chegar” com ícone, o endereço com CEP e os botões */
-.mapa-corpo .sede-rotulo{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin:6px 0 0}
 .mapa-corpo .sede-nome{font-size:17.5px;font-weight:800;color:#fff;margin:0}
+/* Botão “Voltar” que aparece por cima do mapa/vídeo carregado dentro do cartão */
+.embed-voltar{position:absolute;top:12px;right:12px;z-index:4;display:inline-flex;align-items:center;gap:6px;
+  min-height:40px;padding:8px 15px;border:0;border-radius:999px;background:#fff;color:var(--azul-800);
+  font:inherit;font-size:13.5px;font-weight:800;line-height:1;cursor:pointer;
+  box-shadow:0 8px 22px rgba(6,26,54,.32);transition:background .18s ease, color .18s ease, transform .18s ease}
+.embed-voltar:hover,.embed-voltar:focus-visible{background:var(--folha);color:var(--azul-900);transform:translateY(-1px)}
+.embed-voltar .ic svg{width:16px;height:16px}
 .mapa-corpo .chegar{display:flex;align-items:center;gap:10px;margin-top:14px}
 .mapa-corpo .chegar .icon-orb{width:36px;height:36px;margin:0;background:rgba(255,255,255,.18);color:#fff}
 .mapa-corpo .chegar .icon-orb .ic svg{width:19px;height:19px}

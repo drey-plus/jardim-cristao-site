@@ -876,6 +876,26 @@
     quadro.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     caixa.appendChild(quadro);
     caixa.setAttribute("data-embed-ligado", "");
+
+    /* Botão “Voltar”: tira o mapa/vídeo de dentro do cartão e devolve tudo como era,
+       sem recarregar a página. (Esc também fecha.) */
+    var voltar = doc.createElement("button");
+    voltar.type = "button";
+    voltar.className = "embed-voltar";
+    voltar.innerHTML = icon("esq") + "<span>Voltar</span>";
+    voltar.setAttribute("title", "Fechar e voltar para a foto");
+    voltar.setAttribute("aria-label", "Fechar e voltar para a foto");
+    function fechar() {
+      if (quadro.parentNode) quadro.parentNode.removeChild(quadro);
+      if (voltar.parentNode) voltar.parentNode.removeChild(voltar);
+      caixa.removeAttribute("data-embed-ligado");
+      doc.removeEventListener("keydown", tecla);
+      try { b.focus(); } catch (erro) {}
+    }
+    function tecla(ev2) { if (ev2.key === "Escape" || ev2.key === "Esc") fechar(); }
+    voltar.addEventListener("click", fechar);
+    doc.addEventListener("keydown", tecla);
+    caixa.appendChild(voltar);
     try { quadro.focus(); } catch (erro) {}
   });
 
