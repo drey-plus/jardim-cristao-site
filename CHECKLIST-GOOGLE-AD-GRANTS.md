@@ -50,6 +50,12 @@ incompletos — este projeto já nasce com a maioria dos requisitos abaixo.
    `python3 tools/atualizar-videos.py` e publique de novo); revise os eventos pelo
    menos a cada trimestre (30–90 dias).
 
+## Medição de tráfego e de cliques (feita)
+
+O site agora envia visitas e cliques para o Google — basta colar os códigos em
+`assets/site-data.js` → `analytics`. O diagnóstico, o mapa completo dos cliques, o passo a passo
+de ativação e as regras que dependem disso estão em **[`ANALISE-CLICKS-GOOGLE.md`](ANALISE-CLICKS-GOOGLE.md)**.
+
 ## Regras mensais do Ad Grants (para não perder o benefício)
 
 - Login na conta Ads **pelo menos 1×/mês** e ao menos **1 conversão registrada/mês**

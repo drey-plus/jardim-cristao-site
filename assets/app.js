@@ -320,6 +320,9 @@
             "<li>" + icon("pin") + "<span>" + esc(e.rua) + "<br>" + esc(e.bairro) + " — " + esc(e.cidadeUf) + "<br>" + esc(e.cep) +
               '<br><a href="' + esc(e.mapsUrl) + '" target="_blank" rel="noopener">Abrir no Google Maps</a></span></li>' +
             "<li>" + icon("phone") + '<span><a href="tel:' + esc(get("contato.telefoneLink")) + '">' + esc(get("contato.telefone")) + "</a><br>Telefone e WhatsApp</span></li>" +
+            (get("contato.email")
+              ? "<li>" + icon("mail") + '<span><a href="mailto:' + esc(get("contato.email")) + '">' + esc(get("contato.email")) + "</a><br>E-mail da igreja</span></li>"
+              : "") +
             "<li>" + icon("clock") + "<span>" + esc(resumoHorarios) + '<br><a href="eventos.html">Ver a agenda</a></span></li>' +
           "</ul></div>" +
         "</div>" +

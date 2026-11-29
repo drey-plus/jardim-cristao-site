@@ -34,11 +34,26 @@ window.SITE_DATA = {
   },
 
   /* ── Contato ──────────────────────────────────────────── */
+  /* =========================================================
+     GOOGLE (medição de audiência e de cliques)
+     Enquanto estiver vazio, NADA do Google é carregado — a página não fala com
+     eles. Veja o passo a passo em ANALISE-CLICKS-GOOGLE.md.
+       ga4   = “ID de métricas” do Google Analytics 4  (ex.: G-ABC12DE3FG)
+       ads   = “ID da conta” do Google Ads / Ad Grants  (ex.: AW-123456789)
+       rotuloConversao = rótulo de uma conversão criada no Ads (opcional; sem ele,
+                         as conversões são importadas do GA4)
+     ========================================================= */
+  analytics: {
+    ga4: "",
+    ads: "",
+    rotuloConversao: ""
+  },
+
   contato: {
     telefone: "+55 11 94064-8697",
     telefoneLink: "+5511940648697",
     whatsappUrl: "https://wa.me/5511940648697",
-    email: "", // ✏️ Quando tiver e-mail oficial (ex.: contato@seudominio.org.br), preencha aqui
+    email: "contato@jardimcristao.com.br", // aparece no rodapé (link “fale por e-mail”)
     horarioRodape: "Domingos, 10h e 18h · Quartas e sextas, 19h30",
     atendimento: "de segunda a sexta, das 9h às 17h", // ✏️ resumo dos horários (barra do topo e rodapé)
     endereco: {

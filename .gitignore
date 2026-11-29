@@ -10,3 +10,8 @@ Thumbs.db
 
 # cache do Python (geradores em tools/biblia)
 __pycache__/
+
+# Artefatos gerados (ficam na sua máquina, não no repositório)
+/site-em-arquivo-unico/
+*.zip
+/image-*.png

@@ -32,7 +32,6 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
 | `assets/qr-pix.png` | QR Code do PIX (página de dízimos e ofertas) |
 | `assets/fonts/` | A letra do site (Montserrat) e a licença dela |
 | `manifest.webmanifest` + `sw.js` | Permitem “instalar” o site como app no celular. O `sw.js` guarda as páginas para abrir sem internet: as fotos e fontes vêm da cópia guardada, e o texto (html, css, js) vem sempre da internet — é o que faz uma alteração aparecer na visita seguinte |
-| `site-em-arquivo-unico/index.html` | O site inteiro em **um arquivo só**, para ver ou enviar. É gerado automaticamente — **não edite** (veja abaixo). |
 
 ## 🔁 O que muda onde — receita rápida
 
@@ -61,8 +60,8 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
      consulta os canais no YouTube no máximo a cada meia hora. Um vídeo novo aparece em
      até cerca de uma hora depois de publicado, em qualquer dia da semana.
    - O site também guarda uma **cópia** da lista e das capas (`assets/videos-data.js` e
-     `assets/videos/`). É ela que aparece assim que a página abre, no arquivo único, no
-     PDF, em outras hospedagens e quando o YouTube está fora do ar. Para refazer a cópia
+     `assets/videos/`). É ela que aparece assim que a página abre: no PDF de prévia,
+     em outras hospedagens e quando o YouTube está fora do ar. Para refazer a cópia
      (com internet): `python3 tools/atualizar-videos.py` (na primeira vez:
      `pip install pillow`; precisa também do Node.js). **Rode sempre antes de publicar o
      site de novo.** Sem computador preparado, dá para fazer pelo próprio GitHub: aba
@@ -351,6 +350,27 @@ só acontece com a chave do YouVersion ligada —, o leitor volta sozinho para a
 que ocupa menos espaço. Nada precisa ser ajustado à mão: é `botoesDasTraducoes()`, em
 `assets/biblia.js`.
 
+## 📈 Medição de audiência e de cliques (Google Analytics 4 / Google Ads)
+
+O site já sabe avisar o Google — só falta colar os códigos. Tudo fica em
+`assets/site-data.js`, no bloco `analytics`:
+
+```js
+analytics: {
+  ga4: "",              // ex.: "G-ABC12DE3FG"  (Google Analytics 4)
+  ads: "",              // ex.: "AW-123456789"  (Google Ads / Ad Grants)
+  rotuloConversao: ""   // opcional: rótulo de uma conversão criada no Ads
+}
+```
+
+- **Vazio = nada é carregado**: a página não fala com o Google, como sempre foi.
+- Preenchido, o `assets/analytics.js` conta as visitas em todas as páginas e os cliques que
+  importam (WhatsApp, telefone, e-mail, mapa e “Copiar chave PIX”); o formulário já manda
+  `generate_lead` sozinho.
+- Nada é medido para quem usa “Não rastrear” (DNT) no navegador, e o IP vai anonimizado.
+- O passo a passo para achar os códigos, marcar os eventos principais e importar as conversões
+  no Ads está em **`ANALISE-CLICKS-GOOGLE.md`**.
+
 ## 🚫 Palavras que o site não usa
 
 **1. “Doação”, “doações”, “donativos”, “doar”.** A igreja não é uma ONG: recebe **dízimos e
@@ -410,31 +430,6 @@ linha de qualquer citação diferente de `sobre.html`.
   palavras da própria Confissão, e nunca como promessa de resultado. Ao escrever textos novos
   (e anúncios), mantenha esse cuidado — veja a nota no `CHECKLIST-GOOGLE-AD-GRANTS.md`.
 
-## 🌐 Site em um arquivo só (para ver em qualquer navegador ou enviar)
-
-- `site-em-arquivo-unico/index.html` traz as 8 páginas, as cores, as letras e as
-  imagens **dentro de um único arquivo**. Abre com dois cliques em qualquer
-  navegador (Chrome, Safari, Edge, Firefox), funciona sem internet e pode ser
-  enviado sozinho por e-mail ou WhatsApp. Pode trocar o nome do arquivo à vontade.
-- **Não edite esse arquivo.** Ele é refeito a partir das páginas normais.
-  **Mudou o site? Gere de novo** (na pasta do site):
-  `node tools/arquivo-unico/gerar.js`
-  (na primeira vez: `npm install jsdom`).
-- O gerador **confere o resultado antes de gravar** (links, imagens, navegação
-  entre as páginas, botão Voltar, menu do celular e formulário). Se achar um
-  problema, avisa qual é e não grava nada.
-- Para um teste completo em navegadores de verdade (motores do Chrome, do Safari
-  e do Firefox, em tela de computador e de celular):
-  `python3 tools/arquivo-unico/testar.py` — as instruções estão no começo do arquivo.
-- Aberto direto do computador, o mapa abre o Google Maps em outra aba (esse serviço só
-  aceita aparecer dentro de sites publicados).
-- Alguns visualizadores de arquivo do celular não rodam os “scripts” da página.
-  Neles o arquivo mostra todas as páginas em sequência, uma abaixo da outra —
-  o conteúdo continua todo lá.
-- **Não é o arquivo para publicar.** O site que vai para o ar são as páginas
-  normais: nelas cada página tem o seu próprio endereço, e é por esse endereço
-  que o Google e os anúncios levam o visitante direto à página certa.
-
 ## 📄 PDF de prévia (para a liderança aprovar)
 
 - O arquivo fica em `apresentacao/jardim-cristao-previa-do-site.pdf`: capa,
@@ -455,7 +450,7 @@ linha de qualquer citação diferente de `sobre.html`.
 ## 📦 Cópia do projeto em zip (para guardar ou levar para outro lugar)
 
 - Na pasta do site: `python3 tools/exportar-zip.py` → cria em `exportar/` um zip
-  leve (cerca de 3 MB) com o site, o arquivo único, os guias e as ferramentas.
+  leve (cerca de 3 MB) com o site, os guias e as ferramentas.
 - `python3 tools/exportar-zip.py --completo` → inclui também `uploads/`
   (arquivos originais) e `apresentacao/` (PDF de prévia).
 - **Mudou o site? Gere o zip de novo** — o anterior é apagado automaticamente.
@@ -500,8 +495,7 @@ recarregue com **Ctrl+Shift+R** (no Mac: **⌘+Shift+R**).
 
 O que sobe para o ar está listado no `.vercelignore`: páginas `.html`, `assets/`
 (inclusive `assets/biblia/`), `api/`, `sw.js`, `manifest.webmanifest`, `robots.txt` e
-`vercel.json`. Ficam fora: `tools/`, `site-em-arquivo-unico/`, `apresentacao/`, os
-`.md`, o zip e as imagens soltas da raiz.
+`vercel.json`. Ficam fora: `tools/`, `apresentacao/`, os `.md` e os arquivos soltos da raiz.
 
 ## 🔎 SEO pós-publicação (1 minutinho)
 
@@ -557,9 +551,8 @@ Não use link de rede social ou subdomínio de terceiros (ex.:
 **O que vai para o ar — e o que não vai.** Publique **somente**: os arquivos
 `.html` da pasta principal, a pasta `assets/` inteira, `manifest.webmanifest`, `sw.js` e
 `robots.txt` — e, na Vercel, também a pasta `api/` e o arquivo `vercel.json` (são
-eles que mantêm os vídeos em dia). **Não publique** as pastas `site-em-arquivo-unico/`
-(cópia do site em um arquivo só), `uploads/` (imagens originais), `tools/` (ferramentas),
-`apresentacao/` (PDF de prévia) e `exportar/` (cópias em zip), nem os arquivos
+eles que mantêm os vídeos em dia). **Não publique** as pastas `uploads/` (imagens originais),
+`tools/` (ferramentas), `apresentacao/` (PDF de prévia) e `exportar/` (cópias em zip), nem os arquivos
 `.md` e o `00-LEIA-ME.txt` — são materiais internos. (Na Vercel, essa separação já
 está feita pelo arquivo `.vercelignore`.)
 

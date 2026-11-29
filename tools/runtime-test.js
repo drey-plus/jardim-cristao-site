@@ -35,6 +35,12 @@ for (const page of PAGES) {
   const header = d.getElementById("site-header");
   const footer = d.getElementById("site-footer");
 
+  /* Medição (Google Analytics 4 / Ads): o arquivo entra em todas as páginas, mas fica quieto
+     enquanto os códigos não estiverem preenchidos em site-data.js → analytics */
+  assert(scripts.includes("assets/analytics.js"), "medição: a página carrega assets/analytics.js");
+  assert(!d.querySelector('script[src*="googletagmanager.com"]') && typeof w.gtag === "undefined",
+    "medição: sem código configurado, nada do Google é carregado");
+
   // cabeçalho
   assert(header && header.querySelectorAll(".nav-link").length >= 7, "cabeçalho: menu montado (" + (header ? header.querySelectorAll(".nav-link").length : 0) + " links)");
   assert(header && [...header.querySelectorAll(".nav-link")].every(a => a.querySelector("svg") && a.textContent.trim()), "cabeçalho: cada item do menu tem ícone e nome");
@@ -614,6 +620,36 @@ function testarPreviaTestemunhos() {
   const normal = montar("http://localhost/testemunhos.html").document;
   assert(normal.querySelectorAll(".v-card--exemplo").length === 0 && !normal.querySelector(".previa-aviso"),
     "sem a prévia, nenhum cartão de exemplo aparece para o visitante");
+}
+
+/* Medição configurada: com o código do GA4 preenchido, a tag do Google entra e cada clique
+   importante vira evento (é o que o Ad Grants usa para reconhecer o tráfego). */
+{
+  const dom2 = new JSDOM("<!DOCTYPE html><html><head></head><body></body></html>",
+    { url: "http://localhost/", runScripts: "outside-only", pretendToBeVisual: true });
+  const w2 = dom2.window;
+  w2.eval(ler("assets/site-data.js"));
+  w2.SITE_DATA.analytics = { ga4: "G-ABC12DE3FG", ads: "AW-123456789", rotuloConversao: "" };
+  w2.eval(ler("assets/analytics.js"));
+  const enviados = [];
+  const gtag = w2.gtag;
+  w2.gtag = function (a, b, c) { enviados.push(a + ":" + b); return gtag(a, b, c); };
+  assert(!!w2.document.querySelector('script[src*="googletagmanager.com/gtag/js"]'),
+    "medição: com o código do GA4, a tag do Google entra na página");
+  const corpo = w2.document.body;
+  const criar = (href) => { const a = w2.document.createElement("a"); a.setAttribute("href", href); a.textContent = "botão"; corpo.appendChild(a); return a; };
+  criar("https://wa.me/5511940648697").dispatchEvent(new w2.MouseEvent("click", { bubbles: true }));
+  criar("tel:+5511940648697").dispatchEvent(new w2.MouseEvent("click", { bubbles: true }));
+  criar("mailto:contato@jardimcristao.com.br").dispatchEvent(new w2.MouseEvent("click", { bubbles: true }));
+  criar("https://maps.app.goo.gl/oxneXcweUiTopgmt9").dispatchEvent(new w2.MouseEvent("click", { bubbles: true }));
+  criar("https://www.instagram.com/igrejajardim_cristao/").dispatchEvent(new w2.MouseEvent("click", { bubbles: true }));
+  const copiar = w2.document.createElement("button");
+  copiar.setAttribute("data-copy", "48.053.320/0001-36"); copiar.textContent = "Copiar chave PIX";
+  corpo.appendChild(copiar);
+  copiar.dispatchEvent(new w2.MouseEvent("click", { bubbles: true }));
+  ["clique_whatsapp", "clique_telefone", "clique_email", "clique_mapa", "clique_rede_social", "copiar_pix"].forEach(nome => {
+    assert(enviados.some(e => e.indexOf("event:" + nome) === 0), "medição: " + nome + " é enviado ao clicar");
+  });
 }
 
 testarPreviaTestemunhos();

@@ -6,7 +6,7 @@
      - imagens e fontes: mostra a cópia guardada e atualiza em segundo plano (abre mais rápido);
      - /api/… e outros endereços: não passam por aqui (a resposta é sempre a do servidor, sem cache velho).
    Ao trocar o nome de CACHE, as cópias antigas são apagadas na próxima visita. */
-var CACHE = "jardim-v64";
+var CACHE = "jardim-v65";
 
 /* Só arquivos que existem no site. Se um deles faltar, o service worker instala
    mesmo assim (o que faltar simplesmente não fica disponível offline). */
@@ -14,6 +14,7 @@ var ESSENCIAIS = [
   "index.html",
   "assets/styles.css",
   "assets/app.js",
+  "assets/analytics.js",
   "assets/site-data.js",
   "assets/videos-data.js",
   "assets/versiculos-data.js",
