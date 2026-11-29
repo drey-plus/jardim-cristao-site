@@ -200,7 +200,7 @@ uma linha em `assets/testemunhos-data.js`, na lista `TESTEMUNHOS.instagram`:
 
 ```js
 { code: "DceAjEXxlq9", data: "2026-08-25" }   // data = dia em que o vídeo foi publicado
-{ code: "DafophcR4Ic", data: "2026-07-07", semPlayer: true }   // post que não toca no Instagram
+// { code: "CODIGO", data: "AAAA-MM-DD", semPlayer: true }   // post que não toca no Instagram
 ```
 
 **Se um post não tocar no player do Instagram** (foto com áudio, restrição da Meta, post antigo),

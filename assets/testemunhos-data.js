@@ -35,6 +35,5 @@ window.TESTEMUNHOS.instagram = [
   { code: "DbgouY_pHXX", data: "2026-08-01" },
   { code: "Da5egx6xyrQ", data: "2026-07-17" },
   { code: "DavHFJCxn-_", data: "2026-07-13" },
-  { code: "DafophcR4Ic", data: "2026-07-07", semPlayer: true },   // o player do Instagram não toca este post → cartão “Ver no Instagram”
   { code: "DZnICbMRl4v", data: "2026-06-15" }
 ];
