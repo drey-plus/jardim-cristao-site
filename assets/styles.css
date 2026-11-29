@@ -254,6 +254,13 @@ a.card:hover{transform:translateY(-4px);box-shadow:var(--sombra-forte)}
 .card-azul{background:linear-gradient(155deg,var(--azul-800),var(--azul-950));color:#fff}
 .card-azul h3{color:#fff}
 .card-azul p{color:rgba(255,255,255,.84)}
+/* Faixa “destaques do Instagram” (página Testemunhos) */
+.destaque-insta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 34px;padding:32px 34px}
+.destaque-insta > div:first-child{flex:1 1 420px;min-width:0}
+.destaque-insta h2{color:#fff;font-size:clamp(21px,2.4vw,27px);margin:10px 0 8px}
+.destaque-insta p{margin:0;font-size:14.5px;line-height:1.6}
+.destaque-insta .acoes{margin:0;flex:0 1 auto}
+.destaque-insta .tag{background:rgba(255,255,255,.16);color:#fff}
 .icon-orb{width:54px;height:54px;border-radius:50%;margin-bottom:16px;background:var(--azul-100);color:var(--safira);display:flex;align-items:center;justify-content:center}
 .icon-orb .ic svg,.icon-orb svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .icon-orb--coral{background:var(--ambar-claro);color:var(--ambar-escuro)}

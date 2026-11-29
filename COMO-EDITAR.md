@@ -163,6 +163,28 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
       visualização não é indexada pelo Google e **não aparece** para quem abrir a página sem o
       `?previa=1` — serve só para aprovar o visual.
 
+### Por que os testemunhos do Instagram não entram sozinhos
+
+O Instagram **não permite** ler nem mostrar os *destaques* (highlights) de um perfil em outro site:
+
+- a página do destaque (`instagram.com/stories/highlights/…`) só abre **com login**, dentro do
+  aplicativo ou no navegador logado — para qualquer programa de fora ela responde erro;
+- não existe API pública para destaques (nem a API oficial do Instagram para empresas os expõe), e
+  não há código de incorporação como o do YouTube;
+- programas que “baixam” destaques por fora pedem a senha de alguém e vão contra os termos do
+  Instagram — não é um caminho seguro nem gratuito.
+
+**O que o site faz:** o link do destaque “Testemunhos” do Pr. Diego aparece na página Testemunhos
+(no topo, no aviso quando não há vídeo e numa faixa explicando que abre no aplicativo). Se o
+destaque mudar de endereço, troque o link nos três lugares — procure por
+`instagram.com/stories/highlights/`.
+
+**O caminho automático de verdade é o YouTube.** Quando o testemunho é publicado como vídeo (ou
+Short) no canal do pastor com “testemunho”/“depoimento” no título, ou entra na playlist
+`TESTEMUNHOS_PLAYLIST`, ele aparece no site sozinho em poucos minutos. Na prática: gravar/baixar o
+story e subir no YouTube é o único passo manual — depois disso, o site se atualiza sem ninguém
+mexer.
+
 11. **Menu com ícones** → `assets/site-data.js`, lista `nav` (nome, página e desenho de cada item).
 
 12. **Redes sociais (topo e rodapé)** → `assets/site-data.js`, lista `redes`. Tem **um ícone por
