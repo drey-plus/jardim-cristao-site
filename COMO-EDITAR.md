@@ -118,10 +118,17 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
 
 5. **Versículo do dia** → `assets/versiculos-data.js`, lista `dias`: um versículo para cada dia
    do ano, na chave `"MM-DD"` (ex.: `"01-01"`). Cada linha traz `[trecho, referência, texto]`.
-   Hoje estão na tradução Nova Bíblia Viva (licença Creative Commons — o crédito fica no topo do
-   arquivo e não deve ser removido). Prefira versículos de fé,
-   consolo e direção: os que falam de cura ou de prosperidade, soltos na página inicial, podem
-   ser lidos como promessa de resultado (veja “Palavras que o site não usa”, mais abaixo).
+   **Não edite esse arquivo à mão**: ele é gerado. A lista legível, um dia por linha, está em
+   `tools/biblia/versiculos-do-dia.txt` — troque a referência do dia e rode
+   `python3 tools/biblia/montar-versiculos.py` (o programa confere se o versículo existe, se não
+   repetiu e se o texto cabe no cartão).
+   O ano segue o tema **promessas e vitórias**, um tema por mês (novo começo, medo, força,
+   cruz e ressurreição, provisão, proteção, inimigo, fé, restauração, paz, gratidão, esperança).
+   O site escolhe o dia sozinho, pelo fuso de São Paulo, e troca à meia-noite mesmo com a página
+   aberta. Os textos vêm da Bíblia que já está no site: sem internet e sem depender de serviço de
+   terceiros. Hoje na tradução Nova Bíblia Viva (Creative Commons — o crédito fica no topo do
+   arquivo e não deve ser removido). Evite versículos que, soltos, soem como promessa de cura ou
+   de ganho financeiro (veja “Palavras que o site não usa”, mais abaixo).
 
 6. **Logo** (já aplicada — arte oficial)
    → para trocar, substitua `assets/logo.png` (colorido, fundo transparente) e
@@ -587,7 +594,8 @@ precisam ser confirmados ou trocados pelos dados verdadeiros da igreja:
   perguntas frequentes e o aviso “Oramos com fé, sem prometer resultados: a oração
   não substitui o cuidado médico e psicológico”.
 - **Início** (`index.html`) — a descrição do Jardim Solidário (o que faz e como
-  participar). Versículo do dia: confirmar os sete versículos e a tradução.
+  participar). Versículo do dia: a liderança revisar a lista de 366 dias
+  (`tools/biblia/versiculos-do-dia.txt`) e a tradução.
 - **Política de Privacidade e Termos de Uso** — são modelos; vale a revisão de
   quem cuida da parte jurídica (inclusive o item 6 dos Termos, “Fé, oração e
   testemunhos”).

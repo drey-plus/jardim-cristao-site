@@ -204,6 +204,32 @@ for (const page of PAGES) {
     const ref = d.querySelector("[data-versiculo-ref]");
     assert(Object.keys(dias).length === 366 && doDia && versiculo.textContent === doDia[2] && ref && ref.textContent === doDia[1],
       "versículo do dia vem da lista de assets/versiculos-data.js (" + (doDia ? doDia[1] : "?") + ")");
+
+    /* a lista dos 366 dias está completa, sem repetição e com texto que cabe no cartão */
+    const chaves = Object.keys(dias);
+    const cheios = chaves.filter(k => Array.isArray(dias[k]) && dias[k][0] && dias[k][1] && (dias[k][2] || "").trim().length > 10);
+    const unicos = new Set(chaves.map(k => dias[k][0]));
+    const compridos = chaves.filter(k => (dias[k][2] || "").length > 330);
+    assert(cheios.length === 366 && unicos.size === 366 && compridos.length === 0,
+      "versículo do dia: 366 dias com texto, nenhum repetido e todos cabendo no cartão");
+
+    /* dia que não está na lista (lista incompleta ou data errada no aparelho): mostra outro
+       versículo da lista, e não o texto de reserva do HTML */
+    const chaveDeHoje = partes.month + "-" + partes.day;
+    const semHoje = {};
+    chaves.forEach(k => { if (k !== chaveDeHoje) semHoje[k] = dias[k]; });
+    const dom2 = new JSDOM(ler("index.html"), { url: "http://localhost/index.html", runScripts: "outside-only", pretendToBeVisual: true });
+    const w2 = dom2.window;
+    const refs = new Set(Object.keys(semHoje).map(k => semHoje[k][1]));
+    const roteiro = [...w2.document.querySelectorAll("script[src]")].map(x => x.getAttribute("src")).filter(src => src && !/^https?:/.test(src));
+    for (const src of roteiro) {
+      if (/versiculos-data\.js$/.test(src)) { w2.SITE_VERSICULOS = { traducao: V.traducao, dias: semHoje }; continue; }
+      w2.eval(ler(src));
+    }
+    const texto2 = w2.document.querySelector("[data-versiculo-texto]");
+    const ref2 = w2.document.querySelector("[data-versiculo-ref]");
+    assert(texto2 && ref2 && refs.has(ref2.textContent) && texto2.textContent.trim().length > 10,
+      "versículo do dia: dia fora da lista ainda mostra um versículo da lista (nunca fica no texto de reserva)");
   }
 
   // carrossel

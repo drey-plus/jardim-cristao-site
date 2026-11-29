@@ -758,16 +758,41 @@
       });
     }
     /* Versículo do Dia: um para cada dia do ano (assets/versiculos-data.js, gravado por tools/biblia/montar-versiculos.py).
-       Cada dia traz [trecho na página da Bíblia, referência, texto]. O botão “Ler a Bíblia” abre a página no capítulo do dia. */
+       Cada dia traz [trecho na página da Bíblia, referência, texto]. O botão “Ler a Bíblia” abre a página no capítulo do dia.
+       A lista do ano é “promessas e vitórias”; o texto vem da Bíblia que já está no site, sem internet. */
     var versiculos = window.SITE_VERSICULOS || {};
-    var doDia = (versiculos.dias || {})[hojeEmSaoPaulo()];
-    if (doDia && doDia[2]) {
+    var diasDoAno = versiculos.dias || {};
+    var chavesDoAno = Object.keys(diasDoAno).sort();
+    function versiculoDoDia() {
+      var chave = hojeEmSaoPaulo();
+      if (diasDoAno[chave]) return diasDoAno[chave];
+      /* dia fora da lista (lista incompleta, aparelho com data errada): escolhe um pela posição no ano,
+         para o cartão nunca ficar repetindo o texto de reserva do HTML */
+      if (!chavesDoAno.length) return null;
+      var d = new Date(), ano = d.getFullYear();
+      var diaDoAno = Math.floor((Date.UTC(ano, d.getMonth(), d.getDate()) - Date.UTC(ano, 0, 1)) / 86400000);
+      return diasDoAno[chavesDoAno[diaDoAno % chavesDoAno.length]];
+    }
+    function mostrarVersiculo() {
+      var doDia = versiculoDoDia();
+      if (!doDia || !doDia[2]) return;
       cada(doc.querySelectorAll("[data-versiculo-texto]"), function (el) { el.textContent = doDia[2]; });
       cada(doc.querySelectorAll("[data-versiculo-ref]"), function (el) { el.textContent = doDia[1]; });
       cada(doc.querySelectorAll("[data-versiculo-traducao]"), function (el) { el.textContent = (versiculos.traducao || {}).nome || ""; });
       cada(doc.querySelectorAll("[data-versiculo-link]"), function (el) {
         if (/^[1-3A-Z][A-Z0-9]{2}\.\d+\.\d+(-\d+)?$/.test(doDia[0])) el.setAttribute("href", "biblia.html#" + doDia[0]);
       });
+    }
+    mostrarVersiculo();
+    /* página aberta na virada do dia (ou aba que ficou horas parada): troca o versículo sozinho */
+    if (typeof setInterval === "function") {
+      var chaveAoAbrir = hojeEmSaoPaulo();
+      setInterval(function () {
+        if (hojeEmSaoPaulo() !== chaveAoAbrir) {
+          chaveAoAbrir = hojeEmSaoPaulo();
+          mostrarVersiculo();
+        }
+      }, 120000);
     }
   }
 

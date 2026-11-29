@@ -106,9 +106,10 @@ Como o site já está escrito, e como manter:
   o site diz sobre cura, libertação e bênção é declaração de fé, e não promessa nem garantia;
   que a oração não substitui o acompanhamento profissional; e que os depoimentos são relatos
   pessoais. Mantenha.
-- **Versículo do dia** (página inicial; antes se chamava “Promessa do dia”): sete versículos
-  de fé, consolo e direção (`assets/site-data.js`, lista `versiculos`). Evite versículos que,
-  soltos, soem como promessa de cura ou de prosperidade.
+- **Versículo do dia** (página inicial; antes se chamava “Promessa do dia”): um versículo para
+  cada dia do ano, no tema promessas e vitórias (`tools/biblia/versiculos-do-dia.txt` →
+  `assets/versiculos-data.js`). A lista evita versículos que, soltos, soem como promessa de cura
+  ou de ganho financeiro; versículo é declaração de fé, não promessa de resultado.
 - **Lema “Um lugar de fé, cura e restauração”:** é o lema real da igreja e foi mantido. Ele
   não cita doença nem promete resultado e, pela nossa leitura da política, não se enquadra
   nos casos acima — mas quem decide é o Google. Se um anúncio for reprovado por causa dele,
