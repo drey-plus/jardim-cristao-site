@@ -1,13 +1,13 @@
 /* =========================================================
-   VÍDEOS DO SITE — cópia gravada em 28/11/2026 por tools/atualizar-videos.py
+   VÍDEOS DO SITE — cópia gravada em 29/11/2026 por tools/atualizar-videos.py
    É o que o site mostra assim que abre. No site publicado na Vercel, os vídeos
    novos entram sozinhos por cima desta cópia (api/videos.js).
    Para refazer a cópia (lista + capas), rode aquele programa de novo.
    (Não adianta corrigir um título aqui à mão: ele volta a ser o do YouTube.)
    ========================================================= */
 window.SITE_VIDEOS = {
-  "atualizadoEm": "2026-11-28",
-  "geradoEm": "2026-11-28T16:05:20.598Z",
+  "atualizadoEm": "2026-11-29",
+  "geradoEm": "2026-11-29T05:38:33.637Z",
   "pastor": {
     "nome": "Pr. Diego Cotrim",
     "canal": "https://www.youtube.com/@PastorDiegoCotrim",
