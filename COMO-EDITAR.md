@@ -122,8 +122,10 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
    `tools/biblia/versiculos-do-dia.txt` — troque a referência do dia e rode
    `python3 tools/biblia/montar-versiculos.py` (o programa confere se o versículo existe, se não
    repetiu e se o texto cabe no cartão).
-   O ano segue o tema **promessas e vitórias**, um tema por mês (novo começo, medo, força,
-   cruz e ressurreição, provisão, proteção, inimigo, fé, restauração, paz, gratidão, esperança).
+   O ano é dividido em **temas gerais**, um por mês (começar com Deus, amor, fé e confiança, a cruz
+   e a ressurreição, família e sabedoria, oração e presença de Deus, coragem, louvor, a Palavra,
+   graça e identidade, gratidão e esperança, a vinda de Jesus). A lista aceita qualquer tema — é só
+   trocar a referência do dia.
    O site escolhe o dia sozinho, pelo fuso de São Paulo, e troca à meia-noite mesmo com a página
    aberta. Os textos vêm da Bíblia que já está no site: sem internet e sem depender de serviço de
    terceiros. Hoje na tradução Nova Bíblia Viva (Creative Commons — o crédito fica no topo do
@@ -258,7 +260,7 @@ O leitor de `biblia.html` trabalha com duas camadas, e a diferença entre elas �
 | Camada | O texto fica no site? | Quais traduções | Licença |
 |---|---|---|---|
 | **Guardadas no site** (`assets/biblia/<sigla>/`) | Sim, um arquivo por livro | **NBV** (Bíblia toda) e **BLT** (Novo Testamento) | Creative Commons BY-SA 4.0 |
-| **Lidas no YouVersion** | Não — o capítulo é aberto em `bible.com` (ou pedido à API, se a igreja tiver a chave) | as 18 em português do Brasil | a licença de cada editora |
+| **Pelo YouVersion** (só com a chave da igreja) | Não — o capítulo é pedido à API na hora | as que a igreja aceitar a licença no painel | a licença de cada editora |
 
 **Regra prática:** só entra em `assets/biblia/` o texto cuja licença permita copiar e redistribuir
 (domínio público ou Creative Commons). ARA, ARC, NAA, NTLH, NVI, NVT, A21, AVM, VFL e as demais
@@ -274,12 +276,10 @@ no GitHub dizendo “código livre” — é redistribuir obra protegida sem aut
    atualiza `indice.js` e o `LICENCAS.txt` — não edite esses dois à mão);
 4. rode `python3 tools/validate.py` e `node tools/testar-biblia.js` para conferir.
 
-**Para acrescentar/ajustar uma tradução do YouVersion** (as que não podem ser guardadas):
-edite a lista `YOUVERSION` no mesmo arquivo — `(número no YouVersion, sigla, nome, editora)` — e
-rode o gerador (ou ajuste à mão o bloco `youversion` de `assets/biblia/indice.js`, mantendo os dois
-iguais). O número fica no endereço da tradução em `bible.com/pt/bible/<número>/…`. A coluna da
-editora aparece na seção “Outras traduções” e serve de crédito; se não se souber ao certo, deixe `""`
-e o site mostra “© da editora”.
+**A página não lista outras traduções.** A seção “Outras traduções” saiu a pedido da igreja: a
+página tem só as duas guardadas aqui (NBV e BLT) e as que a chave do YouVersion liberar. Não existe
+mais lista fixa de editoras em `assets/biblia/indice.js` — quem monta a lista “Pelo YouVersion” é a
+própria API, na hora.
 
 ### Para ler as traduções licenciadas dentro do site — chave do YouVersion (gratuita)
 
@@ -348,8 +348,8 @@ da página, não no `sw.js`).
 - **❌ Não use** as coleções de JSON “18 Bíblias em português” do GitHub: o código é MIT, mas o texto
   continua sendo das editoras. Copiar dali é exatamente o tipo de uso que gera notificação e processo.
 
-Os créditos de todas elas ficam em `assets/biblia/LICENCAS.txt` (gerado junto com a Bíblia), e o
-leitor mostra a licença da tradução logo abaixo do texto.
+Os créditos das duas traduções guardadas ficam em `assets/biblia/LICENCAS.txt` (gerado junto com a
+Bíblia), e o leitor mostra a licença da tradução logo abaixo do texto.
 
 No leitor, as traduções guardadas aparecem como **botões na própria barra** (ao lado de Livro e
 Capítulo), não numa lista suspensa. Se algum dia houver mais de oito traduções disponíveis — o que
@@ -492,11 +492,11 @@ Depois de mexer, rode as conferencias (na pasta do site). Se aparecer
   carrossel e formulário, com os scripts rodando de verdade
   (na primeira vez: `npm install jsdom`);
 - `node tools/testar-biblia.js` — sobe o servidor local e abre o leitor da Bíblia num
-  navegador simulado: os 66 livros, as traduções guardadas, as 18 do YouVersion com a
-  editora e o link da licença, e o texto dos capítulos (também precisa do `jsdom`);
+  navegador simulado: os 66 livros, as duas traduções guardadas, a ausência de atalhos para o
+  YouVersion e o texto dos capítulos (também precisa do `jsdom`);
 - `node tools/testar-youversion.js` — abre o leitor com a API do YouVersion **simulada** (duas
   traduções de teste, sem gastar consultas da chave): confere o nome limpo, os livros e os capítulos
-  vindos do índice, o `dir`, o crédito com a editora, o link da licença, o aviso de licença não aceita
+  vindos do índice, o `dir`, o crédito com a editora, o aviso de licença não aceita
   e a volta para a NBV (também precisa do `jsdom`);
 - `node tools/conferir-youversion.js --chave SUA_CHAVE` — confere a chave da Plataforma
   YouVersion e mostra quais traduções liberadas abrem dentro do site (só precisa rodar quando

@@ -149,8 +149,8 @@ function subirServidor() {
     const credito = d.getElementById("biblia-credito").textContent;
     conferir(/Sociedade Bíblica do Brasil/.test(credito) && /©1993|© 1993/.test(credito) && /Plataforma YouVersion/.test(credito),
       "o crédito mostra a editora (publisher_name) e o © da API");
-    conferir(!!d.querySelector('#biblia-outras a[href="https://www.bible.com/versions/1608"]'),
-      "o link da licença usa o youversion_deep_link oficial");
+    conferir(!d.getElementById("biblia-outras"),
+      "a tradução do YouVersion entra sem recriar a lista “Outras traduções”");
 
     // 5) tradução sem a licença aceita: aviso claro, sem quebrar a página
     tocar(pilula("yv9002"));

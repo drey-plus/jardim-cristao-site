@@ -34,7 +34,8 @@ const CHAVE = argumento("--chave") || String(process.env.YVP_APP_KEY || "").trim
 const TESTAR = process.argv.includes("--testar");
 const mascarada = CHAVE ? CHAVE.slice(0, 4) + "•".repeat(Math.max(4, CHAVE.length - 8)) + CHAVE.slice(-4) : "";
 
-/* As 18 traduções em português que o leitor já conhece (assets/biblia/indice.js) */
+/* As traduções que o site já conhece (assets/biblia/indice.js). Hoje o site guarda duas e não
+   lista mais atalhos para o YouVersion: sem lista, o programa confere todas as que a chave enxerga. */
 function traducoesDoSite() {
   try {
     const texto = fs.readFileSync(path.join(RAIZ, "assets", "biblia", "indice.js"), "utf8");
@@ -116,15 +117,17 @@ async function listarPortugues() {
     if (fora.length) console.log("  fora: " + fora.map((v) => v.sigla).join(", "));
   }
 
+  const alvo = site.length ? site : lista;
+
   if (!TESTAR) {
     console.log("\nPara conferir se a licença de cada uma foi aceita (abre João 1 em cada):");
     console.log("  node tools/conferir-youversion.js --chave SUA_CHAVE --testar");
     process.exit(0);
   }
 
-  console.log("\nTestando a leitura de João 1 em cada tradução do site…\n");
+  console.log("\nTestando a leitura de João 1 em cada tradução" + (site.length ? " do site" : " da chave") + "…\n");
   let podem = 0, faltam = 0, outros = 0;
-  for (const v of site) {
+  for (const v of alvo) {
     const existe = lista.some((b) => b.id === v.id);
     if (!existe) { console.log("  ·  " + (v.sigla + "            ").slice(0, 12) + "não está disponível para esta chave"); outros++; continue; }
     const r = await pedir("/bibles/" + v.id + "/passages/JHN.1?format=html&include_headings=true&include_notes=false");

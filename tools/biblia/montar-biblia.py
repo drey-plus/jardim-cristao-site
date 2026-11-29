@@ -80,39 +80,6 @@ TRADUCOES = [
 ADAPTACAO = ("No site, o texto aparece sem as notas de rodapé e com um versículo por linha, e o título de cada salmo fica acima do "
              "versículo 1. As palavras do texto não foram alteradas.")
 
-# Traduções que o YouVersion (bible.com) oferece em português: a página abre o mesmo capítulo lá, em outra aba.
-# (número da tradução no YouVersion, sigla usada no endereço, nome)
-YOUVERSION = [
-    # As traduções em português do Brasil que a igreja pode abrir no YouVersion (bible.com).
-    # (número no YouVersion, sigla, nome, editora dona dos direitos — "" quando não se sabe ao certo)
-    (2645, "A21", "Bíblia Almeida Século 21", "Edições Vida Nova"),
-    (1608, "ARA", "Almeida Revista e Atualizada", "Sociedade Bíblica do Brasil (SBB)"),
-    (212, "ARC", "Almeida Revista e Corrigida", "Sociedade Bíblica do Brasil (SBB)"),
-    (3407, "ARC", "Almeida Revista e Corrigida (Portugal e Brasil)", "Sociedade Bíblica do Brasil (SBB)"),
-    (4542, "AVM", "Bíblia Sagrada Ave-Maria", "Editora Ave-Maria"),
-    (3254, "BLT", "Bíblia Livre Para Todos", "Free Bible Ministry"),
-    (4896, "FHB-PT", "Bíblia Portuguesa · Bíblia do Coração do Pai", ""),
-    (4094, "MZNVI", "Nova Versão Internacional, Português de Moçambique", "Biblica"),
-    (1840, "NAA", "Nova Almeida Atualizada", "Sociedade Bíblica do Brasil (SBB)"),
-    (1966, "NBV-P", "Nova Bíblia Viva Português", "Mundo Cristão"),
-    (211, "NTLH", "Nova Tradução na Linguagem de Hoje", "Sociedade Bíblica do Brasil (SBB)"),
-    (4539, "NTLH CE", "Nova Tradução na Linguagem de Hoje — Edição Católica", "Sociedade Bíblica do Brasil (SBB)"),
-    (4509, "NTVDP", "O Novo Testamento: Vida do Pai", ""),
-    (129, "NVI", "Nova Versão Internacional — Português", "Biblica"),
-    (4360, "NVI", "Nova Versão Internacional 2011", "Biblica"),
-    (1930, "NVT", "Nova Versão Transformadora", "Mundo Cristão"),
-    (277, "TB", "Tradução Brasileira", "Sociedade Bíblica do Brasil (SBB)"),
-    (200, "VFL", "Versão Fácil de Ler", "Bible League International"),
-]
-
-NOTA_YOUVERSION = (
-    "Estas traduções pertencem às editoras que aparecem ao lado de cada nome. O texto delas não fica guardado "
-    "no site: o leitor abre o capítulo no YouVersion (bible.com), que tem a autorização de cada editora. Quando a "
-    "igreja tem a chave da Plataforma YouVersion e aceitou a licença daquela tradução, o capítulo é pedido à API "
-    "oficial e aparece dentro do site."
-)
-
-
 def baixar(nome):
     """Devolve o zip pedido (do eBible.org), guardando uma cópia para a próxima vez."""
     BAIXADOS.mkdir(exist_ok=True)
@@ -251,12 +218,10 @@ def principal():
     for i, cod in enumerate(LIVROS):
         nome, abreviatura = NOMES[i].replace("_", " ").split("=")
         livros.append([cod, nome, abreviatura, len(contagem[cod]), "at" if i < PRIMEIRO_DO_NOVO else "nt"])
-    indice = {"livros": livros, "traducoes": traducoes, "adaptacao": ADAPTACAO,
-              "youversion": [{"id": n, "sigla": s, "nome": nome, "editora": ed} for n, s, nome, ed in YOUVERSION],
-              "youversionNota": NOTA_YOUVERSION}
+    indice = {"livros": livros, "traducoes": traducoes, "adaptacao": ADAPTACAO}
     (SAIDA / "indice.js").write_text(
         "/* =========================================================\n"
-        "   BÍBLIA DO SITE — lista dos livros, das traduções guardadas no site e dos atalhos para o YouVersion.\n"
+        "   BÍBLIA DO SITE — lista dos livros e das traduções guardadas aqui.\n"
         "   Arquivo gravado por tools/biblia/montar-biblia.py (as listas são ajustadas lá).\n"
         "   ========================================================= */\n"
         "window.SITE_BIBLIA = " + json.dumps(indice, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
@@ -266,23 +231,10 @@ def principal():
         linhas += [f"{t['nome']} ({t['sigla']})", f"  {t['credito']}", f"  Licença: {t['licenca']} — {t['licencaUrl']}",
                    f"  Origem: https://ebible.org/{t['ebible']}/ · {t['site']}", ""]
     linhas += ["O que foi adaptado para o site", f"  {ADAPTACAO}", "",
-               "=" * 37, "AS OUTRAS TRADUÇÕES EM PORTUGUÊS — LIDAS NO YOUVERSION, NÃO GUARDADAS AQUI", "=" * 37, "",
-               "Estas traduções têm dono: os direitos são das editoras e dos autores. O site NÃO guarda o texto",
-               "delas — nem no servidor, nem no cache do aplicativo. Em vez disso, cada capítulo é aberto no",
-               "YouVersion (bible.com), que tem a autorização das editoras; ou, quando a igreja tem a chave da",
-               "Plataforma YouVersion e aceitou a licença da tradução, é pedido à API oficial e aparece dentro do",
-               "site. O © de cada uma está na página dela no YouVersion (o endereço vai abaixo).", ""]
-    for n, s2, nome, editora in YOUVERSION:
-        linhas.append(f"{nome} ({s2}) — {editora or 'editora detentora dos direitos (veja no YouVersion)'}")
-        linhas.append(f"  https://www.bible.com/pt/bible/{n}")
-        if s2 == "BLT":
-            linhas.append("  Atenção: a BLT também está guardada no site, com a licença livre dela (Creative Commons).")
-        linhas.append("")
-    linhas += ["Por que as outras Bíblias em português que existem por aí na internet não entram aqui",
-               "  Coleções de Bíblias em JSON (por exemplo, repositórios com \"18 Bíblias em português\") costumam",
-               "  dizer que o código é livre, mas o texto continua sendo das editoras. Copiar de lá seria",
-               "  redistribuir obra protegida sem autorização. As únicas que o site pode guardar são as de licença",
-               "  livre ou de domínio público, com o crédito mantido.", ""]
+               "=" * 37, "POR QUE OUTRAS TRADUÇÕES EM PORTUGUÊS NÃO FICAM AQUI", "=" * 37, "",
+               "As demais traduções em português pertencem às suas editoras e não podem ser copiadas para o",
+               "site sem autorização. As únicas que ficam guardadas aqui são as de licença livre, com o",
+               "crédito mantido (as duas acima).", ""]
     (SAIDA / "LICENCAS.txt").write_text("\n".join(linhas), encoding="utf-8")
     total = sum(f.stat().st_size for f in SAIDA.rglob("*.js"))
     print(f"\n✅ assets/biblia/ pronto · {len(TRADUCOES)} traduções · {total / 1e6:.1f} MB no total")

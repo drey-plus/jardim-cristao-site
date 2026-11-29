@@ -3,7 +3,7 @@
 
    Mostra o texto bíblico dentro do site: a pessoa escolhe o livro, o
    capítulo e a tradução, aumenta a letra, toca nos versículos para
-   copiar ou compartilhar e pode abrir o mesmo capítulo no YouVersion.
+   copiar ou compartilhar.
 
    De onde vem o texto
      1. Traduções guardadas no site (assets/biblia/): funcionam sempre,
@@ -114,7 +114,6 @@
     });
   }
   function editoraDe(id) { return (infoDaApi[id] && infoDaApi[id].editora) || ""; }
-  function linkDaVersao(id) { return (infoDaApi[id] && infoDaApi[id].link) || ("https://www.bible.com/pt/bible/" + id); }
 
   /* ---------- o índice da tradução: quais livros, capítulos e versículos ela tem ----------
      Vale pedir uma vez por tradução: há edições só do Novo Testamento, e livros com número de
@@ -290,30 +289,6 @@
       b.setAttribute("aria-pressed", b.getAttribute("data-traducao") === estado.t ? "true" : "false");
     });
   }
-  /* Uma tradução do YouVersion que também está guardada no site (caso da BLT) mostra o selo da licença livre */
-  function guardadaComSigla(sigla) {
-    for (var i = 0; i < (B.traducoes || []).length; i++) if (B.traducoes[i].sigla === sigla) return B.traducoes[i];
-    return null;
-  }
-  function atalhosDoYouVersion() {
-    var html = "";
-    cada(B.youversion || [], function (v) {
-      var editora = editoraDe(v.id) || v.editora,
-          aqui = guardadaComSigla(v.sigla),
-          donde = editora ? "© " + editora : "© da editora (veja no YouVersion)",
-          selo = aqui ? ' <span class="biblia-selo">também guardada aqui, com licença livre</span>' : "";
-      html += '<li class="biblia-outra">' +
-        '<a href="https://www.bible.com/pt/bible/' + v.id + "/" + estado.l + "." + estado.c + "." + encodeURIComponent(v.sigla) +
-        '" target="_blank" rel="noopener" title="Abrir ' + esc(v.nome) + " no YouVersion, em outra aba\">" +
-        esc(v.nome) + " <small>" + esc(v.sigla) + "</small></a>" +
-        '<span class="biblia-lic">' + esc(donde) + ' · <a href="' + esc(linkDaVersao(v.id)) +
-        '" target="_blank" rel="noopener">licença</a>' + selo + "</span></li>";
-    });
-    if (html && el.outras) el.outras.innerHTML = html;
-    if (el.outrasOnde) el.outrasOnde.textContent = referencia([]);
-    /* a quantidade citada no texto vem da própria lista, para não ficar desatualizada */
-    cada(doc.querySelectorAll("[data-biblia-total]"), function (x) { x.textContent = String((B.youversion || []).length); });
-  }
   function editoraDaSigla(sigla) {
     var lista = B.youversion || [];
     for (var i = 0; i < lista.length; i++) if (lista[i].sigla === sigla) return lista[i].editora || "";
@@ -428,7 +403,6 @@
     el.texto.innerHTML = '<p class="biblia-aviso">Abrindo ' + esc(info[1] + " " + estado.c) + "…</p>";
     el.acoes.hidden = true;
     creditos(t);
-    atalhosDoYouVersion();
     lembrar();
     gravarEndereco();
     if (t.yv) mostrarDoYouVersion(t, numero);
@@ -527,13 +501,11 @@
       traducoes: "biblia-traducoes", campoTraducao: "biblia-campo-traducao", menor: "biblia-menor",
       maior: "biblia-maior", ir: "biblia-ir", irCampo: "biblia-ir-campo", irAviso: "biblia-ir-aviso", titulo: "biblia-titulo", texto: "biblia-texto",
       credito: "biblia-credito", anterior: "biblia-anterior", proximo: "biblia-proximo", passos: "biblia-passos", acoes: "biblia-acoes",
-      acoesOnde: "biblia-acoes-onde", copiar: "biblia-copiar", enviar: "biblia-enviar", limpar: "biblia-limpar", outras: "biblia-outras",
-      outrasOnde: "biblia-outras-onde" };
+      acoesOnde: "biblia-acoes-onde", copiar: "biblia-copiar", enviar: "biblia-enviar", limpar: "biblia-limpar" };
     var nome, antes, daPagina, falta = false;
     for (nome in ids) if (Object.prototype.hasOwnProperty.call(ids, nome)) { el[nome] = doc.getElementById(ids[nome]); if (!el[nome]) falta = true; }
     if (falta || !LIVROS.length || !(B.traducoes || []).length || (opcoes && opcoes.estatico)) return;
 
-    atalhosDoYouVersion();
     if (window.__JC_ARQUIVO_UNICO) {             /* no arquivo único não há a pasta assets/biblia ao lado */
       el.texto.innerHTML = '<p class="biblia-aviso">A leitura da Bíblia funciona no site publicado. Este arquivo é uma cópia do site para conferência e não leva o texto bíblico junto.</p>';
       return;

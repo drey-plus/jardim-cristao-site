@@ -109,8 +109,8 @@ window.SITE_DATA = {
          a Bíblia nas traduções aceitas, e pode ser trocada ou revogada no painel
          a qualquer momento.
 
-     ✏️ Sem chave (aspas vazias) nada quebra: a página abre com as traduções
-     guardadas e com os atalhos “Outras traduções” para o YouVersion.
+     ✏️ Sem chave (aspas vazias) nada quebra: a página abre com as duas
+     traduções guardadas no site (NBV e BLT), que funcionam até sem internet.
      O Versículo do Dia não fica aqui: veja tools/biblia/versiculos-do-dia.txt. */
   youversion: {
     chave: ""

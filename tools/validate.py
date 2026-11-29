@@ -204,7 +204,7 @@ if (ROOT / "biblia.html").exists():
             all_ok = False
             print(f"[BÍBLIA] a Bíblia do site está incompleta ({len(_ind['livros'])} livros na lista; arquivos que faltam: {_faltam[:5]})")
         else:
-            print(f"[BÍBLIA] {len(_ind['traducoes'])} traduções guardadas no site ({', '.join(t['sigla'] for t in _ind['traducoes'])}), 66 livros, e {len(_ind.get('youversion', []))} atalhos para o YouVersion")
+            print(f"[BÍBLIA] {len(_ind['traducoes'])} traduções guardadas no site ({', '.join(t['sigla'] for t in _ind['traducoes'])}) e 66 livros")
 
 # 7) arquivos citados no CSS, nos dados dos vídeos e na lista do modo offline (sw.js)
 def conferir_arquivos(origem, caminhos, base=ROOT):

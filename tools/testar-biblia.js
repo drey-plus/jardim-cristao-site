@@ -61,7 +61,6 @@ function subirServidor() {
     const texto = () => (d.getElementById("biblia-texto").textContent || "").replace(/\s+/g, " ").trim();
     const indice = w.SITE_BIBLIA || {};
     const guardadas = (indice.traducoes || []).map((t) => t.sigla);
-    const doYouVersion = indice.youversion || [];
 
     // 1) o que já funcionava não pode mudar
     conferir((indice.livros || []).length === 66, "66 livros na lista");
@@ -88,26 +87,15 @@ function subirServidor() {
     await espera(700);
     conferir(/No princípio era aquele que é a Palavra/.test(texto()) && pilulas[0].getAttribute("aria-pressed") === "true", "dá para voltar para a NBV pelo botão");
 
-    // 2) os atalhos para o YouVersion, agora com licença
-    conferir(doYouVersion.length === 18, "18 traduções em português do Brasil listadas (" + doYouVersion.length + ")");
-    const itens = [...d.querySelectorAll("#biblia-outras .biblia-outra")];
-    conferir(itens.length === 18, "as 18 aparecem na seção “Outras traduções” (" + itens.length + ")");
-    const semEditora = doYouVersion.filter((v) => !v.editora).map((v) => v.sigla);
-    conferir(itens.every((li) => {
-      const a = li.querySelector("a[href]"), lic = li.querySelector(".biblia-lic");
-      return a && /^https:\/\/www\.bible\.com\/pt\/bible\/\d+\/JHN\.1\./.test(a.getAttribute("href")) && lic && lic.textContent.trim().length > 3;
-    }), "cada atalho abre João 1 no YouVersion e traz a editora com o link da licença");
-    conferir(itens.every((li) => {
-      const lic = li.querySelector(".biblia-lic a[href]");
-      return lic && /^https:\/\/www\.bible\.com\/pt\/bible\/\d+$/.test(lic.getAttribute("href"));
-    }), "cada item tem o link “licença” para a página da tradução no YouVersion");
-    conferir(semEditora.length === 0 || itens.some((li) => /© da editora/.test(li.textContent)),
-      "tradução sem editora identificada mostra “© da editora” (" + (semEditora.join(", ") || "nenhuma") + ")");
-    const totais = [...d.querySelectorAll("[data-biblia-total]")];
-    conferir(totais.length >= 2 && totais.every((x) => x.textContent === "18"), "a quantidade citada no texto acompanha a lista (" + totais.map((x) => x.textContent).join(", ") + ")");
-    const selo = [...d.querySelectorAll("#biblia-outras .biblia-selo")];
-    conferir(selo.length === 1 && /também guardada aqui/.test(selo[0].textContent), "a BLT traz o selo de “também guardada aqui, com licença livre”");
-    conferir(d.querySelectorAll("#biblia-outras a[target=_blank][rel=noopener]").length >= 18, "todos os atalhos abrem em outra aba (target=_blank + rel=noopener)");
+    // 2) a página não lista outras traduções nem manda ninguém para o YouVersion
+    conferir(!d.getElementById("outras-traducoes") && !d.getElementById("biblia-outras"),
+      "a seção “Outras traduções” saiu da página");
+    conferir(d.querySelectorAll('a[href*="bible.com"]').length === 0,
+      "a página da Bíblia não tem link para o bible.com");
+    conferir(/Nova Bíblia Viva/.test(d.querySelector(".biblia-sobre").textContent) &&
+      /Bíblia Livre Para Todos/.test(d.querySelector(".biblia-sobre").textContent) &&
+      !/Almeida|NVI|NTLH/.test(d.querySelector(".biblia-sobre").textContent),
+      "“Sobre as traduções” fala só das duas guardadas aqui (NBV e BLT)");
 
     // 3) trocar de livro e de capítulo continua funcionando
     const livro = d.getElementById("biblia-livro"), capitulo = d.getElementById("biblia-capitulo");
@@ -117,8 +105,6 @@ function subirServidor() {
     capitulo.value = "23"; capitulo.dispatchEvent(new w.Event("change", { bubbles: true }));
     await espera(1200);
     conferir(/O Senhor é o meu pastor/.test(texto()), "Salmo 23 abre com o texto");
-    conferir(itens.length === 18 && /PSA\.23\./.test(d.querySelector("#biblia-outras a[href]").getAttribute("href")),
-      "os atalhos passam a apontar para Salmos 23 no YouVersion");
 
     // 4) créditos e licenças junto do texto
     const credito = d.querySelector("#biblia-credito");
