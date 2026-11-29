@@ -265,10 +265,12 @@ for (const page of PAGES) {
     if (primeiro) {
       primeiro.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true, view: w, button: 0 }));
       const janela = d.querySelector(".jc-video");
-      const ifr = janela && janela.querySelector("iframe");
-      assert(janela && janela.classList.contains("jc-video--alto") && ifr &&
-        /^https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/embed\/$/.test(ifr.getAttribute("src")),
-        "testemunhos do Instagram: o clique abre o reel aqui dentro, em pé (9:16)");
+      const bloco = janela && janela.querySelector("blockquote.instagram-media");
+      assert(janela && janela.classList.contains("jc-video--alto") && bloco &&
+        /^https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/$/.test(bloco.getAttribute("data-instgrm-permalink")),
+        "testemunhos do Instagram: o clique abre o reel com o código oficial de incorporar");
+      assert(!!d.querySelector('script[src="https://www.instagram.com/embed.js"]'),
+        "testemunhos do Instagram: o script do Instagram só entra na página depois do clique");
       assert(janela && /Toque no/.test((janela.querySelector(".jc-video-dica") || {}).textContent || ""),
         "testemunhos do Instagram: a janela avisa que o play é o do player do Instagram");
       if (janela) {
