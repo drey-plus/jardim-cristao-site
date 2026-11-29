@@ -1121,6 +1121,8 @@ main > .sec:last-child,.pagina > .sec:last-child{padding-bottom:64px} /* página
 .jc-video-fechar .ic svg{width:18px;height:18px;stroke-width:2.2}
 .jc-video-pe{margin:12px 0 0;text-align:center;font-size:13px}
 .jc-video-pe a{color:#dbe8f7;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.jc-video-pe .jc-video-dica{display:block;margin-bottom:6px;color:#eaf1fa;font-size:13px}
+.jc-video-pe .jc-video-dica strong{font-weight:800}
 .jc-video--alto .jc-video-caixa{width:min(430px,100%)}
 .jc-video--alto .jc-video-moldura{aspect-ratio:9/16;max-height:calc(100vh - 140px);margin:0 auto}
 @media (max-width:560px){

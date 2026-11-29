@@ -499,7 +499,9 @@
     janelaVideo.innerHTML = '<div class="jc-video-caixa">' +
       '<button type="button" class="jc-video-fechar" aria-label="Fechar o vídeo">' + icon("close") + "</button>" +
       '<div class="jc-video-moldura"></div>' +
-      '<p class="jc-video-pe"><a href="' + esc(endereco) + '" target="_blank" rel="noopener">Abrir no ' + (insta ? "Instagram" : "YouTube") + "</a></p></div>";
+      '<p class="jc-video-pe">' +
+        (insta ? '<span class="jc-video-dica">Toque no <strong>▶</strong> do player para começar.</span>' : "") +
+        '<a href="' + esc(endereco) + '" target="_blank" rel="noopener">Abrir no ' + (insta ? "Instagram" : "YouTube") + "</a></p></div>";
     caixa = janelaVideo.firstChild;
     moldura = caixa.querySelector(".jc-video-moldura");
     fechar = caixa.querySelector(".jc-video-fechar");
