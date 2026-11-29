@@ -1,23 +1,40 @@
-# Publicação na Vercel: materiais internos que NÃO vão para o ar.
-# (Vão para o ar: as páginas .html, as pastas assets/ e api/, manifest.webmanifest,
-#  sw.js, robots.txt e vercel.json.)
+# ─────────────────────────────────────────────────────────────
+# O QUE A VERCEL PUBLICA
+#
+# VAI PARA O AR (é o site): as 11 páginas .html, a pasta assets/,
+# a pasta api/ (vídeos e testemunhos), manifest.webmanifest, sw.js,
+# robots.txt, sitemap.xml, 404.html e vercel.json.
+#
+# FICA DE FORA (material interno): tudo o que está abaixo.
+# Depois de mexer aqui, rode:  node tools/conferir-vercel.js
+# ─────────────────────────────────────────────────────────────
 
-# Pastas de trabalho
+# Dependências e ajustes de projeto (o site não tem build)
 /node_modules
+/package.json
+/package-lock.json
+/yarn.lock
+/.vercel
+/tsconfig.json
+
+# Coleções copiadas para dentro do repositório (não são o site)
+/.git
+/.github
 /tools
 /uploads
 /apresentacao
 /exportar
-/.github
+/google_drive
 
-# Documentos internos
+# Documentos internos (explicações, checklists, guias)
 /*.md
 /00-LEIA-ME.txt
-/*.py
+/docs
 
-# Cópias e material de conferência (não são páginas do site)
+# Cópias e material de conferência
 /*.zip
 /*.png
+/*.py
 /*Prévia*.html
 /Igreja*.html
 /image-*.png
