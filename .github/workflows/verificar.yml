@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: tools/package.json
+          cache-dependency-path: tools/package-lock.json
 
       - name: Preparar Python
         uses: actions/setup-python@v5
@@ -42,7 +42,7 @@ jobs:
 
       - name: Instalar o jsdom (testes de navegador)
         working-directory: tools
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Testar as páginas rodando de verdade
         run: node tools/runtime-test.js
