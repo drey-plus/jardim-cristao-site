@@ -487,24 +487,27 @@
     quemAbriuVideo = null;
   }
 
-  function abrirVideo(id, titulo, vertical, endereco) {
+  function abrirVideo(id, titulo, vertical, endereco, tipo) {
     var caixa, moldura, iframe, fechar, foco = [];
+    var insta = tipo === "instagram";
     if (!id || janelaVideo) return;
     janelaVideo = doc.createElement("div");
     janelaVideo.className = "jc-video" + (vertical ? " jc-video--alto" : "");
     janelaVideo.setAttribute("role", "dialog");
     janelaVideo.setAttribute("aria-modal", "true");
-    janelaVideo.setAttribute("aria-label", (vertical ? "Vídeo curto: " : "Vídeo: ") + (titulo || "YouTube"));
+    janelaVideo.setAttribute("aria-label", (insta ? "Testemunho no Instagram: " : vertical ? "Vídeo curto: " : "Vídeo: ") + (titulo || (insta ? "Instagram" : "YouTube")));
     janelaVideo.innerHTML = '<div class="jc-video-caixa">' +
       '<button type="button" class="jc-video-fechar" aria-label="Fechar o vídeo">' + icon("close") + "</button>" +
       '<div class="jc-video-moldura"></div>' +
-      '<p class="jc-video-pe"><a href="' + esc(endereco) + '" target="_blank" rel="noopener">Abrir no YouTube</a></p></div>';
+      '<p class="jc-video-pe"><a href="' + esc(endereco) + '" target="_blank" rel="noopener">Abrir no ' + (insta ? "Instagram" : "YouTube") + "</a></p></div>";
     caixa = janelaVideo.firstChild;
     moldura = caixa.querySelector(".jc-video-moldura");
     fechar = caixa.querySelector(".jc-video-fechar");
     iframe = doc.createElement("iframe");
-    iframe.setAttribute("src", "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&autoplay=1&modestbranding=1");
-    iframe.setAttribute("title", titulo || "Vídeo do YouTube");
+    iframe.setAttribute("src", insta
+      ? "https://www.instagram.com/reel/" + encodeURIComponent(id) + "/embed/"
+      : "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&autoplay=1&modestbranding=1");
+    iframe.setAttribute("title", titulo || (insta ? "Testemunho no Instagram" : "Vídeo do YouTube"));
     iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
     iframe.setAttribute("allowfullscreen", "");
     iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
@@ -545,6 +548,21 @@
     quemAbriuVideo = link;
     abrirVideo(id, (link.querySelector("h3, .titulo, .tile-title") || {}).textContent || link.getAttribute("title") || "",
       /\/shorts\//.test(href), href);
+  });
+  /* Reels do Instagram (página Testemunhos): abrem aqui dentro, no formato vertical.
+     O Instagram só é chamado no clique — a página abre sem falar com ele. */
+  doc.addEventListener("click", function (ev) {
+    if (janelaVideo || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var alvo = ev.target;
+    if (!alvo || !alvo.closest) return;
+    var link = alvo.closest("a[data-insta]");
+    if (!link) return;
+    var codigo = link.getAttribute("data-insta");
+    if (!codigo) return;
+    ev.preventDefault();
+    quemAbriuVideo = link;
+    abrirVideo(codigo, (link.querySelector(".t-insta-titulo") || {}).textContent || "", true,
+      link.getAttribute("href"), "instagram");
   });
   doc.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape" && janelaVideo) { ev.preventDefault(); fecharVideo(); }

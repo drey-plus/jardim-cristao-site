@@ -192,6 +192,20 @@ Short) no canal do pastor com “testemunho”/“depoimento” no título, ou e
 story e subir no YouTube é o único passo manual — depois disso, o site se atualiza sem ninguém
 mexer.
 
+**Instagram (é o que a página usa hoje).** A página Testemunhos tem uma lista com os reels que o
+Pr. Diego reconheceu como testemunhos. Para acrescentar um: abra o reel, copie só o pedaço do
+endereço que vem depois de `/reel/` (no `instagram.com/reel/DceAjEXxlq9/` é `DceAjEXxlq9`) e ponha
+uma linha em `assets/testemunhos-data.js`, na lista `TESTEMUNHOS.instagram`:
+
+```js
+{ code: "DceAjEXxlq9", data: "2026-08-25" }   // data = dia em que o vídeo foi publicado
+```
+
+O clique abre o reel **dentro do site** (janela em pé, 9:16), com “Abrir no Instagram” no rodapé — o
+Instagram só é chamado nesse momento, e é por isso que a Política de Privacidade cita o Instagram
+junto do YouTube e do mapa. Para tirar um, apague a linha. **Nada entra sozinho**: o Instagram não
+tem um feed público como o do YouTube, então a lista é sempre à mão.
+
 11. **Menu com ícones** → `assets/site-data.js`, lista `nav` (nome, página e desenho de cada item).
 
 12. **Redes sociais (topo e rodapé)** → `assets/site-data.js`, lista `redes`. Tem **um ícone por

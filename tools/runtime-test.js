@@ -252,6 +252,28 @@ for (const page of PAGES) {
     assert(d.activeElement === abrirMapa, "mapa: ao voltar, o cursor do teclado fica no botão “Ver o mapa aqui”");
   }
 
+  /* Testemunhos no Instagram (página Testemunhos): a lista abre o reel dentro do site */
+  const listaInsta = d.querySelector("[data-insta-lista]");
+  if (listaInsta) {
+    const itens = [...listaInsta.querySelectorAll("a[data-insta]")];
+    assert(itens.length >= 3, "testemunhos do Instagram: a lista tem os reels (" + itens.length + ")");
+    assert(itens.every(a => /^https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/$/.test(a.getAttribute("href")) && a.querySelector(".t-insta-titulo")),
+      "testemunhos do Instagram: cada linha tem título e o endereço do reel");
+    const primeiro = itens[0];
+    if (primeiro) {
+      primeiro.dispatchEvent(new w.MouseEvent("click", { bubbles: true, cancelable: true, view: w, button: 0 }));
+      const janela = d.querySelector(".jc-video");
+      const ifr = janela && janela.querySelector("iframe");
+      assert(janela && janela.classList.contains("jc-video--alto") && ifr &&
+        /^https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/embed\/$/.test(ifr.getAttribute("src")),
+        "testemunhos do Instagram: o clique abre o reel aqui dentro, em pé (9:16)");
+      if (janela) {
+        janela.querySelector(".jc-video-fechar").click();
+        assert(!d.querySelector(".jc-video"), "testemunhos do Instagram: a janela fecha e o vídeo sai da página");
+      }
+    }
+  }
+
   /* Redes no cartão (Contato): UM ícone por rede; clicar abre a lista de perfis para escolher */
   const cartaoRedes = d.querySelector("[data-redes-cartao]");
   if (cartaoRedes) {

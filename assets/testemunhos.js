@@ -78,6 +78,31 @@
     return;
   }
 
+  /* ── Testemunhos no Instagram (reels) ──
+     A lista fica em assets/testemunhos-data.js → TESTEMUNHOS.instagram. O clique abre o
+     reel dentro do site (app.js); o Instagram só é chamado nesse momento. */
+  var caixaInsta = doc.getElementById("lista-insta");
+  if (caixaInsta) {
+    function icone(nome) {
+      var I = window.JC_ICONS || {};
+      return '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + (I[nome] || "") + "</svg></span>";
+    }
+    var reels = ((window.TESTEMUNHOS && window.TESTEMUNHOS.instagram) || [])
+      .filter(function (v) { return v && /^[A-Za-z0-9_-]{6,20}$/.test(String(v.code)); });
+    if (reels.length) {
+      caixaInsta.innerHTML = reels.map(function (v) {
+        var link = "https://www.instagram.com/reel/" + encodeURIComponent(v.code) + "/";
+        return '<a class="t-insta-item" href="' + link + '" data-insta="' + esc(v.code) + '" target="_blank" rel="noopener">' +
+          '<span class="t-insta-ico">' + icone("instagram") + "</span>" +
+          '<span class="t-insta-txt"><strong class="t-insta-titulo">' + esc(v.titulo || "Testemunho no culto") + "</strong>" +
+          '<span class="t-insta-meta">Instagram' + (data(v.data) ? '<span class="ponto"></span>' + esc(data(v.data)) : "") + "</span></span>" +
+          '<span class="t-insta-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 6 L18.5 12 L8.5 18 Z" fill="currentColor"/></svg></span></a>';
+      }).join("");
+    } else {
+      caixaInsta.outerHTML = "";
+    }
+  }
+
   desenhar(reserva);
   if (window.__JC_ARQUIVO_UNICO || !/^https?:$/.test(String(location.protocol)) || typeof fetch !== "function") return;
   fetch("api/testemunhos").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {

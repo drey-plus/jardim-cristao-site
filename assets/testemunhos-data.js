@@ -16,3 +16,23 @@ window.TESTEMUNHOS = {
     // { id: "XXXXXXXXXXX", titulo: "Título do testemunho", nome: "Nome", data: "2026-11-30" },
   ]
 };
+
+/* =========================================================
+   TESTEMUNHOS NO INSTAGRAM (reels do Pr. Diego)
+   O Instagram não deixa ler os destaques nem os reels automaticamente — esta lista é
+   mantida à mão e é curtinha: um item por testemunho.
+     code   = o pedaço do endereço: instagram.com/reel/<CODE>/
+     data   = AAAA-MM-DD
+     titulo = (opcional) como aparece na lista; sem ele fica “Testemunho no culto”
+   O clique abre o reel DENTRO do site (o Instagram só é chamado nesse momento) e o
+   rodapé da janela tem “Abrir no Instagram”. Para tirar um, apague a linha.
+   ========================================================= */
+window.TESTEMUNHOS.instagram = [
+  { code: "DceAjEXxlq9", data: "2026-08-25" },
+  { code: "Dbvh9N7xCp7", data: "2026-08-07" },
+  { code: "DbgouY_pHXX", data: "2026-08-01" },
+  { code: "Da5egx6xyrQ", data: "2026-07-17" },
+  { code: "DavHFJCxn-_", data: "2026-07-13" },
+  { code: "DafophcR4Ic", data: "2026-07-07" },
+  { code: "DZnICbMRl4v", data: "2026-06-15" }
+];
