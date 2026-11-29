@@ -350,6 +350,15 @@ só acontece com a chave do YouVersion ligada —, o leitor volta sozinho para a
 que ocupa menos espaço. Nada precisa ser ajustado à mão: é `botoesDasTraducoes()`, em
 `assets/biblia.js`.
 
+## 📱 App nas lojas (Apple e Google)
+
+O site **já instala como app** no celular (ícone na tela de início, tela cheia e offline) —
+custo zero, funciona hoje. Para aparecer na App Store e na Play Store existe um caminho com
+custos, verificação de organização (D-U-N-S) e um risco real: app que é só o site embrulhado
+é recusado pela Apple. O plano completo, com prazos, preços e as três opções, está em
+**`APP-DA-IGREJA.md`**. O ícone 1024×1024 que as duas lojas pedem já está em
+`assets/icon-1024.png`.
+
 ## 📈 Medição de audiência e de cliques (Google Analytics 4 / Google Ads)
 
 O site já sabe avisar o Google — só falta colar os códigos. Tudo fica em

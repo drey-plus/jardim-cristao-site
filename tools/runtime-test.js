@@ -35,6 +35,11 @@ for (const page of PAGES) {
   const header = d.getElementById("site-header");
   const footer = d.getElementById("site-footer");
 
+  /* App (PWA): o manifesto e as tags do iPhone são o que fazem o site virar app no celular */
+  assert(d.querySelector('meta[name="apple-mobile-web-app-capable"][content="yes"]') &&
+    d.querySelector('meta[name="apple-mobile-web-app-title"]'),
+    "app: a página tem as tags do iPhone (abre em tela cheia com o nome do app)");
+
   /* Medição (Google Analytics 4 / Ads): o arquivo entra em todas as páginas, mas fica quieto
      enquanto os códigos não estiverem preenchidos em site-data.js → analytics */
   assert(scripts.includes("assets/analytics.js"), "medição: a página carrega assets/analytics.js");
@@ -650,6 +655,20 @@ function testarPreviaTestemunhos() {
   ["clique_whatsapp", "clique_telefone", "clique_email", "clique_mapa", "clique_rede_social", "copiar_pix"].forEach(nome => {
     assert(enviados.some(e => e.indexOf("event:" + nome) === 0), "medição: " + nome + " é enviado ao clicar");
   });
+}
+
+/* Manifesto do app: nome, ícone 192/512, abertura em tela cheia e ícone 1024 para as lojas */
+{
+  const man = JSON.parse(ler("manifest.webmanifest"));
+  assert(man.name && man.short_name && man.id && man.display === "standalone" && man.start_url,
+    "app: o manifesto tem nome, id, tela cheia e página inicial");
+  const tamanhos = (man.icons || []).map(i => i.sizes);
+  assert(tamanhos.includes("192x192") && tamanhos.includes("512x512"),
+    "app: o manifesto tem ícone 192 e 512 (exigência das lojas)");
+  assert(fs.existsSync(path.join(ROOT, "assets/icon-1024.png")) &&
+    fs.existsSync(path.join(ROOT, "assets/icon-512.png")) &&
+    fs.existsSync(path.join(ROOT, "assets/apple-touch-icon.png")),
+    "app: os ícones 1024 (Apple), 512 (Play) e do iPhone existem");
 }
 
 testarPreviaTestemunhos();
