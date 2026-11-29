@@ -1,0 +1,14 @@
+{
+  "name": "jardim-cristao-ferramentas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ferramentas de conferência do site da Igreja Evangélica Jardim Cristão. Não faz parte do site publicado.",
+  "scripts": {
+    "conferir": "node verificar.js && node conferir-vercel.js && node runtime-test.js && node testar-biblia.js && node testar-youversion.js && node testar-videos.js",
+    "conferir:rapido": "node verificar.js && node conferir-vercel.js",
+    "testes:jsdom": "node runtime-test.js && node testar-biblia.js && node testar-youversion.js && node testar-videos.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}

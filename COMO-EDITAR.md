@@ -490,6 +490,11 @@ Depois de mexer, rode as conferencias (na pasta do site). Se aparecer
 - `node tools/verificar.js` — todo arquivo chamado pelas páginas, `url()` do CSS,
   lista do `sw.js`, sintaxe de cada `.js` e os JSON (`manifest`, `vercel.json`);
   esse roda sozinho no GitHub a cada envio (`.github/workflows/verificar.yml`);
+- `node tools/conferir-vercel.js` — **o mais importante antes de publicar**: compara o que a
+  Vercel vai publicar (arquivos versionados menos o `.vercelignore`) com o que as páginas pedem.
+  Pega o erro que só aparece no ar — uma imagem, folha de estilo ou dado que ficou preso numa pasta
+  ignorada. Também confere o `vercel.json`, a lista do `sw.js`, o `sitemap.xml`, o `robots.txt` e o
+  `404.html`;
 - `node tools/runtime-test.js` — menu, rodapé, próximo culto, versículo do dia, vídeos,
   carrossel e formulário, com os scripts rodando de verdade
   (na primeira vez: `npm install jsdom`);
@@ -618,7 +623,8 @@ Não use link de rede social ou subdomínio de terceiros (ex.:
 eles que mantêm os vídeos em dia). **Não publique** as pastas `uploads/` (imagens originais),
 `tools/` (ferramentas), `apresentacao/` (PDF de prévia) e `exportar/` (cópias em zip), nem os arquivos
 `.md` e o `00-LEIA-ME.txt` — são materiais internos. (Na Vercel, essa separação já
-está feita pelo arquivo `.vercelignore`.)
+está feita pelo arquivo `.vercelignore` — e `node tools/conferir-vercel.js` mostra, arquivo por
+arquivo, o que vai para o ar e o que fica de fora.)
 
 Só no site publicado (com endereço `https://…`) o mapa aparece **dentro**
 da página ao tocar em “Ver no mapa aqui”. Enquanto ele está aberto, um botão

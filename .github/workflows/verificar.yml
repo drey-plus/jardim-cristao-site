@@ -1,5 +1,11 @@
 name: Verificar site
 
+# Roda em todo envio e em todo Pull Request. É a rede de segurança antes de publicar:
+#   • validate.py ......... tags, links, âncoras, palavras, Bíblia e Confissão de Fé
+#   • verificar.js ........ arquivos citados, sintaxe do JavaScript e dos JSON
+#   • conferir-vercel.js .. o que a Vercel publica × o que o site pede
+#   • runtime-test etc. ... scripts rodando de verdade (jsdom)
+
 on:
   push:
   pull_request:
@@ -16,7 +22,36 @@ jobs:
       - name: Preparar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/package.json
 
-      - name: Conferir o site
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Conferir o site (estrutura, links e palavras)
+        run: python3 tools/validate.py
+
+      - name: Conferir arquivos e sintaxe
         run: node tools/verificar.js
+
+      - name: Conferir o que vai para a Vercel
+        run: node tools/conferir-vercel.js
+
+      - name: Instalar o jsdom (testes de navegador)
+        working-directory: tools
+        run: npm install --no-audit --no-fund
+
+      - name: Testar as páginas rodando de verdade
+        run: node tools/runtime-test.js
+
+      - name: Testar a Bíblia
+        run: node tools/testar-biblia.js
+
+      - name: Testar a chave do YouVersion (API simulada)
+        run: node tools/testar-youversion.js
+
+      - name: Testar a atualização dos vídeos
+        run: node tools/testar-videos.js
