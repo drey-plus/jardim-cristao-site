@@ -152,8 +152,9 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
     → `sobre.html` e `testemunhos.html`: copie um bloco
     `<figure class="testi">…</figure>`, troque texto, nome, profissão e a foto
     (salve em `assets/depoimentos/`, quadrada, ~280×280 px). A página inicial
-    não tem mais a seção de depoimentos: o link “Ver todos os depoimentos” do
-    `sobre.html` leva para `testemunhos.html`.
+    não tem mais a seção de depoimentos. O bloco aparece em **dois** lugares, e
+    sempre igual nos dois: em `sobre.html` (resumo, com o link “Ver todos os
+    depoimentos”) e em `testemunhos.html` (logo abaixo dos vídeos, completo).
 
     **Testemunhos em vídeo entram sozinhos**, como os vídeos da aba Mensagens:
     - o jeito mais organizado é criar uma **playlist** de testemunhos no YouTube e colar o código
