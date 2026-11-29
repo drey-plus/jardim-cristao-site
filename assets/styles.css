@@ -591,6 +591,20 @@ main > .sec:last-child,.pagina > .sec:last-child{padding-bottom:64px} /* página
 .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--safira);box-shadow:0 0 0 4px rgba(21,83,182,.15)}
 .field input[aria-invalid="true"]{border-color:#C62828}
 .form-note{font-size:13px;color:var(--suave);margin:14px 0 0}
+.form-note + .form-note{margin-top:8px}
+/* Mini agenda dentro de um cartão (Contato → “Quando nos encontrar”) */
+.agenda-caixa{background:var(--azul-50);border-radius:16px;padding:12px;margin-top:6px}
+.info-card .mini-pe{margin:14px 0 0}
+/* Redes sociais em lista, com o ícone redondo do topo/rodapé (Contato) */
+.redes-lista{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:3px}
+.redes-lista li{margin:0}
+.rede-link{display:flex;align-items:center;gap:10px;padding:5px 8px 5px 5px;border-radius:12px;color:var(--texto);transition:background .18s ease}
+.rede-link:hover,.rede-link:focus-visible{background:var(--azul-50)}
+.rede-link .rede-icone{width:30px;height:30px;flex:none;margin:0}
+.rede-link .rede-icone .ic svg{width:16px;height:16px}
+.rede-link:hover .rede-icone,.rede-link:focus-visible .rede-icone{background:var(--folha);color:var(--azul-900)}
+.rede-link strong{display:block;font-size:14px;font-weight:800;color:var(--titulo);line-height:1.3}
+.rede-link small{display:block;font-size:11.5px;font-weight:600;color:var(--suave);line-height:1.3}
 .form-card{background:#fff;border-radius:var(--raio-g);padding:34px;box-shadow:var(--sombra)}
 .form-card h2{font-size:24px;font-weight:800}
 .form-card > p{color:var(--suave);font-size:14.5px;margin-bottom:20px}
@@ -636,7 +650,13 @@ main > .sec:last-child,.pagina > .sec:last-child{padding-bottom:64px} /* página
 .outras-formas .wa-linha strong{color:var(--titulo)}
 .outras-formas .wa-linha .rede-icone{flex:none;margin:0}
 .outras-formas .nota-fina{font-size:12.5px;color:var(--suave);margin:14px 0 0;padding-top:12px;border-top:1px solid rgba(59,125,224,.2)}
-/* No celular os quatro não cabem lado a lado: voltam a ficar dois por linha */
+/* Em telas médias (e em colunas estreitas, como o cartão do Contato) os quatro não cabem
+   lado a lado com conforto: voltam a ficar dois por linha */
+@media (max-width:1000px){
+  .agenda--mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* No celular também dois por linha, com os cartões um pouco maiores */
 @media (max-width:560px){
   .agenda--mini{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .agenda--mini .agenda-item{padding:16px 8px 12px}
