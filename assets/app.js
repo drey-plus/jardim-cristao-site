@@ -493,7 +493,12 @@
      (foi o que apareceu com barras de rolagem). Aqui o player preenche a janela. */
   function iframeDoInstagram(codigo, titulo) {
     var ifr = doc.createElement("iframe");
-    ifr.setAttribute("src", "https://www.instagram.com/reel/" + encodeURIComponent(codigo) + "/embed/");
+    /* os mesmos parâmetros que o Instagram usa no próprio incorporador (wp = largura do quadro,
+       rd = de onde vem a visita) — é o que o player espera para se montar direito */
+    var largura = Math.max(320, Math.min(430, (window.innerWidth || 440) - 16));
+    var origem = /^https?:/.test(String(location.origin || "")) ? location.origin : "https://jardimcristao.com.br";
+    ifr.setAttribute("src", "https://www.instagram.com/reel/" + encodeURIComponent(codigo) + "/embed/?cr=1&v=14&wp=" +
+      largura + "&rd=" + encodeURIComponent(origem));
     ifr.setAttribute("title", titulo || "Testemunho no Instagram");
     ifr.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
     ifr.setAttribute("allowfullscreen", "");
@@ -515,7 +520,7 @@
       '<button type="button" class="jc-video-fechar" aria-label="Fechar o vídeo">' + icon("close") + "</button>" +
       '<div class="jc-video-moldura"></div>' +
       '<p class="jc-video-pe">' +
-        (insta ? '<span class="jc-video-dica">Toque no <strong>▶</strong> do player para começar.</span>' : "") +
+        (insta ? '<span class="jc-video-dica">Toque no <strong>▶</strong> do player para começar. Se não tocar, use o “Abrir no Instagram” abaixo.</span>' : "") +
         '<a href="' + esc(endereco) + '" target="_blank" rel="noopener">Abrir no ' + (insta ? "Instagram" : "YouTube") + "</a></p></div>";
     caixa = janelaVideo.firstChild;
     moldura = caixa.querySelector(".jc-video-moldura");

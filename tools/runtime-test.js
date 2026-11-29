@@ -267,7 +267,7 @@ for (const page of PAGES) {
       const janela = d.querySelector(".jc-video");
       const ifr = janela && janela.querySelector(".jc-video-moldura--insta iframe");
       assert(janela && janela.classList.contains("jc-video--alto") && ifr &&
-        /^https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/embed\/$/.test(ifr.getAttribute("src")),
+        /^https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/embed\/\?(?:.*&)?wp=\d+/.test(ifr.getAttribute("src")),
         "testemunhos do Instagram: o clique abre o player do reel aqui dentro, em pé");
       assert(!d.querySelector("blockquote.instagram-media") && !d.querySelector('script[src*="instagram.com/embed.js"]'),
         "testemunhos do Instagram: sem o cartão do embed.js (que ficava espremido na janela)");
