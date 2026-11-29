@@ -134,8 +134,8 @@ for (const page of PAGES) {
     const lista = d.getElementById("lista-testemunhos");
     assert(lista && lista.getAttribute("data-videos") === "testemunhos",
       "Testemunhos: o clique no vídeo abre dentro do site (como na aba Mensagens)");
-    assert(!!d.querySelector('main a[href*="instagram.com/pastordiegocotrim"]'),
-      "Testemunhos: link para os destaques do Instagram do Pr. Diego");
+    assert(!d.querySelector('a[href*="instagram.com/stories/highlights"]') && !d.getElementById("t-destaques"),
+      "Testemunhos: a faixa e os links dos destaques do Instagram saíram da página");
     if (lista) {
       lista.className = "t-grade";
       lista.innerHTML = '<a class="v-card" href="https://www.youtube.com/watch?v=hFacaj3-NcI"><span class="v-thumb"></span>' +
@@ -257,6 +257,8 @@ for (const page of PAGES) {
   if (listaInsta) {
     const itens = [...listaInsta.querySelectorAll("a[data-insta]")];
     assert(itens.length >= 3, "testemunhos do Instagram: a lista tem os reels (" + itens.length + ")");
+    assert(!!d.querySelector("main #lista-insta") && !d.getElementById("t-insta-lista"),
+      "testemunhos do Instagram: os reels ficam na mesma seção dos testemunhos, sem título próprio");
     assert(itens.every(a => /^https:\/\/www\.instagram\.com\/reel\/[A-Za-z0-9_-]+\/$/.test(a.getAttribute("href")) && a.querySelector(".t-insta-titulo")),
       "testemunhos do Instagram: cada linha tem título e o endereço do reel");
     const primeiro = itens[0];

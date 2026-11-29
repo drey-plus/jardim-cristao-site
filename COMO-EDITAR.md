@@ -174,10 +174,11 @@ O Instagram **não permite** ler nem mostrar os *destaques* (highlights) de um p
 - programas que “baixam” destaques por fora pedem a senha de alguém e vão contra os termos do
   Instagram — não é um caminho seguro nem gratuito.
 
-**O que o site faz:** o link do destaque “Testemunhos” do Pr. Diego aparece na página Testemunhos
-(no topo, no aviso quando não há vídeo e numa faixa explicando que abre no aplicativo). Se o
-destaque mudar de endereço, troque o link nos três lugares — procure por
-`instagram.com/stories/highlights/`.
+**O que o site faz:** os reels que o Pr. Diego reconheceu como testemunhos aparecem na própria
+página Testemunhos, logo abaixo dos vídeos do YouTube, e abrem dentro do site (a lista está em
+`assets/testemunhos-data.js` → `TESTEMUNHOS.instagram`). O **destaque** não é mais usado na página:
+nem link, nem faixa. Não faz falta — o Instagram não abre destaque fora do aplicativo, e os mesmos
+vídeos já estão na lista.
 
 **Se a igreja quiser os vídeos dentro do site (sem YouTube):** o caminho é hospedar o arquivo —
 o Pr. Diego tem os originais no celular (são vídeos dele). Nesse caso, mande os MP4 e eles entram em
