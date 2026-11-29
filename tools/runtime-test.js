@@ -252,6 +252,28 @@ for (const page of PAGES) {
     assert(d.activeElement === abrirMapa, "mapa: ao voltar, o cursor do teclado fica no botão “Ver o mapa aqui”");
   }
 
+  /* Redes no cartão (Contato): UM ícone por rede; clicar abre a lista de perfis para escolher */
+  const cartaoRedes = d.querySelector("[data-redes-cartao]");
+  if (cartaoRedes) {
+    const botoes = [...cartaoRedes.querySelectorAll(".c-rede")];
+    assert(botoes.length === 3, "redes do cartão: um ícone por rede, sem repetir (" + botoes.length + ")");
+    assert(botoes.every(b => b.querySelector("svg")), "redes do cartão: os três ícones são desenhados");
+    const comLista = botoes.filter(b => b.getAttribute("aria-controls"));
+    const diretos = botoes.filter(b => b.tagName === "A");
+    assert(comLista.length + diretos.length === botoes.length && comLista.length >= 1,
+      "redes do cartão: rede com vários perfis abre lista; com um perfil só, vai direto (" + comLista.length + " listas, " + diretos.length + " direto)");
+    assert(diretos.every(a => /^https:\/\//.test(a.getAttribute("href")) && a.getAttribute("aria-label")), "redes do cartão: o link direto tem endereço e nome");
+    const primeiro = comLista[0];
+    if (primeiro) {
+      const lista = d.getElementById(primeiro.getAttribute("aria-controls"));
+      primeiro.click();
+      assert(lista && !lista.hidden && lista.querySelectorAll("a").length >= 2 && primeiro.getAttribute("aria-expanded") === "true",
+        "redes do cartão: o ícone abre a lista de perfis para escolher");
+      d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      assert(lista.hidden && d.activeElement === primeiro, "redes do cartão: Esc fecha a lista e devolve o foco ao ícone");
+    }
+  }
+
   // menu do celular
   const toggle = d.getElementById("nav-toggle");
   if (toggle) {

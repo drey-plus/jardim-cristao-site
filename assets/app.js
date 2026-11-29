@@ -73,6 +73,7 @@
     mail: '<rect x="3.2" y="5.5" width="17.6" height="13" rx="2.6"/><path d="M4.5 7.5 L12 13 L19.5 7.5"/>',
     instagram: '<rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>',
     youtube: '<rect x="2.4" y="5.2" width="19.2" height="13.6" rx="4.4"/><path d="M10 9.2 L15 12 L10 14.8 Z" fill="currentColor" stroke="none"/>',
+    redes: '<circle cx="18" cy="5" r="2.8"/><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="19" r="2.8"/><path d="M8.5 10.6 L15.5 6.4 M8.5 13.4 L15.5 17.6"/>',
     tiktok: '<path d="M14.2 3.5 c.4 2.6 1.9 4.2 4.6 4.5 v2.7 c-1.7.1-3.2-.4-4.6-1.4 v5.7 c0 5.5-6 7.6-8.8 4.2 c-1.9-2.3-1.3-6.3 2.9-7.3 c.6-.15 1.3-.2 1.9-.15 v2.85 c-.3-.1-.65-.15-1-.1 c-1.55.3-2.2 2.25-1.15 3.35 c1 1.1 3.15.65 3.15-1.2 V3.5 Z"/>',
     whatsapp: '<path d="M12 21.5 c-1.75 0-3.4-.5-4.85-1.45L3.2 21.2l1.18-3.8A9 9 0 1 1 12 21.5Z"/><path d="M9.1 8.2 c-.35.7-.55 2.2 1 4 c1.55 1.85 3.15 2.3 3.9 2.35 c.6 0 1.25-.65 1.4-1.2 c.08-.3-.05-.5-.3-.65 l-1.3-.65 c-.3-.15-.55.1-.75.32 c-.2.2-.35.25-.55.12 c-.55-.35-1-.8-1.4-1.45 c-.15-.25-.05-.4.1-.6 c.15-.18.25-.42.12-.68 l-.6-1.4 c-.13-.3-.4-.4-.68-.28 c-.4.18-.78.55-.94 1.15 Z" fill="currentColor" stroke="none"/>'
   };
@@ -118,12 +119,14 @@
     return String(nome || "").replace(/^(YouTube|Instagram|TikTok)\s*[—–-]\s*/i, "")
       .replace(/^Pastora\s+/i, "Pra. ").replace(/^Pastor\s+/i, "Pr. ").trim();
   }
-  /* onde = "topo" (barra azul) ou "rodape" (rodapé, lista abre para cima) */
+  /* onde = "topo" (barra azul), "rodape" (rodapé, lista abre para cima)
+     ou "cartao" (dentro de um cartão, como no Contato) */
   function botaoRede(icone, titulo, onde) {
     var lista = gruposRede[icone] || [];
     var rodape = onde === "rodape";
-    var classeBotao = rodape ? "f-rede" : "top-rede";
-    var id = (rodape ? "f-rede-" : "rede-") + icone;
+    var cartao = onde === "cartao";
+    var classeBotao = rodape ? "f-rede" : (cartao ? "c-rede" : "top-rede");
+    var id = (rodape ? "f-rede-" : cartao ? "c-rede-" : "rede-") + icone;
     if (!lista.length) return "";
     if (lista.length === 1) {                 /* só um perfil: vai direto */
       return '<a class="' + classeBotao + '" href="' + esc(lista[0].url) + '" target="_blank" rel="noopener" aria-label="' + esc(lista[0].nome) + ' (abre em nova aba)">' + icon(icone) + "</a>";
@@ -180,6 +183,18 @@
     fecharMenusRede(null);
     aberto.botao.focus();
   });
+
+  /* Redes dentro de um cartão (página Contato): um botão por rede — clicar mostra
+     os perfis daquela rede, para a pessoa escolher. Os dados vêm de site-data.js → redes. */
+  var caixaRedesCartao = doc.querySelector("[data-redes-cartao]");
+  if (caixaRedesCartao) {
+    var nomesDasRedes = { instagram: "Instagram", youtube: "YouTube", tiktok: "TikTok" };
+    caixaRedesCartao.innerHTML = ["instagram", "youtube", "tiktok"].map(function (ic) {
+      var bloco = botaoRede(ic, nomesDasRedes[ic], "cartao");
+      return bloco ? '<div class="c-rede-item">' + bloco + '<span class="c-rede-nome">' + nomesDasRedes[ic] + "</span></div>" : "";
+    }).join("");
+    ligarMenusRede(caixaRedesCartao);
+  }
 
   /* =========================================================
      CABEÇALHO

@@ -595,16 +595,20 @@ main > .sec:last-child,.pagina > .sec:last-child{padding-bottom:64px} /* página
 /* Mini agenda dentro de um cartão (Contato → “Quando nos encontrar”) */
 .agenda-caixa{background:var(--azul-50);border-radius:16px;padding:12px;margin-top:6px}
 .info-card .mini-pe{margin:14px 0 0}
-/* Redes sociais em lista, com o ícone redondo do topo/rodapé (Contato) */
-.redes-lista{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:3px}
-.redes-lista li{margin:0}
-.rede-link{display:flex;align-items:center;gap:10px;padding:5px 8px 5px 5px;border-radius:12px;color:var(--texto);transition:background .18s ease}
-.rede-link:hover,.rede-link:focus-visible{background:var(--azul-50)}
-.rede-link .rede-icone{width:30px;height:30px;flex:none;margin:0}
-.rede-link .rede-icone .ic svg{width:16px;height:16px}
-.rede-link:hover .rede-icone,.rede-link:focus-visible .rede-icone{background:var(--folha);color:var(--azul-900)}
-.rede-link strong{display:block;font-size:14px;font-weight:800;color:var(--titulo);line-height:1.3}
-.rede-link small{display:block;font-size:11.5px;font-weight:600;color:var(--suave);line-height:1.3}
+/* Redes sociais (Contato): UM botão por rede — clicar abre a lista de perfis para escolher */
+.redes-ajuda{font-size:13px;color:var(--suave);margin:0}
+.redes-botoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
+.c-rede-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px}
+.c-rede-item .rede-menu{position:relative;display:flex}
+.c-rede{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--safira-clara);color:#fff;border:0;padding:0;cursor:pointer;
+  transition:background .18s ease, transform .18s ease}
+.c-rede:hover,.c-rede:focus-visible,.c-rede[aria-expanded="true"]{background:var(--folha);color:var(--azul-900);transform:translateY(-2px)}
+.c-rede .ic svg{width:22px;height:22px}
+.c-rede-nome{font-size:11.5px;font-weight:700;color:var(--suave);line-height:1.2}
+.c-rede-item .rede-lista{left:50%;right:auto;transform:translateX(-50%);top:calc(100% + 10px)}
+.c-rede-item:first-child .rede-lista{left:0;transform:none}
+.c-rede-item:last-child .rede-lista{left:auto;right:0;transform:none}
 .form-card{background:#fff;border-radius:var(--raio-g);padding:34px;box-shadow:var(--sombra)}
 .form-card h2{font-size:24px;font-weight:800}
 .form-card > p{color:var(--suave);font-size:14.5px;margin-bottom:20px}

@@ -99,18 +99,13 @@
               </div>
             </div>
             <div class="card info-card">
-              <div class="icon-orb"><span data-ic="instagram"></span></div>
+              <div class="icon-orb"><span data-ic="redes"></span></div>
               <div>
                 <h3>Redes sociais oficiais</h3>
-                <!-- ✏️ Cada linha é um perfil: o ícone redondo é o mesmo do topo e do rodapé, e a linha inteira é clicável -->
-                <ul class="redes-lista">
-                  <li><a class="rede-link" href="https://www.instagram.com/igrejajardim_cristao/" target="_blank" rel="noopener" title="Instagram da igreja — abre em nova aba"><span class="rede-icone"><span data-ic="instagram"></span></span><span><strong>@igrejajardim_cristao</strong><small>Instagram da igreja</small></span></a></li>
-                  <li><a class="rede-link" href="https://www.instagram.com/pastordiegocotrim/" target="_blank" rel="noopener" title="Instagram do Pr. Diego — abre em nova aba"><span class="rede-icone"><span data-ic="instagram"></span></span><span><strong>@pastordiegocotrim</strong><small>Instagram do pastor</small></span></a></li>
-                  <li><a class="rede-link" href="https://www.tiktok.com/@pastordiegocotrim" target="_blank" rel="noopener" title="TikTok do Pr. Diego — abre em nova aba"><span class="rede-icone"><span data-ic="tiktok"></span></span><span><strong>TikTok</strong><small>@pastordiegocotrim</small></span></a></li>
-                  <li><a class="rede-link" href="https://www.instagram.com/carolinagcotrim/" target="_blank" rel="noopener" title="Instagram da Pra. Carolina — abre em nova aba"><span class="rede-icone"><span data-ic="instagram"></span></span><span><strong>@carolinagcotrim</strong><small>Instagram da pastora</small></span></a></li>
-                  <li><a class="rede-link" href="https://www.youtube.com/@PastorDiegoCotrim" target="_blank" rel="noopener" title="Canal do Pr. Diego no YouTube — abre em nova aba"><span class="rede-icone"><span data-ic="youtube"></span></span><span><strong>Pr. Diego</strong><small>YouTube · canal do pastor</small></span></a></li>
-                  <li><a class="rede-link" href="https://www.youtube.com/@Pastoracarolinacotrim" target="_blank" rel="noopener" title="Canal da Pra. Carolina no YouTube — abre em nova aba"><span class="rede-icone"><span data-ic="youtube"></span></span><span><strong>Pra. Carolina</strong><small>YouTube · canal da pastora</small></span></a></li>
-                </ul>
+                <p class="redes-ajuda">Toque na rede para escolher o perfil:</p>
+                <!-- ✏️ Os botões e a lista de perfis de cada rede são montados pelo app.js
+                     (assets/site-data.js → redes). Nada de repetir o mesmo ícone aqui. -->
+                <div class="redes-botoes" data-redes-cartao></div>
               </div>
             </div>
           </div>
