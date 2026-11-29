@@ -73,6 +73,7 @@
     mail: '<rect x="3.2" y="5.5" width="17.6" height="13" rx="2.6"/><path d="M4.5 7.5 L12 13 L19.5 7.5"/>',
     instagram: '<rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>',
     youtube: '<rect x="2.4" y="5.2" width="19.2" height="13.6" rx="4.4"/><path d="M10 9.2 L15 12 L10 14.8 Z" fill="currentColor" stroke="none"/>',
+    redes: '<circle cx="18" cy="5" r="2.8"/><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="19" r="2.8"/><path d="M8.5 10.6 L15.5 6.4 M8.5 13.4 L15.5 17.6"/>',
     tiktok: '<path d="M14.2 3.5 c.4 2.6 1.9 4.2 4.6 4.5 v2.7 c-1.7.1-3.2-.4-4.6-1.4 v5.7 c0 5.5-6 7.6-8.8 4.2 c-1.9-2.3-1.3-6.3 2.9-7.3 c.6-.15 1.3-.2 1.9-.15 v2.85 c-.3-.1-.65-.15-1-.1 c-1.55.3-2.2 2.25-1.15 3.35 c1 1.1 3.15.65 3.15-1.2 V3.5 Z"/>',
     whatsapp: '<path d="M12 21.5 c-1.75 0-3.4-.5-4.85-1.45L3.2 21.2l1.18-3.8A9 9 0 1 1 12 21.5Z"/><path d="M9.1 8.2 c-.35.7-.55 2.2 1 4 c1.55 1.85 3.15 2.3 3.9 2.35 c.6 0 1.25-.65 1.4-1.2 c.08-.3-.05-.5-.3-.65 l-1.3-.65 c-.3-.15-.55.1-.75.32 c-.2.2-.35.25-.55.12 c-.55-.35-1-.8-1.4-1.45 c-.15-.25-.05-.4.1-.6 c.15-.18.25-.42.12-.68 l-.6-1.4 c-.13-.3-.4-.4-.68-.28 c-.4.18-.78.55-.94 1.15 Z" fill="currentColor" stroke="none"/>'
   };
@@ -102,6 +103,100 @@
   var resumoHorarios = get("contato.horarioRodape") || "";
 
   /* =========================================================
+     REDES SOCIAIS — UM ÍCONE POR REDE (topo e rodapé)
+     Cada ícone é um botão: abre a lista de perfis daquela rede para a pessoa
+     escolher (Igreja, Pr. Diego, Pra. Carolina). Rede com um perfil só vira
+     link direto. Os links vêm de assets/site-data.js → redes.
+     ========================================================= */
+  var gruposRede = {};
+  cada(D.redes || [], function (r) {
+    if (!r || !r.url) return;
+    if (!gruposRede[r.icone]) gruposRede[r.icone] = [];
+    gruposRede[r.icone].push(r);
+  });
+  function rotuloRede(nome) {
+    if (/da igreja/i.test(nome || "")) return "Igreja Jardim Cristão";
+    return String(nome || "").replace(/^(YouTube|Instagram|TikTok)\s*[—–-]\s*/i, "")
+      .replace(/^Pastora\s+/i, "Pra. ").replace(/^Pastor\s+/i, "Pr. ").trim();
+  }
+  /* onde = "topo" (barra azul), "rodape" (rodapé, lista abre para cima)
+     ou "cartao" (dentro de um cartão, como no Contato) */
+  function botaoRede(icone, titulo, onde) {
+    var lista = gruposRede[icone] || [];
+    var rodape = onde === "rodape";
+    var cartao = onde === "cartao";
+    var classeBotao = rodape ? "f-rede" : (cartao ? "c-rede" : "top-rede");
+    var id = (rodape ? "f-rede-" : cartao ? "c-rede-" : "rede-") + icone;
+    if (!lista.length) return "";
+    if (lista.length === 1) {                 /* só um perfil: vai direto */
+      return '<a class="' + classeBotao + '" href="' + esc(lista[0].url) + '" target="_blank" rel="noopener" aria-label="' + esc(lista[0].nome) + ' (abre em nova aba)">' + icon(icone) + "</a>";
+    }
+    var itens = lista.map(function (r) {
+      return '<a role="menuitem" href="' + esc(r.url) + '" target="_blank" rel="noopener">' + icon(icone) + "<span>" + esc(rotuloRede(r.nome)) + "</span></a>";
+    }).join("");
+    return '<div class="rede-menu ' + classeBotao + '-menu">' +
+      '<button class="' + classeBotao + '" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="' + id + '" aria-label="' + esc(titulo) + ' — escolha o perfil (abre a lista)">' + icon(icone) + "</button>" +
+      '<div class="rede-lista' + (rodape ? " rede-lista--cima" : "") + '" id="' + id + '" role="menu" aria-label="' + esc(titulo) + ' — escolha o perfil" hidden>' + itens + "</div>" +
+      "</div>";
+  }
+
+  /* Listas das redes (topo e rodapé): uma aberta por vez; fecha ao escolher um
+     perfil, no clique fora e com Esc (o foco volta para o ícone). */
+  var menusRede = [];
+  function ligarMenusRede(raiz) {
+    if (!raiz) return;
+    cada(raiz.querySelectorAll(".rede-menu"), function (caixa) {
+      var botao = caixa.querySelector("button"), lista = caixa.querySelector(".rede-lista");
+      if (!botao || !lista) return;
+      menusRede.push({ botao: botao, lista: lista });
+      botao.addEventListener("click", function () {
+        var abrir = lista.hidden;
+        fecharMenusRede(null);
+        lista.hidden = !abrir;
+        botao.setAttribute("aria-expanded", abrir ? "true" : "false");
+        if (abrir) {
+          var primeiro = lista.querySelector("a");
+          if (primeiro) primeiro.focus();
+        }
+      });
+      cada(lista.querySelectorAll("a"), function (a) {
+        a.addEventListener("click", function () { fecharMenusRede(null); });
+      });
+    });
+  }
+  function fecharMenusRede(menos) {
+    cada(menusRede, function (m) {
+      if (m === menos) return;
+      m.lista.hidden = true;
+      m.botao.setAttribute("aria-expanded", "false");
+    });
+  }
+  doc.addEventListener("click", function (e) {
+    var alvo = e.target;
+    if (!alvo || !alvo.closest || !alvo.closest(".rede-menu")) fecharMenusRede(null);
+  });
+  doc.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var aberto = null;
+    cada(menusRede, function (m) { if (!m.lista.hidden) aberto = m; });
+    if (!aberto) return;
+    fecharMenusRede(null);
+    aberto.botao.focus();
+  });
+
+  /* Redes dentro de um cartão (página Contato): um botão por rede — clicar mostra
+     os perfis daquela rede, para a pessoa escolher. Os dados vêm de site-data.js → redes. */
+  var caixaRedesCartao = doc.querySelector("[data-redes-cartao]");
+  if (caixaRedesCartao) {
+    var nomesDasRedes = { instagram: "Instagram", youtube: "YouTube", tiktok: "TikTok" };
+    caixaRedesCartao.innerHTML = ["instagram", "youtube", "tiktok"].map(function (ic) {
+      var bloco = botaoRede(ic, nomesDasRedes[ic], "cartao");
+      return bloco ? '<div class="c-rede-item">' + bloco + '<span class="c-rede-nome">' + nomesDasRedes[ic] + "</span></div>" : "";
+    }).join("");
+    ligarMenusRede(caixaRedesCartao);
+  }
+
+  /* =========================================================
      CABEÇALHO
      ========================================================= */
   var headerEl = doc.getElementById("site-header");
@@ -119,9 +214,27 @@
       return '<a class="m-link' + (atual ? " is-active" : "") + '" href="' + esc(n.href) + '">' + icon(n.icone || "seta") + esc(n.label) + "</a>";
     }).join("");
 
-    var redesTopo = [rede("instagram"), rede("youtube")].filter(Boolean).map(function (r) {
-      return '<a href="' + esc(r.url) + '" target="_blank" rel="noopener" aria-label="' + esc(r.nome) + ' (abre em nova aba)">' + icon(r.icone) + "</a>";
-    }).join("") + '<a href="' + esc(waUrl) + '" target="_blank" rel="noopener" aria-label="WhatsApp da igreja (abre em nova aba)">' + icon("whatsapp") + "</a>";
+    /* No celular estreito a barra azul mostra só o WhatsApp: os perfis de cada um
+       ficam aqui, dentro do menu ☰ (igreja primeiro, depois as pessoas). */
+    var ordemRede = { instagram: 1, youtube: 2, tiktok: 3 };
+    var redesCelular = (D.redes || []).filter(function (r) { return r && r.url; }).slice()
+      .sort(function (a, b) {
+        var pa = /da igreja/i.test(a.nome || "") ? 0 : (ordemRede[a.icone] || 9);
+        var pb = /da igreja/i.test(b.nome || "") ? 0 : (ordemRede[b.icone] || 9);
+        return pa - pb;
+      })
+      .map(function (r) {
+        var curto = rotuloRede(r.nome).replace(/^Igreja Jardim Cristão$/, "Igreja");
+        return '<a class="m-rede" href="' + esc(r.url) + '" target="_blank" rel="noopener" aria-label="' + esc(r.nome) + '">' +
+          icon(r.icone) + "<span>" + esc(curto) + "</span></a>";
+      }).join("");
+
+    var textoWhats = "Olá! Vim pelo site da Igreja Jardim Cristão e gostaria de falar com a igreja.";
+    var numeroWhats = get("contato.telefone") || "";
+    var redesTopo = botaoRede("instagram", "Instagram", "topo") + botaoRede("youtube", "YouTube", "topo") +
+      '<a class="top-rede" href="' + esc(comTexto(waUrl, textoWhats)) + '" target="_blank" rel="noopener"' +
+        ' title="WhatsApp da igreja' + (numeroWhats ? ": " + esc(numeroWhats) : "") + '"' +
+        ' aria-label="Falar no WhatsApp da igreja' + (numeroWhats ? " (" + esc(numeroWhats) + ")" : "") + ' — abre em nova aba">' + icon("whatsapp") + "</a>";
 
     headerEl.innerHTML =
       '<a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>' +
@@ -133,17 +246,19 @@
         '<a class="proximo" href="eventos.html">' + icon("clock") + '<span data-proximo-frase>Cultos: <strong>' + esc(resumoHorarios) + "</strong></span></a>" +
         '<div class="nav-actions">' +
           '<div class="top-social">' + redesTopo + "</div>" +
-          '<a class="btn btn-primary btn-sm nav-cta" href="contato.html#visita">Planeje sua visita</a>' +
-          '<a class="top-wa" href="' + esc(waUrl) + '" target="_blank" rel="noopener" aria-label="Falar com a igreja pelo WhatsApp (abre em nova aba)">' + icon("whatsapp") + "</a>" +
         "</div>" +
       "</div></div>" +
       '<nav class="nav-links" aria-label="Navegação principal"><div class="container nav-row">' + linksMenu + "</div></nav>" +
       '<div class="mobile-menu" id="mobile-menu" hidden>' + linksCelular +
         '<div class="m-foot">' +
+          '<p class="m-titulo">Nossas redes</p>' +
+          '<div class="m-redes">' + redesCelular + "</div>" +
           '<a class="btn btn-primary" href="contato.html#visita">Planeje sua visita</a>' +
-          '<a class="btn btn-outline-light" href="' + esc(waUrl) + '" target="_blank" rel="noopener">' + icon("whatsapp") + " WhatsApp</a>" +
+          '<a class="btn btn-outline-light" href="' + esc(comTexto(waUrl, textoWhats)) + '" target="_blank" rel="noopener">' + icon("whatsapp") + " WhatsApp</a>" +
         "</div>" +
       "</div>";
+
+    ligarMenusRede(headerEl);
 
     var botaoMenu = doc.getElementById("nav-toggle");
     var menu = doc.getElementById("mobile-menu");
@@ -171,8 +286,11 @@
      ========================================================= */
   var footerEl = doc.getElementById("site-footer");
   if (footerEl) {
-    var redesRodape = (D.redes || []).map(function (r) {
-      return '<a href="' + esc(r.url) + '" target="_blank" rel="noopener" aria-label="' + esc(r.nome) + ' (abre em nova aba)">' + icon(r.icone) + "</a>";
+    /* Rodapé: um ícone por rede, igual ao topo — clicar abre a lista de perfis.
+       TikTok tem um perfil só, então vai direto. */
+    var nomeRede = { instagram: "Instagram", youtube: "YouTube", tiktok: "TikTok", whatsapp: "WhatsApp" };
+    var redesRodape = ["instagram", "youtube", "tiktok", "whatsapp"].map(function (ic) {
+      return botaoRede(ic, nomeRede[ic], "rodape");
     }).join("");
     var paginas = (D.nav || []).filter(function (n) { return !n.atalho; }).map(function (n) {
       return '<li><a href="' + esc(n.href) + '">' + esc(n.label) + "</a></li>" +
@@ -202,6 +320,9 @@
             "<li>" + icon("pin") + "<span>" + esc(e.rua) + "<br>" + esc(e.bairro) + " — " + esc(e.cidadeUf) + "<br>" + esc(e.cep) +
               '<br><a href="' + esc(e.mapsUrl) + '" target="_blank" rel="noopener">Abrir no Google Maps</a></span></li>' +
             "<li>" + icon("phone") + '<span><a href="tel:' + esc(get("contato.telefoneLink")) + '">' + esc(get("contato.telefone")) + "</a><br>Telefone e WhatsApp</span></li>" +
+            (get("contato.email")
+              ? "<li>" + icon("mail") + '<span><a href="mailto:' + esc(get("contato.email")) + '">' + esc(get("contato.email")) + "</a><br>E-mail da igreja</span></li>"
+              : "") +
             "<li>" + icon("clock") + "<span>" + esc(resumoHorarios) + '<br><a href="eventos.html">Ver a agenda</a></span></li>' +
           "</ul></div>" +
         "</div>" +
@@ -214,6 +335,7 @@
           "</span>" +
         "</div></div>" +
       "</div>";
+    ligarMenusRede(footerEl);
   }
 
   /* =========================================================
@@ -237,6 +359,20 @@
      de novo a cada visita e os cartões são trocados sozinhos — veja “Vídeos sempre em dia”, logo abaixo.
      ========================================================= */
   var pastor = {}, pastora = {}, videos = [], curtos = [];
+  /* Vídeos que a igreja não quer no site, mesmo estando no canal: assets/site-data.js → videosOcultos.
+     A lista vale tanto para a cópia guardada quanto para o que chega do api/videos. */
+  function ocultos() {
+    var dados = window.SITE_DATA || {};
+    return (dados.videosOcultos || []).map(function (x) { return String(x); });
+  }
+  function semOcultos(bloco) {
+    var copia = {}, escondidos = ocultos(), ficou = function (v) { return v && escondidos.indexOf(String(v.id)) === -1; };
+    if (!bloco || typeof bloco !== "object") return copia;
+    for (var campo in bloco) if (Object.prototype.hasOwnProperty.call(bloco, campo)) copia[campo] = bloco[campo];
+    if (copia.videos) copia.videos = copia.videos.filter(ficou);
+    if (copia.shorts) copia.shorts = copia.shorts.filter(ficou);
+    return copia;
+  }
   function linkVideo(v) { return "https://www.youtube.com/watch?v=" + encodeURIComponent(v.id); }
   function linkCurto(v) { return "https://www.youtube.com/shorts/" + encodeURIComponent(v.id); }
   function dataCurta(iso) {
@@ -268,10 +404,14 @@
   }
   /* Desenha (ou redesenha) todos os blocos de vídeo da página. Só mexe no bloco cujo conteúdo mudou. */
   function desenharVideos(dados) {
-    pastor = dados.pastor || {}; pastora = dados.pastora || {};
+    /* tira os vídeos da lista “não mostrar” antes de desenhar (vale para a cópia e para o ao vivo) */
+    dados = { pastor: semOcultos(dados && dados.pastor), pastora: semOcultos(dados && dados.pastora) };
+    pastor = dados.pastor; pastora = dados.pastora;
     videos = pastor.videos || []; curtos = pastora.shorts || [];
     cada(doc.querySelectorAll("[data-videos]"), function (el) {
       var tipo = el.getAttribute("data-videos"), html = "", destino = "";
+      /* guarda o que a página já trazia, para poder voltar a ele se a lista ficar vazia */
+      if (!el.hasOwnProperty("__original")) el.__original = el.innerHTML;
       if (tipo === "destaque" && videos[0]) {
         html = cartaoVideo(videos[0], true);
       } else if (tipo === "grade") {
@@ -296,7 +436,11 @@
         html = capa(c, c.capaGrande || c.capa, 540, 960) + '<span class="tile-play">' + icon("tocar") + "</span>" +
           '<span class="tile-body"><span class="tag">' + esc(pastora.nome || "Mensagem") + '</span><span class="tile-title">' + esc(c.titulo) + "</span></span>";
       }
-      if (!html || html === el.__videos) return;       /* sem vídeos, fica o conteúdo que já está na página */
+      if (!html) {                                     /* lista vazia: volta o que a página trazia, sem deixar vídeo velho */
+        if (el.__videos) { el.innerHTML = el.__original; el.__videos = ""; }
+        return;
+      }
+      if (html === el.__videos) return;
       if (destino) el.setAttribute("href", destino);
       el.innerHTML = html;
       el.__videos = html;
@@ -312,12 +456,126 @@
     });
     cada(doc.querySelectorAll('[data-embed="youtube"]'), function (el) {
       /* a lista “só vídeos” do canal sempre começa pelo mais recente; sem ela, toca o vídeo mais novo que o site conhece */
-      var origem = pastor.listaDeVideos ? "videoseries?list=" + encodeURIComponent(pastor.listaDeVideos) + "&" : videos[0] ? encodeURIComponent(videos[0].id) + "?" : "";
+      /* com vídeos escondidos, a lista do canal não serve: ela sempre começa pelo mais novo, que
+         pode ser justamente um dos escondidos. Nesse caso, toca o vídeo mais recente que ficou. */
+      var origem = videos.length && ocultos().length ? encodeURIComponent(videos[0].id) + "?"
+        : pastor.listaDeVideos ? "videoseries?list=" + encodeURIComponent(pastor.listaDeVideos) + "&"
+        : videos[0] ? encodeURIComponent(videos[0].id) + "?" : "";
       if (!origem) return;
       el.setAttribute("data-embed-src", "https://www.youtube-nocookie.com/embed/" + origem + "rel=0&autoplay=1");
       if (pastor.canal) el.setAttribute("data-embed-fora", pastor.canal + "/videos");
     });
   }
+
+  /* =========================================================
+     ASSISTIR AQUI — o vídeo abre numa janela por cima da página
+     Cada cartão continua sendo um link de verdade para o YouTube: sem este programa, com
+     Ctrl/Cmd, com o botão do meio ou com “abrir em nova aba”, o YouTube abre normalmente.
+     Com o programa, um toque abre o vídeo dentro do site, no youtube-nocookie — e nada é
+     pedido ao YouTube antes disso, então a página continua leve. Ao fechar, o vídeo para.
+     ========================================================= */
+  var janelaVideo = null, quemAbriuVideo = null;
+
+  function idDoYouTube(endereco) {
+    var m = /(?:watch\?v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{11})/.exec(String(endereco || ""));
+    return m ? m[1] : "";
+  }
+
+  function fecharVideo() {
+    if (!janelaVideo) return;
+    if (janelaVideo.parentNode) janelaVideo.parentNode.removeChild(janelaVideo);
+    janelaVideo = null;
+    doc.documentElement.classList.remove("jc-com-video");
+    if (quemAbriuVideo && quemAbriuVideo.focus) { try { quemAbriuVideo.focus(); } catch (erro) {} }
+    quemAbriuVideo = null;
+  }
+
+  function abrirVideo(id, titulo, vertical, endereco) {
+    var caixa, moldura, iframe, fechar, foco = [];
+    if (!id || janelaVideo) return;
+    janelaVideo = doc.createElement("div");
+    janelaVideo.className = "jc-video" + (vertical ? " jc-video--alto" : "");
+    janelaVideo.setAttribute("role", "dialog");
+    janelaVideo.setAttribute("aria-modal", "true");
+    janelaVideo.setAttribute("aria-label", (vertical ? "Vídeo curto: " : "Vídeo: ") + (titulo || "YouTube"));
+    janelaVideo.innerHTML = '<div class="jc-video-caixa">' +
+      '<button type="button" class="jc-video-fechar" aria-label="Fechar o vídeo">' + icon("close") + "</button>" +
+      '<div class="jc-video-moldura"></div>' +
+      '<p class="jc-video-pe"><a href="' + esc(endereco) + '" target="_blank" rel="noopener">Abrir no YouTube</a></p></div>';
+    caixa = janelaVideo.firstChild;
+    moldura = caixa.querySelector(".jc-video-moldura");
+    fechar = caixa.querySelector(".jc-video-fechar");
+    iframe = doc.createElement("iframe");
+    iframe.setAttribute("src", "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&autoplay=1&modestbranding=1");
+    iframe.setAttribute("title", titulo || "Vídeo do YouTube");
+    iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+    iframe.setAttribute("allowfullscreen", "");
+    iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    moldura.appendChild(iframe);
+    doc.body.appendChild(janelaVideo);
+    doc.documentElement.classList.add("jc-com-video");
+    /* o teclado fica dentro da janela enquanto ela está aberta */
+    foco = [fechar].concat([].slice.call(caixa.querySelectorAll("a[href]")));
+    janelaVideo.addEventListener("keydown", function (ev) {
+      var de, passo;
+      if (ev.key !== "Tab" || !foco.length) return;
+      de = foco.indexOf(ev.target);
+      passo = ev.shiftKey ? -1 : 1;
+      ev.preventDefault();
+      if (de === -1) { foco[0].focus(); return; }
+      foco[(de + passo + foco.length) % foco.length].focus();
+    });
+    try { fechar.focus(); } catch (erro) {}
+  }
+
+  doc.addEventListener("click", function (ev) {
+    var alvo = ev.target, link, id, href;
+    if (janelaVideo) {                                  /* com a janela aberta, o resto não responde */
+      if (alvo === janelaVideo || (alvo.closest && alvo.closest(".jc-video-fechar"))) {
+        ev.preventDefault();
+        fecharVideo();
+      }
+      return;
+    }
+    if (ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;   /* deixa o navegador abrir no YouTube */
+    if (!alvo || !alvo.closest) return;
+    link = alvo.closest('a[href*="youtube.com/watch"], a[href*="youtube.com/shorts/"]');
+    if (!link || !link.closest('[data-videos], .v-destaque, .v-lista, .rail, .tile')) return;
+    href = link.getAttribute("href");
+    id = idDoYouTube(href);
+    if (!id) return;
+    ev.preventDefault();
+    quemAbriuVideo = link;
+    abrirVideo(id, (link.querySelector("h3, .titulo, .tile-title") || {}).textContent || link.getAttribute("title") || "",
+      /\/shorts\//.test(href), href);
+  });
+  doc.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && janelaVideo) { ev.preventDefault(); fecharVideo(); }
+  });
+
+  /* =========================================================
+     LINK PARA FORA (WhatsApp, Instagram, YouTube, mapa…) — com plano B
+     Alguns lugares — por exemplo a prévia do site aberta dentro de outra
+     página — bloqueiam abas novas, e aí o clique parece não fazer nada.
+     Aqui o link continua abrindo em outra aba; se o navegador recusar,
+     ele abre na mesma aba. Ctrl+clique (⌘, Shift, botão do meio) fica
+     como antes: o navegador cuida sozinho.
+     ========================================================= */
+  doc.addEventListener("click", function (ev) {
+    if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var alvo = ev.target;
+    if (!alvo || !alvo.closest) return;
+    var a = alvo.closest('a[target="_blank"][href]');
+    if (!a) return;
+    var fora;
+    try { fora = new URL(a.href); } catch (erro) { return; }
+    if (!/^https?:$/.test(fora.protocol) || fora.origin === window.location.origin) return;
+    ev.preventDefault();
+    var nova = null;
+    try { nova = window.open(fora.href, "_blank"); } catch (erro) { nova = null; }
+    if (nova) { try { nova.opener = null; } catch (erro) {} return; }
+    window.location.href = fora.href;       /* aba nova bloqueada: vai na mesma aba */
+  });
 
   /* =========================================================
      VÍDEOS SEMPRE EM DIA (só no site publicado na Vercel)
@@ -500,16 +758,41 @@
       });
     }
     /* Versículo do Dia: um para cada dia do ano (assets/versiculos-data.js, gravado por tools/biblia/montar-versiculos.py).
-       Cada dia traz [trecho na página da Bíblia, referência, texto]. O botão “Ler a Bíblia” abre a página no capítulo do dia. */
+       Cada dia traz [trecho na página da Bíblia, referência, texto]. O botão “Ler a Bíblia” abre a página no capítulo do dia.
+       A lista do ano é “promessas e vitórias”; o texto vem da Bíblia que já está no site, sem internet. */
     var versiculos = window.SITE_VERSICULOS || {};
-    var doDia = (versiculos.dias || {})[hojeEmSaoPaulo()];
-    if (doDia && doDia[2]) {
+    var diasDoAno = versiculos.dias || {};
+    var chavesDoAno = Object.keys(diasDoAno).sort();
+    function versiculoDoDia() {
+      var chave = hojeEmSaoPaulo();
+      if (diasDoAno[chave]) return diasDoAno[chave];
+      /* dia fora da lista (lista incompleta, aparelho com data errada): escolhe um pela posição no ano,
+         para o cartão nunca ficar repetindo o texto de reserva do HTML */
+      if (!chavesDoAno.length) return null;
+      var d = new Date(), ano = d.getFullYear();
+      var diaDoAno = Math.floor((Date.UTC(ano, d.getMonth(), d.getDate()) - Date.UTC(ano, 0, 1)) / 86400000);
+      return diasDoAno[chavesDoAno[diaDoAno % chavesDoAno.length]];
+    }
+    function mostrarVersiculo() {
+      var doDia = versiculoDoDia();
+      if (!doDia || !doDia[2]) return;
       cada(doc.querySelectorAll("[data-versiculo-texto]"), function (el) { el.textContent = doDia[2]; });
       cada(doc.querySelectorAll("[data-versiculo-ref]"), function (el) { el.textContent = doDia[1]; });
       cada(doc.querySelectorAll("[data-versiculo-traducao]"), function (el) { el.textContent = (versiculos.traducao || {}).nome || ""; });
       cada(doc.querySelectorAll("[data-versiculo-link]"), function (el) {
         if (/^[1-3A-Z][A-Z0-9]{2}\.\d+\.\d+(-\d+)?$/.test(doDia[0])) el.setAttribute("href", "biblia.html#" + doDia[0]);
       });
+    }
+    mostrarVersiculo();
+    /* página aberta na virada do dia (ou aba que ficou horas parada): troca o versículo sozinho */
+    if (typeof setInterval === "function") {
+      var chaveAoAbrir = hojeEmSaoPaulo();
+      setInterval(function () {
+        if (hojeEmSaoPaulo() !== chaveAoAbrir) {
+          chaveAoAbrir = hojeEmSaoPaulo();
+          mostrarVersiculo();
+        }
+      }, 120000);
     }
   }
 
@@ -636,6 +919,26 @@
     quadro.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     caixa.appendChild(quadro);
     caixa.setAttribute("data-embed-ligado", "");
+
+    /* Botão “Voltar”: tira o mapa/vídeo de dentro do cartão e devolve tudo como era,
+       sem recarregar a página. (Esc também fecha.) */
+    var voltar = doc.createElement("button");
+    voltar.type = "button";
+    voltar.className = "embed-voltar";
+    voltar.innerHTML = icon("esq") + "<span>Voltar</span>";
+    voltar.setAttribute("title", "Fechar e voltar para a foto");
+    voltar.setAttribute("aria-label", "Fechar e voltar para a foto");
+    function fechar() {
+      if (quadro.parentNode) quadro.parentNode.removeChild(quadro);
+      if (voltar.parentNode) voltar.parentNode.removeChild(voltar);
+      caixa.removeAttribute("data-embed-ligado");
+      doc.removeEventListener("keydown", tecla);
+      try { b.focus(); } catch (erro) {}
+    }
+    function tecla(ev2) { if (ev2.key === "Escape" || ev2.key === "Esc") fechar(); }
+    voltar.addEventListener("click", fechar);
+    doc.addEventListener("keydown", tecla);
+    caixa.appendChild(voltar);
     try { quadro.focus(); } catch (erro) {}
   });
 
@@ -672,24 +975,55 @@
      (nenhum dado é gravado em servidor: a conversa abre no próprio
      WhatsApp do visitante — ver Política de Privacidade)
      ========================================================= */
+  /* =========================================================
+     AVISO DE CONVERSÃO (botão do formulário → WhatsApp)
+     Nada de script de terceiros é carregado daqui: o aviso só vale para quem já
+     estiver na página. No dia em que a igreja colar o código do Google Tag Manager,
+     do GA4, do Google Ads ou do Meta Pixel, estes avisos passam a contar a conversão
+     sem precisar mexer no site. Sem nenhum deles, nada é enviado para fora.
+     ========================================================= */
+  function avisarConversao(origem) {
+    try {
+      if (window.dataLayer && typeof window.dataLayer.push === "function") {
+        window.dataLayer.push({ event: "lead_whatsapp", formulario: origem });
+      }
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "generate_lead", { metodo: "whatsapp", formulario: origem });
+      }
+      if (typeof window.fbq === "function") window.fbq("track", "Lead");
+      if (typeof window.JC_LEAD === "function") window.JC_LEAD({ origem: origem });
+    } catch (erro) {}
+  }
+
   var form = doc.getElementById("form-visita");
   if (form) {
+    var erroNome = doc.getElementById("f-nome-erro");
+    var mostrarErro = function (mostrar) {
+      if (erroNome) erroNome.hidden = !mostrar;
+      if (mostrar) form.elements.nome.setAttribute("aria-invalid", "true");
+      else form.elements.nome.removeAttribute("aria-invalid");
+    };
+    /* enquanto a pessoa digita o nome, o aviso vermelho sai */
+    form.elements.nome.addEventListener("input", function () { mostrarErro(false); });
+
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var nome = (form.elements.nome.value || "").trim();
       var quando = form.elements.quando ? form.elements.quando.value : "";
       var msg = (form.elements.mensagem.value || "").trim();
       if (nome.length < 2) {
+        mostrarErro(true);
         form.elements.nome.focus();
-        form.elements.nome.setAttribute("aria-invalid", "true");
         return;
       }
-      form.elements.nome.removeAttribute("aria-invalid");
+      mostrarErro(false);
+      /* A mensagem já vai com o nome e o culto escolhido: a equipe responde com contexto. */
       var texto = "Olá! Vim pelo site da Igreja Jardim Cristão.\n" +
         "Meu nome é " + nome + ".\n" +
-        (quando ? "Gostaria de visitar no próximo culto: " + quando + ".\n" : "") +
+        (quando ? "Culto que pretendo visitar: " + quando + ".\n" : "Gostaria de saber os horários dos cultos.\n") +
         (msg ? "Recado: " + msg + "\n" : "") +
         "Podem me passar mais informações? Obrigado(a)!";
+      avisarConversao("formulario_visita");
       window.open(comTexto(waUrl, texto), "_blank", "noopener");
     });
   }
@@ -743,6 +1077,17 @@
   }
 
   if (!ESTATICO && "serviceWorker" in navigator && window.location.protocol === "https:") {
+    /* Quando o site muda, o service worker novo assume o comando. Nesse momento a página
+       se atualiza sozinha (uma vez por sessão), para ninguém continuar vendo a versão antiga. */
+    var jaTinhaSW = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!jaTinhaSW) return;                      /* primeira instalação: nada a recarregar */
+      try {
+        if (sessionStorage.getItem("jc-atualizou") === "1") return;
+        sessionStorage.setItem("jc-atualizou", "1");
+      } catch (erro) {}
+      window.location.reload();
+    });
     navigator.serviceWorker.register("sw.js").catch(function () {});
   }
 })();

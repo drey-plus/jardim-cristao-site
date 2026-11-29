@@ -1,0 +1,46 @@
+name: Conferir a chave do YouVersion
+
+# Diz quais traduções em português a chave da Plataforma YouVersion libera para o
+# site, e em quais falta aceitar a licença no painel. Não altera nada no site.
+#
+# Antes de rodar: Settings → Secrets and variables → Actions → New repository secret
+#   nome:  YVP_APP_KEY
+#   valor: a App Key do aplicativo registrado em https://platform.youversion.com
+on:
+  workflow_dispatch:
+    inputs:
+      testar:
+        description: "Abrir João 1 em cada tradução (confere se a licença foi aceita)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  conferir:
+    name: Lista e licenças
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Conferir a chave
+        env:
+          YVP_APP_KEY: ${{ secrets.YVP_APP_KEY }}
+        run: |
+          if [ -z "$YVP_APP_KEY" ]; then
+            echo "::error::Falta o segredo YVP_APP_KEY (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          if [ "${{ inputs.testar }}" = "true" ]; then
+            node tools/conferir-youversion.js --testar
+          else
+            node tools/conferir-youversion.js
+          fi

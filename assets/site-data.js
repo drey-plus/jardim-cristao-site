@@ -34,12 +34,28 @@ window.SITE_DATA = {
   },
 
   /* ── Contato ──────────────────────────────────────────── */
+  /* =========================================================
+     GOOGLE (medição de audiência e de cliques)
+     Enquanto estiver vazio, NADA do Google é carregado — a página não fala com
+     eles. Veja o passo a passo em ANALISE-CLICKS-GOOGLE.md.
+       ga4   = “ID de métricas” do Google Analytics 4  (ex.: G-ABC12DE3FG)
+       ads   = “ID da conta” do Google Ads / Ad Grants  (ex.: AW-123456789)
+       rotuloConversao = rótulo de uma conversão criada no Ads (opcional; sem ele,
+                         as conversões são importadas do GA4)
+     ========================================================= */
+  analytics: {
+    ga4: "",
+    ads: "",
+    rotuloConversao: ""
+  },
+
   contato: {
     telefone: "+55 11 94064-8697",
     telefoneLink: "+5511940648697",
     whatsappUrl: "https://wa.me/5511940648697",
-    email: "", // ✏️ Quando tiver e-mail oficial (ex.: contato@seudominio.org.br), preencha aqui
-    horarioRodape: "Domingos, 10h e 18h · Quartas e sextas, 19h30", // ✏️ resumo dos horários (barra do topo e rodapé)
+    email: "contato@jardimcristao.com.br", // aparece no rodapé (link “fale por e-mail”)
+    horarioRodape: "Domingos, 10h e 18h · Quartas e sextas, 19h30",
+    atendimento: "de segunda a sexta, das 9h às 17h", // ✏️ resumo dos horários (barra do topo e rodapé)
     endereco: {
       rua: "Rua José Maria Lisboa, 283 — Andar Térreo",
       bairro: "Jardim Paulista",
@@ -64,16 +80,37 @@ window.SITE_DATA = {
   ],
 
   /* ── Bíblia do site ───────────────────────────────────────
-     A página “Bíblia” já mostra as traduções guardadas no site
-     (assets/biblia/). Para ela mostrar também as traduções que o
-     YouVersion libera (Almeida, NVI, NTLH…), a igreja precisa de uma
-     chave gratuita da Plataforma YouVersion:
-       1. entre em https://platform.youversion.com com a conta da igreja;
-       2. registre um aplicativo (ex.: “Site Igreja Jardim Cristão”);
-       3. aceite as licenças das traduções em português que quiser usar;
-       4. copie a “App Key” e cole entre as aspas abaixo.
-     ✏️ Sem chave (aspas vazias), a página funciona só com as traduções
-     guardadas no site e com os atalhos para o YouVersion.
+     A página “Bíblia” mostra as traduções guardadas no site (assets/biblia/).
+     Para mostrar TAMBÉM as traduções licenciadas (ARA, ARC, NVI, NTLH, NVT…),
+     a igreja precisa de uma chave GRATUITA da Plataforma YouVersion: é o mesmo
+     acervo do aplicativo da Bíblia, com a autorização de cada editora.
+
+     Passo a passo (uns 15 minutos, sem custo nenhum):
+       1. crie a conta da igreja em https://platform.youversion.com
+          (pode entrar com a conta Google da igreja);
+       2. registre o aplicativo — nome “Site Igreja Evangélica Jardim Cristão”,
+          tipo “Web/Website”. A plataforma devolve uma “App Key”;
+       3. na área de licenças do aplicativo, ACEITE a licença de cada tradução que
+          a igreja quiser usar. As que ficarem sem aceite aparecem no site com o
+          aviso “falta aceitar a licença”;
+       4. copie a App Key e cole entre as aspas de `chave:` aqui embaixo;
+       5. confira o que ficou liberado: `node tools/conferir-youversion.js`
+          (ou, sem instalar nada, GitHub → Actions → “Conferir a chave do YouVersion”);
+       6. envie as mudanças — a Vercel publica sozinha.
+
+     Regras da plataforma (as que importam para a igreja):
+       • uso NÃO COMERCIAL: o site precisa continuar gratuito, sem anúncio, sem
+         assinatura e sem colocar a Bíblia atrás de pagamento;
+       • o texto dessas traduções NÃO pode ser guardado no site nem no cache do
+         aplicativo — por isso ele é pedido na hora, capítulo por capítulo;
+       • o crédito da editora aparece abaixo do texto, como a plataforma pede;
+       • a chave é do tipo “pública”, feita para uso no navegador (é o que a própria
+         documentação recomenda para sites). Ela não dá acesso a nada além de ler
+         a Bíblia nas traduções aceitas, e pode ser trocada ou revogada no painel
+         a qualquer momento.
+
+     ✏️ Sem chave (aspas vazias) nada quebra: a página abre com as duas
+     traduções guardadas no site (NBV e BLT), que funcionam até sem internet.
      O Versículo do Dia não fica aqui: veja tools/biblia/versiculos-do-dia.txt. */
   youversion: {
     chave: ""
@@ -89,6 +126,21 @@ window.SITE_DATA = {
     { nome: "TikTok — Pastor Diego Cotrim", icone: "tiktok", url: "https://www.tiktok.com/@pastordiegocotrim" }
   ],
 
+  /* ── Vídeos que NÃO aparecem no site ──────────────────────
+     O site mostra sozinho o que está no canal do YouTube. Se algum vídeo não
+     deve aparecer aqui (mesmo continuando no canal), cole o código dele nesta
+     lista — é o trecho depois de “watch?v=” no endereço do vídeo.
+     Exemplo: em https://www.youtube.com/watch?v=p9HGINt8PLU o código é p9HGINt8PLU.
+     Para o vídeo voltar a aparecer, apague a linha dele (e a explicação ao lado).
+     Os códigos daqui valem para a cópia guardada e para a lista que chega do
+     YouTube: o vídeo some dos cartões, do destaque e do player. */
+  videosOcultos: [
+    "p9HGINt8PLU",   /* 23/11/2026 — Jesus vai quebrar o que te mantém preso! */
+    "glLl9hIftaM",   /* 16/11/2026 — Jesus vai mudar sua história! */
+    "DHrxM0rIdvg",   /* 09/11/2026 — A presença que transforma destinos! */
+    "nyL06x7Y1aU"    /* 02/11/2026 — Deus vai tirar da sua vida quem só quer te prejudicar! */
+  ],
+
   /* ── Menu com ícones (topo) ───────────────────────────────
      ✏️ label = nome que aparece · href = página · icone = desenho
      (lista de desenhos disponíveis: veja “ICONS” em assets/app.js).
@@ -96,6 +148,7 @@ window.SITE_DATA = {
   nav: [
     { label: "Sobre",       href: "sobre.html",       key: "sobre",       icone: "igreja" },
     { label: "Mensagens",   href: "sermoes.html",     key: "sermoes",     icone: "play" },
+    { label: "Bíblia",      href: "biblia.html",      key: "biblia",      icone: "book" },
     { label: "Testemunhos", href: "testemunhos.html", key: "testemunhos", icone: "heart" },
     { label: "Agenda",      href: "eventos.html",     key: "eventos",     icone: "calendar" },
     { label: "Dízimos e Ofertas", href: "dizimos-e-ofertas.html", key: "dizimos-e-ofertas", icone: "oferta" },

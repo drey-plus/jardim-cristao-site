@@ -7,21 +7,16 @@
    do zip, o site aparece sem cores e sem imagens.
 
 2. PARA VER O SITE
-   Jeito mais fácil: abra  site-em-arquivo-unico/index.html .
-   É o site inteiro em um arquivo só. Abre em qualquer navegador
-   (Chrome, Safari, Edge, Firefox), funciona sem internet e pode ser
-   enviado sozinho por e-mail ou WhatsApp.
-
-   Outra forma, no computador: dois cliques no  index.html  desta
-   pasta. É o site "de verdade", que usa a pasta assets e as outras
-   páginas; por isso só funciona com a pasta inteira.
+   Dois cliques no  index.html  desta pasta. Ele usa a pasta assets e
+   as outras páginas, então precisa da pasta inteira junto.
+   (Para ver o site no celular ou mandar para alguém, o melhor é o
+   site publicado — veja o COMO-EDITAR.md.)
 
 3. PARA ALTERAR O SITE
    Leia o guia  COMO-EDITAR.md  (pode ser aberto no Bloco de Notas).
    Nome da igreja, telefone, endereço, redes sociais e horários dos
    cultos ficam em um só lugar:  assets/site-data.js .
-   As alterações são feitas nas páginas desta pasta. O arquivo único
-   não se edita: ele é refeito a partir delas (o guia explica como).
+   As alterações são feitas nas páginas desta pasta.
    A Confissão de Fé (missão, visão, valores e os 12 artigos) é o
    texto oficial da igreja e fica em  sobre.html . Outras páginas
    citam trechos dela; o guia mostra quais e como alterar.
@@ -36,8 +31,6 @@
    robots.txt                      libera o site para os buscadores
    api/, vercel.json               na hospedagem Vercel, mantêm os
                                    vídeos do site sempre em dia
-   site-em-arquivo-unico/          o site inteiro em um arquivo só,
-                                   para ver ou enviar
    COMO-EDITAR.md                  guia para alterar e publicar
    CHECKLIST-GOOGLE-AD-GRANTS.md   o que o Google Ad Grants exige
    tools/                          ferramentas para quem der manutenção
@@ -54,7 +47,7 @@
       manifest.webmanifest, sw.js e robots.txt. Na Vercel, publique
       também a pasta api e o arquivo vercel.json: são eles que mantêm
       os vídeos em dia.
-      Todo o resto fica de fora: site-em-arquivo-unico, tools, uploads,
+      Todo o resto fica de fora: tools, uploads,
       apresentacao, exportar, os arquivos .md e este LEIA-ME.
    c) O Google Ad Grants exige domínio próprio com HTTPS
       (veja o CHECKLIST).

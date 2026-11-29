@@ -6,6 +6,19 @@
   <title>Testemunhos — Igreja Evangélica Jardim Cristão | Vidas transformadas por Deus</title>
   <meta name="description" content="Assista aos testemunhos da família da Igreja Evangélica Jardim Cristão: histórias reais do que Deus tem feito na vida de cada um.">
   <meta name="theme-color" content="#0A2240">
+  <link rel="canonical" href="https://jardimcristao.com.br/testemunhos.html">
+  <meta property="og:url" content="https://jardimcristao.com.br/testemunhos.html">
+  <meta property="og:site_name" content="Igreja Evangélica Jardim Cristão">
+  <meta property="og:image" content="https://jardimcristao.com.br/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Igreja Evangélica Jardim Cristão — um lugar de fé, cura e restauração">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://jardimcristao.com.br/assets/og.jpg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Jardim Cristão">
+  <meta name="mobile-web-app-capable" content="yes">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -14,6 +27,7 @@
   <script src="assets/testemunhos-data.js" defer></script>
   <script src="assets/app.js" defer></script>
   <script src="assets/testemunhos.js" defer></script>
+  <script src="assets/analytics.js" defer></script>
 </head>
 <body>
 
@@ -34,10 +48,17 @@
       <div class="container">
         <div class="sec-head">
           <h2 class="sec-title" id="t-testemunhos">Testemunhos <strong>da Nossa Família</strong></h2>
+          <div class="sec-acoes">
+            <div class="rail-nav" data-rail-nav="lista-insta"></div>
+          </div>
         </div>
-        <div id="lista-testemunhos">
-          <p class="v-vazio">Em breve, os testemunhos da nossa família aparecerão aqui. Novos vídeos entram toda semana.</p>
-        </div>
+        <!-- ✏️ OS REELS DO INSTAGRAM vêm de assets/testemunhos-data.js → TESTEMUNHOS.instagram.
+             Cada cartão já mostra o player do Instagram: é só tocar no play do vídeo que quiser.
+             Os players só carregam quando o trilho chega perto da tela (loading="lazy"). -->
+        <div class="rail t-insta-trilho" id="lista-insta" data-insta-lista tabindex="0" role="region"
+             aria-label="Testemunhos em vídeo — deslize para o lado ou use as setas para ver todos"></div>
+        <!-- Os vídeos do YouTube entram sozinhos aqui quando forem publicados com “testemunho” no título -->
+        <div id="lista-testemunhos" data-videos="testemunhos"></div>
       </div>
     </section>
 

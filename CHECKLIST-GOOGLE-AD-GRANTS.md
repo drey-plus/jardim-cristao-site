@@ -50,6 +50,12 @@ incompletos — este projeto já nasce com a maioria dos requisitos abaixo.
    `python3 tools/atualizar-videos.py` e publique de novo); revise os eventos pelo
    menos a cada trimestre (30–90 dias).
 
+## Medição de tráfego e de cliques (feita)
+
+O site agora envia visitas e cliques para o Google — basta colar os códigos em
+`assets/site-data.js` → `analytics`. O diagnóstico, o mapa completo dos cliques, o passo a passo
+de ativação e as regras que dependem disso estão em **[`ANALISE-CLICKS-GOOGLE.md`](ANALISE-CLICKS-GOOGLE.md)**.
+
 ## Regras mensais do Ad Grants (para não perder o benefício)
 
 - Login na conta Ads **pelo menos 1×/mês** e ao menos **1 conversão registrada/mês**
@@ -100,9 +106,10 @@ Como o site já está escrito, e como manter:
   o site diz sobre cura, libertação e bênção é declaração de fé, e não promessa nem garantia;
   que a oração não substitui o acompanhamento profissional; e que os depoimentos são relatos
   pessoais. Mantenha.
-- **Versículo do dia** (página inicial; antes se chamava “Promessa do dia”): sete versículos
-  de fé, consolo e direção (`assets/site-data.js`, lista `versiculos`). Evite versículos que,
-  soltos, soem como promessa de cura ou de prosperidade.
+- **Versículo do dia** (página inicial; antes se chamava “Promessa do dia”): um versículo para
+  cada dia do ano, no tema promessas e vitórias (`tools/biblia/versiculos-do-dia.txt` →
+  `assets/versiculos-data.js`). A lista evita versículos que, soltos, soem como promessa de cura
+  ou de ganho financeiro; versículo é declaração de fé, não promessa de resultado.
 - **Lema “Um lugar de fé, cura e restauração”:** é o lema real da igreja e foi mantido. Ele
   não cita doença nem promete resultado e, pela nossa leitura da política, não se enquadra
   nos casos acima — mas quem decide é o Google. Se um anúncio for reprovado por causa dele,

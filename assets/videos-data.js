@@ -1,13 +1,13 @@
 /* =========================================================
-   VÍDEOS DO SITE — cópia gravada em 26/11/2026 por tools/atualizar-videos.py
+   VÍDEOS DO SITE — cópia gravada em 28/11/2026 por tools/atualizar-videos.py
    É o que o site mostra assim que abre. No site publicado na Vercel, os vídeos
    novos entram sozinhos por cima desta cópia (api/videos.js).
    Para refazer a cópia (lista + capas), rode aquele programa de novo.
    (Não adianta corrigir um título aqui à mão: ele volta a ser o do YouTube.)
    ========================================================= */
 window.SITE_VIDEOS = {
-  "atualizadoEm": "2026-11-26",
-  "geradoEm": "2026-11-26T07:24:03.360Z",
+  "atualizadoEm": "2026-11-28",
+  "geradoEm": "2026-11-28T16:05:20.598Z",
   "pastor": {
     "nome": "Pr. Diego Cotrim",
     "canal": "https://www.youtube.com/@PastorDiegoCotrim",
@@ -76,9 +76,74 @@ window.SITE_VIDEOS = {
         "data": "2026-10-12",
         "capa": "assets/videos/xVjHQJyIplM.jpg",
         "capaPequena": "assets/videos/xVjHQJyIplM-p.jpg"
+      },
+      {
+        "id": "TQafByZuy94",
+        "titulo": "Não pare Deus vai te abençoar",
+        "tituloOriginal": "NÃO PARE DEUS VAI TE ABENÇOAR",
+        "duracao": "35:36",
+        "data": "2026-10-05",
+        "capa": "assets/videos/TQafByZuy94.jpg",
+        "capaPequena": "assets/videos/TQafByZuy94-p.jpg"
+      },
+      {
+        "id": "8Le69e1bNjk",
+        "titulo": "Quando você pensa que acabou, Deus surpreende!",
+        "tituloOriginal": "QUANDO VOCÊ PENSA QUE ACABOU, DEUS SURPREENDE!",
+        "duracao": "38:22",
+        "data": "2026-09-28",
+        "capa": "assets/videos/8Le69e1bNjk.jpg",
+        "capaPequena": "assets/videos/8Le69e1bNjk-p.jpg"
+      },
+      {
+        "id": "a-cNUlT9pLc",
+        "titulo": "Deus quer te levar mais longe.",
+        "tituloOriginal": "DEUS QUER TE LEVAR MAIS LONGE.",
+        "duracao": "47:18",
+        "data": "2026-09-21",
+        "capa": "assets/videos/a-cNUlT9pLc.jpg",
+        "capaPequena": "assets/videos/a-cNUlT9pLc-p.jpg"
       }
     ],
-    "shorts": []
+    "shorts": [
+      {
+        "id": "TqdKOy7xV4Y",
+        "titulo": "Deus muda a sua vida!",
+        "tituloOriginal": "Deus muda a sua vida!",
+        "capa": "assets/videos/TqdKOy7xV4Y.jpg",
+        "capaGrande": "assets/videos/TqdKOy7xV4Y-g.jpg"
+      },
+      {
+        "id": "5jhHEGxK9zE",
+        "titulo": "Deus sabe o que você precisa!",
+        "tituloOriginal": "Deus sabe o que você precisa!",
+        "capa": "assets/videos/5jhHEGxK9zE.jpg"
+      },
+      {
+        "id": "Ou7cKCuze4Q",
+        "titulo": "Deus lutar por você.",
+        "tituloOriginal": "Deus lutar por você.",
+        "capa": "assets/videos/Ou7cKCuze4Q.jpg"
+      },
+      {
+        "id": "H5WWBsECEBY",
+        "titulo": "Quebrando as correntes hoje.",
+        "tituloOriginal": "Quebrando as correntes hoje.",
+        "capa": "assets/videos/H5WWBsECEBY.jpg"
+      },
+      {
+        "id": "C_E8PMcWnu4",
+        "titulo": "Deus tem mais para você!",
+        "tituloOriginal": "DEUS TEM MAIS PARA VOCÊ!",
+        "capa": "assets/videos/C_E8PMcWnu4.jpg"
+      },
+      {
+        "id": "Tdt1LTrYvBM",
+        "titulo": "O impossível está nas mãos de Deus!",
+        "tituloOriginal": "O impossível está nas mãos de Deus!",
+        "capa": "assets/videos/Tdt1LTrYvBM.jpg"
+      }
+    ]
   },
   "pastora": {
     "nome": "Pra. Carolina Cotrim",

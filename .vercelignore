@@ -1,11 +1,23 @@
 # Publicação na Vercel: materiais internos que NÃO vão para o ar.
 # (Vão para o ar: as páginas .html, as pastas assets/ e api/, manifest.webmanifest,
 #  sw.js, robots.txt e vercel.json.)
+
+# Pastas de trabalho
+/node_modules
 /tools
 /uploads
 /apresentacao
 /exportar
-/site-em-arquivo-unico
-/node_modules
+/.github
+
+# Documentos internos
 /*.md
 /00-LEIA-ME.txt
+/*.py
+
+# Cópias e material de conferência (não são páginas do site)
+/*.zip
+/*.png
+/*Prévia*.html
+/Igreja*.html
+/image-*.png

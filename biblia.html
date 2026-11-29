@@ -4,8 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bíblia — Igreja Evangélica Jardim Cristão | Leia a Bíblia online</title>
-  <meta name="description" content="Leia a Bíblia online no site da Igreja Evangélica Jardim Cristão: escolha o livro, o capítulo e a tradução, aumente a letra e compartilhe versículos. Veja também o mesmo capítulo em outras traduções no YouVersion.">
+  <meta name="description" content="Leia a Bíblia online no site da Igreja Evangélica Jardim Cristão: escolha o livro, o capítulo e a tradução, aumente a letra e compartilhe versículos.">
   <meta name="theme-color" content="#0A2240">
+  <link rel="canonical" href="https://jardimcristao.com.br/biblia.html">
+  <meta property="og:url" content="https://jardimcristao.com.br/biblia.html">
+  <meta property="og:site_name" content="Igreja Evangélica Jardim Cristão">
+  <meta property="og:image" content="https://jardimcristao.com.br/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Igreja Evangélica Jardim Cristão — um lugar de fé, cura e restauração">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://jardimcristao.com.br/assets/og.jpg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Jardim Cristão">
+  <meta name="mobile-web-app-capable" content="yes">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -14,6 +27,7 @@
   <script src="assets/biblia/indice.js" defer></script>
   <script src="assets/biblia.js" defer></script>
   <script src="assets/app.js" defer></script>
+  <script src="assets/analytics.js" defer></script>
 </head>
 <body>
 
@@ -35,7 +49,13 @@
         <div class="biblia-barra" id="biblia-barra" hidden>
           <label class="biblia-campo"><span>Livro</span><select id="biblia-livro"></select></label>
           <label class="biblia-campo biblia-campo--curto"><span>Capítulo</span><select id="biblia-capitulo"></select></label>
-          <label class="biblia-campo biblia-campo--largo"><span>Tradução</span><select id="biblia-traducao"></select></label>
+          <!-- As traduções guardadas aparecem como botões, lado a lado. Se a igreja ligar a chave
+               do YouVersion (muitas traduções), o leitor volta sozinho para a lista suspensa. -->
+          <div class="biblia-campo biblia-campo--largo">
+            <span id="biblia-traducao-rotulo">Tradução</span>
+            <div class="biblia-pills" id="biblia-traducoes" role="group" aria-labelledby="biblia-traducao-rotulo"></div>
+            <label class="biblia-campo-lista" id="biblia-campo-traducao" hidden><span class="visually-hidden">Tradução</span><select id="biblia-traducao"></select></label>
+          </div>
           <div class="biblia-letra" role="group" aria-label="Tamanho da letra">
             <button type="button" id="biblia-menor" aria-label="Diminuir a letra">A−</button>
             <button type="button" id="biblia-maior" aria-label="Aumentar a letra">A+</button>
@@ -51,7 +71,6 @@
         <h2 class="biblia-titulo" id="biblia-titulo" tabindex="-1">Bíblia</h2>
         <article class="biblia-texto" id="biblia-texto" aria-live="polite">
           <p class="biblia-aviso">O texto da Bíblia aparece aqui em instantes. Se não aparecer, o navegador pode estar com os recursos da página desligados.</p>
-          <p class="biblia-aviso"><a class="btn btn-ghost" href="https://www.bible.com/pt/bible" target="_blank" rel="noopener">Ler a Bíblia no YouVersion</a></p>
         </article>
         <div class="biblia-passos" id="biblia-passos" hidden>
           <button class="btn btn-ghost" type="button" id="biblia-anterior"><span data-ic="esq"></span> Capítulo anterior</button>
@@ -69,31 +88,30 @@
       </div>
     </section>
 
-    <!-- OUTRAS TRADUÇÕES — abrem o mesmo capítulo no YouVersion, em outra aba -->
-    <section class="sec band band-white" id="outras-traducoes" aria-labelledby="t-outras">
-      <div class="container">
-        <div class="sec-head">
-          <h2 class="sec-title" id="t-outras">Outras <strong>traduções</strong></h2>
-        </div>
-        <!-- ✏️ EDITE: explicação. A lista de traduções fica em tools/biblia/montar-biblia.py (YOUVERSION) -->
-        <p class="biblia-explica">Prefere outra tradução? Abra <strong id="biblia-outras-onde">este capítulo</strong> no YouVersion, o aplicativo da Bíblia, na tradução que você costuma ler. O YouVersion abre em outra aba, e o site da igreja continua aberto aqui.</p>
-        <ul class="biblia-outras" id="biblia-outras">
-          <li><a href="https://www.bible.com/pt/bible" target="_blank" rel="noopener">Abrir a Bíblia no YouVersion</a></li>
-        </ul>
-      </div>
-    </section>
-
     <!-- SOBRE AS TRADUÇÕES -->
     <section class="sec" aria-labelledby="t-sobre-traducoes">
       <div class="container">
         <div class="sec-head">
           <h2 class="sec-title" id="t-sobre-traducoes">Sobre as <strong>traduções</strong></h2>
         </div>
-        <!-- ✏️ EDITE: texto de apresentação. Os créditos de cada tradução vêm de tools/biblia/montar-biblia.py e aparecem abaixo do texto bíblico -->
-        <div class="prose biblia-sobre">
-          <p>As traduções que abrem dentro do site são de uso livre: os responsáveis por elas autorizam a leitura, a cópia e a distribuição, desde que o crédito seja mantido. A <strong>Nova Bíblia Viva</strong> traz a Bíblia inteira em linguagem simples, e a <strong>Bíblia Livre Para Todos</strong> traz o Novo Testamento em linguagem atual. O crédito e a licença de cada uma aparecem logo abaixo do texto.</p>
-          <p>As demais traduções em português, como a Almeida, a NVI e a NTLH, pertencem às suas editoras. Por isso elas não ficam guardadas aqui: o site abre o capítulo no YouVersion, que tem a autorização de cada editora.</p>
-          <p>A leitura da Bíblia caminha junto com a vida na igreja. Se quiser conversar sobre o que leu, <a href="contato.html">fale com a gente</a> ou <a href="eventos.html">venha a um dos nossos cultos</a>.</p>
+        <!-- ✏️ EDITE: as duas traduções e as frases. Os créditos oficiais vêm de tools/biblia/montar-biblia.py
+             e aparecem, curtos, abaixo do texto bíblico (o texto legal inteiro fica em assets/biblia/LICENCAS.txt). -->
+        <div class="biblia-sobre">
+          <p class="biblia-sobre-lede">Duas traduções de licença livre abrem aqui dentro — até sem internet. Pode ler, copiar e compartilhar, mantendo o crédito.</p>
+          <ul class="biblia-fontes">
+            <li>
+              <strong>Nova Bíblia Viva <span class="biblia-fontes-sigla">NBV</span></strong>
+              <span class="biblia-fontes-texto">Bíblia completa, em linguagem simples.</span>
+              <span class="biblia-fontes-dono">© Biblica, Inc.</span>
+            </li>
+            <li>
+              <strong>Bíblia Livre Para Todos <span class="biblia-fontes-sigla">BLT</span></strong>
+              <span class="biblia-fontes-texto">Novo Testamento, em linguagem atual.</span>
+              <span class="biblia-fontes-dono">© Free Bible Ministry, Inc.</span>
+            </li>
+          </ul>
+          <p class="biblia-sobre-pe">Os créditos e as licenças, por inteiro, estão em <a href="assets/biblia/LICENCAS.txt">LICENCAS.txt</a>.</p>
+          <p class="biblia-sobre-pe">A leitura caminha junto com a vida na igreja: <a href="contato.html">fale com a gente</a> sobre o que você leu ou <a href="eventos.html">venha a um dos nossos cultos</a>.</p>
         </div>
       </div>
     </section>

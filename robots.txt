@@ -1,2 +1,6 @@
+# Igreja Evangélica Jardim Cristão — jardimcristao.com.br
 User-agent: *
 Allow: /
+Disallow: /api/
+
+Sitemap: https://jardimcristao.com.br/sitemap.xml

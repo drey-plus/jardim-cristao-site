@@ -27,7 +27,7 @@
    Para descobrir: abra o canal > “mais” > Compartilhar canal > Copiar ID do canal.
    "videos" = quantos vídeos longos trazer (o 1º vira o destaque); "curtos" = quantos vídeos curtos (Shorts). */
 const CANAIS = {
-  pastor: { nome: "Pr. Diego Cotrim", arroba: "PastorDiegoCotrim", id: "UCcjlU3DRIy7b6eIdBlZauAg", videos: 7, curtos: 6 },
+  pastor: { nome: "Pr. Diego Cotrim", arroba: "PastorDiegoCotrim", id: "UCcjlU3DRIy7b6eIdBlZauAg", videos: 10, curtos: 6 },
   pastora: { nome: "Pra. Carolina Cotrim", arroba: "Pastoracarolinacotrim", id: "UCuU0J66L69_BL5B9leXfZsw", videos: 0, curtos: 6 },
 };
 
@@ -160,7 +160,7 @@ async function lerLista(lista, quantos, curtos, opcoes, avisos, nome) {
 /* A lista completa, no mesmo formato de assets/videos-data.js (sem as capas e sem a duração,
    que o feed não informa). Uma lista que não pôde ser lida vem como null. */
 async function montar(opcoes) {
-  opcoes = Object.assign({ tentativas: 2, limiteMs: 4000 }, opcoes);
+  opcoes = Object.assign({ tentativas: 2, limiteMs: 3000 }, opcoes);
   const resultado = { geradoEm: new Date().toISOString(), avisos: [] };
   const tarefas = [];
   for (const [chave, canal] of Object.entries(CANAIS)) {

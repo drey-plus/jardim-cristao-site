@@ -1,0 +1,17 @@
+# Coisas que não devem entrar no repositório
+node_modules/
+.vercel/
+.DS_Store
+Thumbs.db
+*.log
+
+# Arquivos baixados do Drive (material de trabalho, não faz parte do site)
+/google_drive/
+
+# cache do Python (geradores em tools/biblia)
+__pycache__/
+
+# Artefatos gerados (ficam na sua máquina, não no repositório)
+/site-em-arquivo-unico/
+*.zip
+/image-*.png
