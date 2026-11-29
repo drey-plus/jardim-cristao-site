@@ -143,6 +143,13 @@ main:focus{outline:none}
 .rede-lista a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:var(--titulo);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
 .rede-lista a:hover,.rede-lista a:focus-visible{background:var(--azul-50);color:var(--safira)}
 .rede-lista .ic svg{width:17px;height:17px;color:var(--safira)}
+/* Ícone de rede clicável no meio de um texto (ex.: Agenda → Instagram da igreja):
+   o mesmo círculo do topo e do rodapé, no tamanho da linha */
+.rede-icone{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;
+  background:var(--safira-clara);color:#fff;vertical-align:middle;margin:0 3px;transition:background .18s ease, transform .18s ease, color .18s ease}
+.rede-icone:hover,.rede-icone:focus-visible{background:var(--folha);color:var(--azul-900);transform:translateY(-1px)}
+.rede-icone .ic{display:flex}
+.rede-icone .ic svg{width:16px;height:16px}
 .nav-toggle{display:none;align-items:center;justify-content:center;width:42px;height:42px;background:transparent;border:0;color:#fff;border-radius:12px;cursor:pointer;margin-left:-8px}
 .nav-toggle .ic svg{width:26px;height:26px;stroke-width:2}
 /* No celular estreito a barra azul fica só com o WhatsApp e o ☰; os perfis
