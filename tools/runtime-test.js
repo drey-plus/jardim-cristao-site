@@ -332,7 +332,11 @@ async function testarVideosSempreEmDia() {
     let t = await abrirComVideos(page, w => { w.fetch = (u) => { pedidos.push(u); return responde(nova)(); }; });
     assert(pedidos.length === 1 && pedidos[0] === "api/videos", "a página pergunta uma vez ao próprio site (api/videos)");
     const blocos = (doc) => [...doc.querySelectorAll('[data-videos="destaque"], [data-videos="grade"], [data-videos="lista"], [data-videos="tile-pastor"]')].filter(el => !(Number(el.getAttribute("data-de")) > 0));
-    if (!blocos(base.d).length) {            /* página só com o player e os curtos (sermoes.html) */
+    if (!blocos(base.d).length) {            /* página só com os vídeos curtos (sermoes.html) */
+      const curto = (doc, tipo) => { const el = doc.querySelector('[data-videos="' + tipo + '"]'), a = el && (el.matches("a") ? el : el.querySelector("a")); return a ? a.getAttribute("href") : ""; };
+      assert(curto(t.d, "curtos") === "https://www.youtube.com/shorts/NOVO_CURTO1" &&
+        curto(t.d, "curtos-pastor") === "https://www.youtube.com/shorts/NOVO_CURTO2",
+        "os vídeos curtos novos passam a ser os primeiros dos dois trilhos");
       assert(t.errors.length === 0, "nenhum erro de script");
       base.w.close();
       continue;

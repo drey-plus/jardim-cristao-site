@@ -72,8 +72,11 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
    - O vídeo que entra sozinho aparece **sem a duração** no cartão até a cópia ser refeita
      (a lista pública do YouTube não informa a duração). A capa dele vem pelo serviço de
      imagens da Vercel, liberado em `vercel.json`.
-   - O botão “Assistir aqui” da página Mensagens sempre abre o vídeo mais novo do canal — ou,
-     se houver vídeos na lista `videosOcultos`, o mais novo que ficou no site.
+   - A página Mensagens **não tem mais** o bloco “Mensagens mais Recentes” com o botão
+     “Assistir aqui”: ele saiu a pedido da igreja em 28/11/2026. As mensagens longas continuam
+     nos links dos canais (no topo de cada trilho), nos dois cartões da home e no canal de cada
+     pastor. Para o player voltar, ele está no histórico do git (bloco `<!-- ASSISTIR AQUI -->`
+     de `sermoes.html`) — o `app.js` continua sabendo montá-lo.
    - **Assistir sem sair do site**: um toque em qualquer cartão de vídeo (mensagem, lista,
      ou vídeo curto) abre o vídeo numa janela por cima da página, no
      `youtube-nocookie`. Nada é carregado do YouTube antes do toque, então a página continua
@@ -90,10 +93,10 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
      (veja “Títulos dos vídeos” no `CHECKLIST-GOOGLE-AD-GRANTS.md`).
    - Para trocar um canal ou a quantidade de vídeos: lista `CANAIS`, no começo de
      `api/videos.js` (vale para a cópia e para o site publicado). Hoje ela traz **10**
-     vídeos longos do Pr. Diego. A página **Mensagens** mostra só o player (a lista de
-     vídeos ao lado dele saiu a pedido da igreja; para voltar, o bloco
-     `<div class="v-lista" data-videos="lista" data-de="0" data-n="6">` está no histórico
-     do git e a div do player perde a classe `assistir--video`). A página **inicial** mostra
+     vídeos longos do Pr. Diego. A página **Mensagens** mostra só os **vídeos curtos**, em dois trilhos (um de cada
+     pastor) — o bloco “Mensagens mais Recentes” e a lista de vídeos ao lado dele saíram a
+     pedido da igreja (28/11/2026) e estão no histórico do git se um dia voltarem.
+     A página **inicial** mostra
      as mensagens em **dois cartões**, logo ao lado do carrossel: um do canal do Pr. Diego (o
      vídeo mais recente, “Assista à mensagem mais recente”) e um da Pra. Carolina (o vídeo curto
      mais recente, com o título dele). Não há título de seção em cima deles — a página Mensagens
@@ -104,11 +107,8 @@ novos dos canais dos pastores aparecem sozinhos — veja “Mensagens”, mais a
      **Copiar endereço** — não há mais o rótulo “Como chegar” solto acima deles.
    - **Para tirar um vídeo do site** (sem apagar nada do canal): cole o código dele em
      `videosOcultos`, em `assets/site-data.js` — é o trecho depois de `watch?v=` no endereço
-     do vídeo. O vídeo some dos cartões, do destaque e do player, tanto na lista que vem do
-     YouTube quanto na cópia guardada, e continua no canal normalmente. Para ele voltar,
-     apague a linha. Quando existe algum vídeo nessa lista, o botão “Assistir aqui” passa a
-     tocar o vídeo mais recente que **ficou** (em vez da lista do canal, que sempre começa
-     pelo mais novo).
+     do vídeo. O vídeo some dos cartões e dos trilhos, tanto na lista que vem do YouTube
+     quanto na cópia guardada, e continua no canal normalmente. Para ele voltar, apague a linha.
    - Em outra hospedagem a atualização automática não existe: o site funciona normalmente,
      com a cópia, e os vídeos novos entram quando a cópia é refeita e o site é publicado de novo.
 
@@ -362,8 +362,8 @@ linha de qualquer citação diferente de `sobre.html`.
 - Para um teste completo em navegadores de verdade (motores do Chrome, do Safari
   e do Firefox, em tela de computador e de celular):
   `python3 tools/arquivo-unico/testar.py` — as instruções estão no começo do arquivo.
-- Aberto direto do computador, o botão “Assistir aqui” e o mapa abrem o YouTube e o
-  Google Maps em outra aba (esses serviços só aceitam aparecer dentro de sites publicados).
+- Aberto direto do computador, o mapa abre o Google Maps em outra aba (esse serviço só
+  aceita aparecer dentro de sites publicados).
 - Alguns visualizadores de arquivo do celular não rodam os “scripts” da página.
   Neles o arquivo mostra todas as páginas em sequência, uma abaixo da outra —
   o conteúdo continua todo lá.
@@ -480,8 +480,8 @@ eles que mantêm os vídeos em dia). **Não publique** as pastas `site-em-arquiv
 `.md` e o `00-LEIA-ME.txt` — são materiais internos. (Na Vercel, essa separação já
 está feita pelo arquivo `.vercelignore`.)
 
-Só no site publicado (com endereço `https://…`) o vídeo e o mapa aparecem **dentro**
-da página ao tocar em “Assistir aqui” e “Ver o mapa aqui”.
+Só no site publicado (com endereço `https://…`) o mapa aparece **dentro**
+da página ao tocar em “Ver no mapa aqui”.
 
 ## ⚠️ Antes de publicar, revise sempre
 

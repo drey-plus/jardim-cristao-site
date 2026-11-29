@@ -29,35 +29,11 @@
     </section>
 
     <!-- Os vídeos desta página entram sozinhos a partir de assets/videos-data.js.
-         Para trazer os mais novos do YouTube:  python3 tools/atualizar-videos.py  -->
+         Para trazer os mais novos do YouTube:  python3 tools/atualizar-videos.py
 
-    <!-- ASSISTIR AQUI -->
-    <section class="sec" aria-labelledby="t-recente">
-      <div class="container">
-        <div class="sec-head">
-          <h2 class="sec-title" id="t-recente">Mensagens <strong>mais Recentes</strong></h2>
-          <a class="sec-link" href="https://www.youtube.com/@PastorDiegoCotrim/videos" target="_blank" rel="noopener">Abrir o canal no YouTube <span data-ic="arrow"></span></a>
-        </div>
-        <!-- Só o player: a lista de vídeos ao lado saiu a pedido da igreja (28/11/2026).
-             Para trazê-la de volta, copie o bloco do histórico do git
-             (<div class="v-lista" data-videos="lista" data-de="0" data-n="6">) e tire
-             a classe assistir--video da div abaixo. -->
-        <div class="assistir assistir--video">
-          <div>
-            <!-- O vídeo só é carregado do YouTube depois que a pessoa toca no botão -->
-            <div class="player" data-embed="youtube" data-embed-titulo="Mensagens do Pr. Diego Cotrim no YouTube" data-embed-fora="https://www.youtube.com/@PastorDiegoCotrim/videos">
-              <img data-video-capa src="assets/fotos/altar-900.jpg" alt="" width="960" height="540">
-              <div class="player-corpo">
-                <button class="player-botao" type="button" data-embed-abrir aria-label="Assistir aqui às mensagens mais recentes"><span data-ic="tocar"></span></button>
-                <strong>Assistir aqui</strong>
-                <small>Ao tocar, o vídeo é carregado do YouTube.</small>
-              </div>
-            </div>
-            <p class="legenda">Se o vídeo não abrir aqui, <a href="https://www.youtube.com/@PastorDiegoCotrim/videos" target="_blank" rel="noopener">assista direto no YouTube</a>.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+         O bloco “Mensagens mais Recentes” (com o player “Assistir aqui”) foi retirado
+         a pedido da igreja em 28/11/2026. As mensagens longas continuam no canal de
+         cada pastor — os links estão nos blocos abaixo e nos cartões da home. -->
 
     <!-- VÍDEOS CURTOS DO PR. DIEGO
          Os mesmos vídeos curtos (Shorts) que estão no canal dele no YouTube, do mais novo
