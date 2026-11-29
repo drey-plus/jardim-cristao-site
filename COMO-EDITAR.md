@@ -544,6 +544,52 @@ também tem `data-evento="lead_visita"`, que serve de gatilho no GTM sem mexer e
 ⚠️ Se um dia entrarem scripts de terceiros (Analytics, Pixel, mapa embutido de verdade), atualize a
 Política de Privacidade para dizer isso — ela hoje afirma que o site não guarda dados.
 
+## 🌐 Colocar no domínio jardimcristao.com.br
+
+**Primeiro, o acento.** Domínio na internet é só letra sem acento: o endereço é
+**`jardimcristao.com.br`** (o “ã” não existe em DNS — o Registro.br não aceita, e nenhum site
+funciona assim). Quem digitar “jardimcristão” no Google chega no mesmo lugar.
+
+**O que já está pronto no código** (nada a fazer depois de apontar o domínio):
+
+| Onde | O que tem |
+|---|---|
+| `<head>` das 11 páginas | `rel="canonical"`, `og:url`, `og:image` (1200×630 em `assets/og.jpg`) e `twitter:card` |
+| `index.html` (JSON-LD) | `url`, `logo` e `image` com o endereço completo — é o que o Google usa no painel da igreja |
+| `sitemap.xml` | as 10 páginas, com prioridade e frequência |
+| `robots.txt` | libera o site inteiro, fecha `/api/` e aponta o sitemap |
+| `manifest.webmanifest` | `start_url: "/"` — o app instalado abre na raiz |
+| `404.html` | página de “não encontrado” com o menu e os atalhos, em vez do erro branco da hospedagem |
+
+**Passo 1 — comprar o domínio (Registro.br, ~R$ 40/ano).**
+1. <https://registro.br> → entre com a conta da igreja (ou crie uma, com o CNPJ);
+2. procure `jardimcristao.com.br` → **Adicionar ao carrinho** → pague (Pix, cartão ou boleto);
+3. ele fica ativo em poucos minutos. Guarde o login: é dele que saem os DNS e a renovação anual.
+
+**Passo 2 — apontar para a Vercel.**
+1. Vercel → o projeto do site → **Settings → Domains → Add**;
+2. digite `jardimcristao.com.br` → **Add**;
+3. a Vercel mostra dois caminhos. **O mais simples:** copiar os *nameservers*
+   (`ns1.vercel-dns.com` e `ns2.vercel-dns.com`) e colar no Registro.br em
+   **Painel → o domínio → DNS → Servidores DNS**;
+   **o alternativo:** no painel de DNS do Registro.br, criar `A` para `@` → `76.76.21.21` e
+   `CNAME` para `www` → `cname.vercel-dns.com`;
+4. espere de 1 a 24 horas (normalmente menos de 1 hora). A Vercel emite o **HTTPS sozinha**.
+
+**Passo 3 — e-mail `contato@jardimcristao.com.br`.** O domínio não vem com caixa de e-mail.
+A opção gratuita é o **Zoho Mail** (plano Free: até 5 caixas, no domínio próprio): crie a conta,
+adicione o domínio e cole no Registro.br os registros **MX** e o **TXT** de verificação que o Zoho
+mostrar. Depois é só usar esse endereço — ele já aparece no rodapé, na Política de Privacidade e
+nos Termos (campo `contato.email` em `assets/site-data.js`).
+
+**Passo 4 — avisar o Google.** <https://search.google.com/search-console> → **Adicionar propriedade
+→ Domínio** → `jardimcristao.com.br` → copie o `TXT` para o Registro.br → verifique →
+**Sitemaps → enviar `sitemap.xml`**. Em 1–2 semanas a igreja começa a aparecer nas buscas por
+“igreja no Jardim Paulista”, “igreja evangélica São Paulo” etc.
+
+**Se um dia o domínio mudar**, procure e troque o endereço nestes arquivos:
+`*.html` (canonical/og), `sitemap.xml`, `robots.txt` e `assets/site-data.js` (e-mail e links).
+
 ## 🚀 Como publicar (gratuito ou quase)
 
 O Google Ad Grants **exige domínio próprio + HTTPS**. Opções:

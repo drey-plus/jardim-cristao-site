@@ -50,8 +50,8 @@ for (const page of PAGES) {
   assert(header && header.querySelectorAll(".nav-link").length >= 7, "cabeçalho: menu montado (" + (header ? header.querySelectorAll(".nav-link").length : 0) + " links)");
   assert(header && [...header.querySelectorAll(".nav-link")].every(a => a.querySelector("svg") && a.textContent.trim()), "cabeçalho: cada item do menu tem ícone e nome");
   assert(header && header.querySelector(".brand-mark"), "cabeçalho: logo presente");
-  /* páginas fora do menu (as duas de leitura legal) não têm item ativo */
-  if (!["privacidade.html", "termos.html"].includes(page)) {
+  /* páginas fora do menu (as de leitura legal e a de “não encontrado”) não têm item ativo */
+  if (!["privacidade.html", "termos.html", "404.html"].includes(page)) {
     assert(header.querySelectorAll("a.nav-link.is-active").length === 1, "cabeçalho: um (e só um) item ativo");
   }
   /* Redes no topo: cada ícone abre a lista de perfis, para a pessoa escolher */

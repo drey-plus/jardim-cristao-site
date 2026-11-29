@@ -239,10 +239,14 @@ if sw.exists():
         conferir_arquivos("sw.js", set(re.findall(r'"([^"]+)"', lista.group(1))))
 
 # 8) nada de fora deve ser carregado ao abrir as páginas (letras e imagens ficam no próprio site)
+#    Exceção: o próprio domínio do site, em <link rel="canonical"> — é um endereço declarado, não um download.
+DOMINIO = "https://jardimcristao.com.br"
 for name, r in results.items():
-    for m in re.finditer(r'<(?:link|script|img|iframe)\b[^>]*?(?:href|src)="(https?://[^"]+)"', r["src"]):
+    for m in re.finditer(r'<(link|script|img|iframe)\b[^>]*?(?:href|src)="(https?://[^"]+)"', r["src"]):
+        if m.group(1) == "link" and m.group(2).startswith(DOMINIO + "/") and 'rel="canonical"' in m.group(0):
+            continue
         all_ok = False
-        print(f"[RECURSO EXTERNO] {name} carrega {m.group(1)[:80]} ao abrir")
+        print(f"[RECURSO EXTERNO] {name} carrega {m.group(2)[:80]} ao abrir")
 
 # 9) Confissão de Fé — o texto oficial fica em sobre.html (data-oficial="chave").
 #    As outras páginas citam esse texto: data-cita="chave" (o texto inteiro) ou

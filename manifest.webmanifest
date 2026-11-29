@@ -4,7 +4,7 @@
   "short_name": "Jardim Cristão",
   "description": "Cultos, mensagens, dízimos e ofertas por PIX e contato da Igreja Evangélica Jardim Cristão — Jardim Paulista, São Paulo.",
   "lang": "pt-BR",
-  "start_url": "index.html",
+  "start_url": "/",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
