@@ -231,8 +231,10 @@ do Instagram (o do YouTube tem) — a pessoa precisa tocar no ▶. Para tocar se
 vídeo hospedado (MP4) ou no YouTube. Para tirar um, apague a linha. **Nada entra sozinho**: o Instagram não
 tem um feed público como o do YouTube, então a lista é sempre à mão.
 
-11. **Instagram dos pastores** (aba Mensagens → “Também no Instagram”)
-    → entra sozinho pelo programa `api/instagram.js`, que lê os perfis pela API oficial da Meta.
+11. **Instagram dos pastores** — **desligado em 29/11/2026**: a seção “Também no Instagram”
+    saiu da aba Mensagens porque ainda não havia vídeo nela. O programa `api/instagram.js`
+    continua pronto no repositório (veja `COMO-CONECTAR-INSTAGRAM.md` para religar).
+    Quando ligado, entra sozinho pelo programa `api/instagram.js`, que lê os perfis pela API oficial da Meta.
     Para ligar, siga **`COMO-CONECTAR-INSTAGRAM.md`** (uma vez só: conta profissional + Página do
     Facebook + token na Vercel). Enquanto não estiver ligado, aparecem os cartões de
     `assets/instagram-data.js` e o botão “Ver os vídeos no Instagram”.
