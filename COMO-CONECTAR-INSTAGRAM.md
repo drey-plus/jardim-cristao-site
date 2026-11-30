@@ -1,5 +1,13 @@
 # Conectar o Instagram à aba Mensagens
 
+> **Estado em 29/11/2026: desligado a pedido da igreja.** A seção “Também no Instagram”
+> saiu da aba Mensagens porque os cartões apareciam sem vídeo (a autorização da Meta
+> ainda não foi feita). O programa `api/instagram.js` e os arquivos
+> `assets/instagram.js` / `assets/instagram-data.js` continuam no repositório, prontos.
+> **Para religar:** siga este guia até o passo 4 e depois devolva a seção na página
+> (o bloco está no histórico do Git, no commit do PR #6) — são dois `<script>` e uma
+> `<section>`.
+
 > Objetivo: os vídeos que o Pr. Diego e a Pra. Carolina publicam no Instagram
 > aparecerem sozinhos em **Mensagens → Também no Instagram**, do mais novo para o
 > mais antigo — igual já acontece com o YouTube.

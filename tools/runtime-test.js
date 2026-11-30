@@ -450,10 +450,7 @@ async function testarVideosSempreEmDia() {
     // 1) a lista nova chega
     let pedidos = [];
     let t = await abrirComVideos(page, w => { w.fetch = (u) => { pedidos.push(u); return responde(nova)(); }; });
-    const pediuVideos = pedidos.filter(u => /^api\/videos/.test(String(u))).length;
-    const pediuInstagram = pedidos.filter(u => /^api\/instagram/.test(String(u))).length;
-    assert(pediuVideos === 1 && pedidos.length === pediuVideos + pediuInstagram && pediuInstagram === (page === "sermoes.html" ? 1 : 0),
-      "a página pergunta uma vez ao próprio site (api/videos" + (page === "sermoes.html" ? " e api/instagram)" : ")"));
+    assert(pedidos.length === 1 && pedidos[0] === "api/videos", "a página pergunta uma vez ao próprio site (api/videos)");
     const blocos = (doc) => [...doc.querySelectorAll('[data-videos="destaque"], [data-videos="grade"], [data-videos="lista"], [data-videos="tile-pastor"]')].filter(el => !(Number(el.getAttribute("data-de")) > 0));
     if (!blocos(base.d).length) {            /* página só com os vídeos curtos (sermoes.html) */
       const curto = (doc, tipo) => { const el = doc.querySelector('[data-videos="' + tipo + '"]'), a = el && (el.matches("a") ? el : el.querySelector("a")); return a ? a.getAttribute("href") : ""; };
